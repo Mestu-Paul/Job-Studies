@@ -6,10 +6,10 @@
 - a) Confidentiality
 - b) Integrity
 - c) Availability
-- d) Non-repudiation
+- d) Non-repudiation ✔️
 
 **2.** In the AAA framework, "Accounting" refers to:
-- a) Recording what an authenticated user did (logging/auditing)
+- a) Recording what an authenticated user did (logging/auditing) ✔️
 - b) Verifying a user's identity
 - c) Granting permissions to resources
 - d) Charging customers for service usage
@@ -18,10 +18,10 @@
 - a) 400 Bad Request
 - b) 401 Unauthorized
 - c) 404 Not Found
-- d) 403 Forbidden
+- d) 403 Forbidden ✔️
 
 **4.** A client calls a protected REST API without sending any token or credentials. The server should respond with:
-- a) 401 Unauthorized
+- a) 401 Unauthorized ✔️
 - b) 403 Forbidden
 - c) 405 Method Not Allowed
 - d) 409 Conflict
@@ -29,7 +29,7 @@
 **5.** Which combination is genuine two-factor authentication?
 - a) Password and PIN
 - b) Password and a security question
-- c) ATM card and PIN
+- c) ATM card and PIN ✔️
 - d) Username and password
 
 **6.** Which mechanism provides non-repudiation?
@@ -40,7 +40,7 @@
 
 **7.** Giving each user only the permissions required to perform their job is the principle of:
 - a) Separation of duties
-- b) Least privilege
+- b) Least privilege ✔️
 - c) Defense in depth
 - d) Job rotation
 

@@ -1,0 +1,69 @@
+# Batch 04
+
+BB AD ICT [11-12-2026]
+
+<!-- NOTE: numbering kept exactly as the source gave it (34 appears twice, 38-39 are missing) -->
+
+- 1.আলিবাবার AI Model কোনটা? (qwen)
+- 2. Who is Youngest woman Grandmaster?
+- 3. MTBF=90 MTTR=10,  availability কত?
+- 4. বরিশালের পূর্বনাম কি? (চন্দ্রদ্বীপ)
+- 5. Island::Ocean হলে Oasis ::?  (Desert)
+- 6. Oxford Word of the Year, 2026 (Slopaganda)
+- 7. 2^64 এ কতগুলো ডিজিট আছে?
+- 8. IP64 এ ARP এর purpose serve করে কোনটা? (NDP)
+- 9. একটা সফটওয়্যার modify করা হইছে। এটা কোন measure? (Corrective)
+- 10. Most popular vector database (pinecone)
+- 11. Load balancing algorithm
+- 12. Type- 1 hypervisor এর অপর নাম কি? (Bare metal)
+- 13. Design Principle থেকে অনেকগুলো প্রশ্ন এসেছে
+- 14. কোনটা deadlock এর কন্ডিশন না? (Race condition)
+- 15. Chagpt মডেল কোন architecture বেশি use করে? (Transformer)
+- 16. One citizen, One ID প্রজেক্ট কোন দেশের সহায়তায় হচ্ছে?
+- 17. Rate limiting এর জন্য কোন status code? (429)
+- 18. Function overloading কোন টাইপের polymorphism?  (Compile time)
+- 19. একটা dynamic language এর ডেটা টাইপ চেক হয় কখন? (compile time? Run time?  Link?)
+- 20. Firewall নিয়ে প্রশ্ন এসেছিল (reverse proxy)
+- 21. Confidently false answer by AI model is called?  (Hallucination)
+- 22. Which is Container orchestrator? (Kubernetes)
+- 23. একটা নল ৬ মিনিটে ট্যাংক ভরতে পারে, আরেকটা নল ১২ মিনিটে ট্যাংক ভরতে পারে৷ তারা একত্রে ভরলে কত সময় লাগবে? (4 min)
+- 24. একটা বিক্রেতার  বিক্রয় মূল্য ৬২৪ টাকা থেকে ৬৩৪ টাকা হওয়ায় তার লাভ 8% বেড়ে গেল। তার ক্রয়মূল্য কত?
+- 25. 1st quarter 10% rise 2nd 10%fall 3rd 20% rise,now 59400...what is the starting population?
+- 26. x +1/x = 3 হলে, x^5 + 1/x^5 =?
+- 27. GI Tagged ক্ষীরসাপাত আম কোন জেলার? (চাঁপাইনবাবগঞ্জের)
+- 28. কোন এক আসলের 10 বছরে ১২.৫% হারে সুদ 1000 টাকা, তাহলে আসল কত? (800)
+- 29. কোনটা বেটার predict করতে পারবে? বিভিন্ন numerical values দেয়া ছিল। (0.0, 0.5, 1.0)
+- 30. ৫০ টা স্বাভাবিক সংখ্যার মধ্যে একটা সংখ্যা pick করলে সংখ্যাটা ৩ এবং ৪ দ্বারা divisible হওয়ার সম্ভবনা কত? ( 2/25)
+- 31. cube এর ম্যাথ ছিল। একটা cube color করে 64 ভাগে ভাগ করতে হবে..
+- 32. Realtime Data analyze করার জন্য কি ব্যবহৃত হয়? (Wireshark)
+- 33. কোন normal form "multivalued dependency " নিয়ে কাজ করে? (4NF)
+- 34. CIA triad এর মধ্যে কোনটা eavesdropping এর শিকার হওয়ার প্রবণতা আছে? (Confidentiality)
+- 34. Docker file নিয়ে প্রশ্ন এসেছিল
+- 35. eGov এ কে কাজ করে?(BB/BRTC/BBS)
+- 36. Which RAID provided double fault tolerance?  (RAID 6)
+- 37. Non-preemptive Scheduling Algorithm কোনটা? (FCFS)
+- 40. Starvation কিভাবে দূর করব? (Aging)
+- 41. ping করে দেখা গেল সার্ভার কাজ করছেনা। কোন port এ সমস্যা আছে, এটা বের করতে কোনটা use করব? (telnet/nslookup/traceroute)
+- 42. একটা Company এর IP দেয়া আছে, সেখান থেকে MAC বের করতে হবে। কোন protocol use করব? (ARP)
+- 43. Data Recovery and Backup টেকনিক থেকে এসেছে। (Incremental, Full...)
+- 44. Configuration management এর কত কোনটা use করা হয়? (Puppet)
+- 45. Model Context Protocol (MCP) কি use করে? (JSON RPC)
+- 46. A এর বয়স B এর দ্বিগুণ। তিনবছর আগে তিনগুণ ছিল। তাহলে B এর বর্তমান বয়স কত?
+- 47. User কে read, write, execute permission ; group কে read permission ; and Others কে execute permission দিতে কমান্ড কি হবে? (chmod 741)
+- 48. Contactless payment এর জন্য কোনটা ব্যবহৃত হয়? (NFC)
+- 49. Which is less protected wifi standard? (WEP)
+- 50. Which inheritance is not supported by Java? (Multiple)
+- 51. একটা site ip address দিয়ে access করা যাচ্ছে, কিন্তু domain name দিয়ে access করা যাচ্ছেনা। কিসের প্রব্লেম? (DNS)
+- 52. Digital Signature এর সুবিধা কি? (Non Repudiation)
+- 53. একটা BST তে 3, 6, 5, 4, 7, 2, 1 সংখ্যাগুলো insert করা হল। সবচেয়ে বেশি depth কার? (4)
+- 54. Compute the postfix notation 2 3 4 * - 5 +
+- 55. Which HTTP method is used to update item? (PUT)
+- 56. Table Structure Delete না করে ডেটা ডিলিট করার  কমান্ড কোনটা? (Truncate)
+- 57. কোনটা amplifier and switch হিসেবে ব্যবহৃত হয়? (transistor)
+- 58. Ethetnet cable is connected but in the workstation the link led is not blinking, which layer should be checked first? (Physical/ application /data link layer)
+- 59. Activation function used in hidden layer?  (ReLU)
+- 60. Algorithm for Minimum Spanning Tree? (Kruskal)
+- 61. একটা queue এ একটা মেয়ে সামনে থেকে ১৩ তম এবং পেছন থেকে ১৭ তম। তাহলে queue এর সাইজ কত? (29)
+- 62. তিনটা ঘড়ি ৮, ১০, ১৫ মিনিট পর পর বাজে। সকাল ১০ টায় তারা একত্রে বেজেছিল। নেক্সট কয়টায় বাজবে আবার? (12 PM)
+- 63. Which Country has most  different time zones? (France)
+- 64. Which OOP Concept is connected to code reusability?  (Inheritance)
