@@ -41,7 +41,7 @@ Subnetting (in almost every 2026 paper) · RAID · virtualization · cloud · fi
 | 2 | `02-Computer-Security` | ~12% | 4 |
 | 3 | `03-Data-Structures-Algorithms` | ~12% | 4 |
 | 4 | `05-Digital-Logic-Architecture` | ~10% | 4 |
-| 5 | `04-Operating-System-Linux` | ~9% | 4 |
+| 5 | `../content/04-Operating-System-Linux` | ~9% | 4 |
 | 6 | `06-DBMS-SQL` | ~8% | 3 |
 | 7 | `07-Programming-OOP` | ~7% | 3 |
 | 8 | `08-AI-ML-BigData` | ~4% | 2 |
