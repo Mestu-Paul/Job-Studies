@@ -16,7 +16,12 @@ Puro OS e ekta-i story cholbe: **Rahim er restaurant**.
 
 OS chara prottek program ke nijei disk, keyboard, RAM control korte hoto. Duita program eksathe printer e likhle page e duitar lekha mishe jeto. Tai majhkhane ekjon manager lage: **OS resource bhag kore dey ar hardware er jhamela lukiye rakhe.**
 
-**5 ta main kaj:** process, memory, file, device (I/O), security.
+**6 ta main kaj:** process, memory, file, device (I/O), security, user interface.
+- Prothom 4 ta resource bhag kora: chef (CPU), table (RAM), store room (file), waiter (device).
+- Security: kitchen e baire er keu dhukbe na.
+- User interface: customer Rahim er sathe kotha bole menu ba counter diye (CLI / GUI).
+
+> Fixed shonkha nei. Kono boi e storage, networking, error detection, job accounting alada kore likhe, tai list 9-10 ta porjonto hoy. Exam e shonkha na, **"kon ta OS er kaj na?"** ashe: compiling, word processing er moto application er kaj.
 
 ### Batch theke multitasking, ekta line e story
 
@@ -46,7 +51,7 @@ Keno? Kono program jodi direct disk e likhte parto, ekta bug e puro disk noshto 
 
 | Item | Remember |
 |---|---|
-| OS functions | Process, memory, file, device (I/O), security/protection, user interface. **Not** compiling code. |
+| OS functions | Process, memory, file, device (I/O), security/protection, user interface. Some books add secondary-storage, networking, error detection, job accounting. **Not** compiling code. |
 | Kernel | Core of OS, always resident in memory, runs in kernel (privileged) mode |
 | Shell | Command interpreter — interface between user and kernel (bash, cmd, PowerShell) |
 | Dual mode | Mode bit: kernel = 0, user = 1. Privileged instructions (I/O, timer set, disable interrupts, MMU changes) only in kernel mode |
@@ -68,7 +73,7 @@ Keno? Kono program jodi direct disk e likhte parto, ekta bug e puro disk noshto 
 
 ## Na dekhe bolo
 
-- [ ] OS er 5 ta main kaj ki?
+- [ ] OS er 6 ta main kaj ki?
 - [ ] Multiprogramming ar multiprocessing er difference?
 - [ ] Microkernel keno slow?
 
