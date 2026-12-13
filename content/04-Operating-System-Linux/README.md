@@ -58,7 +58,7 @@ Protita note chhoto, ar ekta matro topic. Ekta shesh koro, tick dao, tarpor pore
 
 ## Exam e ki ashe
 
-- Role/functions of an OS, OS types (batch, multiprogramming, time-sharing, real-time), kernel types (monolithic vs microkernel vs hybrid) with examples.
+- Role/functions of an OS, OS types (batch, multiprogramming, time-sharing, real-time), kernel types (monolithic vs microkernel vs hybrid, plus nanokernel and exokernel) with examples.
 - Boot process: where BIOS/UEFI lives (ROM/flash), POST, boot order, MBR vs GPT, bootloader, PXE network boot.
 - Process states and transitions (an I/O request moves a process to waiting/blocked), PCB contents, context switching, fork() counting, zombie/orphan.
 - Threads: what each thread owns (stack, registers, PC) vs what threads share (code, data, heap, open files); user vs kernel threads; hyper-threading.
