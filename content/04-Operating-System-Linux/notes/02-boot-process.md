@@ -2,30 +2,60 @@
 
 ## Age bujho
 
-RAM power off e khali hoye jay. Tahole computer on korle CPU prothom instruction pay koi theke? **Motherboard er flash chip** theke. Er bhitore firmware (BIOS ba UEFI) thake, jeta power chara-o muche jay na. CPU on hoyei ekta fixed address e jay (**reset vector**), ar oi address firmware er chip e point kore.
+RAM is empty at power-on, so the first instruction cannot come from RAM. It comes from the **firmware on the motherboard's flash chip**, which keeps its contents without power.
 
-1. **POST (Power-On Self-Test):** firmware age check kore RAM, keyboard, display thik ache kina. Problem thakle **beep** dey, boot thamiye dey.
-2. **Boot order:** firmware dekhe kon device e OS khujbe: SSD, USB, network (PXE), DVD. Order ta BIOS/UEFI setup e set kora (Del/F2). Je device e bootloader pay, sheta theke chalay.
-3. **Bootloader** (GRUB, Windows Boot Manager): disk er shurute thake. Se filesystem bojhe, jane kernel file ta kon partition e, kon folder e. Dui OS thakle konta chalabe tar menu dekhay.
-4. **Kernel RAM e load hoy:** bootloader kernel ke RAM e ene chalu kore. Kernel driver chalu kore, root filesystem mount kore.
-5. **systemd (PID 1):** kernel prothom user process chalay, systemd (ba purono init). Systemd baki shob service (network, display, login screen) chalu kore. Tarpor login.
-
-### Step eto keno?
-
-Protita step porer step ke **khuje load korar moto jotutuku dorkar, shudhu totutuku** jane:
+**The chain in one line:** firmware finds the bootloader → bootloader finds the kernel and loads it into RAM → kernel starts systemd.
 
 ```
-Firmware   → shudhu disk er prothom jayga porte jane
-Bootloader → filesystem bojhe, kernel kothay ache jane
-Kernel     → puro hardware chalay, PID 1 chalu kore
-systemd    → jane kon kon service chalate hobe
+ 1. Power on
+      ↓  CPU jumps to the reset vector
+ 2. Firmware (BIOS/UEFI)      flash chip on motherboard
+      ↓
+ 3. POST                      checks RAM, keyboard, display
+      ↓
+ 4. Boot order                finds a device that has a bootloader
+      ↓
+ 5. Bootloader (GRUB)         start of disk: MBR / ESP
+      ↓  loads kernel into RAM
+ 6. Kernel                    RAM
+      ↓  starts PID 1
+ 7. systemd (PID 1)           starts services → login
 ```
 
-- Firmware er chip chhoto. Se Linux er filesystem (ext4) bojhe na, tai `/boot/vmlinuz` file khuje pay na. Tai majhe bootloader lage.
-- BIOS aro limited: shudhu MBR er prothom 512 byte sector pore, jar moddhe boot code er jayga matro **446 byte**. Puro GRUB dhore na, tai oi chhoto code age GRUB er baki onsho load kore.
-- UEFI te jhamela kom: UEFI FAT32 partition (**ESP**) bojhe, tai shorasori bootloader file load korte pare.
+| # | Step | Lives in | What it does | Hands off to |
+|---|---|---|---|---|
+| 1 | **Power on** | Power button, power supply | CPU resets. RAM is completely empty. | CPU jumps to a fixed address, the **reset vector** |
+| 2 | **Firmware (BIOS/UEFI)** | **Flash chip (ROM/EEPROM)** on the motherboard. Settings in battery-backed CMOS / NVRAM | The reset vector points into this chip, so the first code the CPU runs is the firmware | POST |
+| 3 | **POST** | Inside the firmware | Power-On Self-Test: checks RAM, keyboard, display | Boot order, if everything passes |
+| 4 | **Boot order** | Firmware; set in BIOS/UEFI setup (Del / F2) | Tries devices in order: SSD, USB, network (PXE), DVD. BIOS reads the **MBR** (sector 0). UEFI reads the **ESP** (FAT32 partition) | The first device that has a bootloader |
+| 5 | **Bootloader** (GRUB2, Windows Boot Manager) | Start of the disk: MBR / ESP | Understands the filesystem, finds the kernel file (`/boot/vmlinuz`), **loads it into RAM**. Shows a menu when dual-booting | Kernel |
+| 6 | **Kernel** | RAM | Starts drivers, mounts the root filesystem, takes control of the hardware | First user process, PID 1 |
+| 7 | **systemd (PID 1)** | User space, RAM | First user process (called **init** on older systems). Starts every service: network, display, login | Login screen. Boot done |
 
-Chhoto jinish ektu boro jinish ke chalay, se aro boro ke: eta-i **bootstrapping**, "boot" shobdo eikhan theke.
+### Exam traps
+
+- **Firmware:** BIOS/UEFI lives in **ROM/flash**, not on the hard disk and not in RAM.
+- **POST:** on a fault it gives **beep codes** and the boot stops there.
+- **Boot order:** firmware looks for a **bootloader**, not for the OS or a filesystem. "No bootable device" after adding a disk → the boot order points at a disk with no bootloader.
+- **Bootloader:** it is the bootloader, not the kernel, that loads the kernel into RAM.
+- **PIDs:** PID 1 = systemd/init; if it dies, the kernel panics. PID 0 (idle/swapper) and PID 2 (kthreadd) belong to the kernel, not user space.
+
+### Why so many steps?
+
+Each step knows **just enough to find and load the next one**:
+
+| Stage | Knows |
+|---|---|
+| Firmware | How to read the first sector / ESP of a device |
+| Bootloader | The filesystem, and where the kernel file is |
+| Kernel | All the hardware; how to start PID 1 |
+| systemd | Which services to start |
+
+- Firmware is small and **cannot read ext4**, so it cannot find `/boot/vmlinuz` itself. The bootloader sits in between for this reason.
+- BIOS is even more limited: it reads only the 512-byte MBR, which has just **446 bytes** for boot code. Full GRUB does not fit, so that tiny code loads the rest of GRUB first.
+- UEFI understands the **FAT32 ESP**, so it can load the bootloader file directly.
+
+A small program loads a bigger one, which loads a bigger one: this is **bootstrapping**, where the word "boot" comes from.
 
 ## Revision sheet
 
@@ -52,7 +82,7 @@ Power on → firmware (BIOS/UEFI in ROM / flash EEPROM) → POST
 
 ## Na dekhe bolo
 
-- [ ] Power button theke login porjonto 5 ta step bolo.
+- [ ] Name the 7 steps from power button to login, and say who loads whom.
 - [ ] MBR ar GPT er difference?
 - [ ] PXE ki, kon duita protocol use kore?
 
