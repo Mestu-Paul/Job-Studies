@@ -2,15 +2,30 @@
 
 ## Age bujho
 
-RAM power off e khali hoye jay. Tahole computer on korle prothom instruction koi theke ashe? **Motherboard er flash chip (BIOS/UEFI)** theke, karon oita power chara-o thake.
+RAM power off e khali hoye jay. Tahole computer on korle CPU prothom instruction pay koi theke? **Motherboard er flash chip** theke. Er bhitore firmware (BIOS ba UEFI) thake, jeta power chara-o muche jay na. CPU on hoyei ekta fixed address e jay (**reset vector**), ar oi address firmware er chip e point kore.
 
-1. **POST:** RAM, keyboard thik ache kina check.
-2. **Boot order:** kon disk e OS khujbe.
-3. **Bootloader** (GRUB): kernel ta kothay jane.
-4. **Kernel** RAM e load hoy.
-5. **systemd (PID 1):** prothom process, baki shob ke she chalu kore.
+1. **POST (Power-On Self-Test):** firmware age check kore RAM, keyboard, display thik ache kina. Problem thakle **beep** dey, boot thamiye dey.
+2. **Boot order:** firmware dekhe kon device e OS khujbe: SSD, USB, network (PXE), DVD. Order ta BIOS/UEFI setup e set kora (Del/F2). Je device e bootloader pay, sheta theke chalay.
+3. **Bootloader** (GRUB, Windows Boot Manager): disk er shurute thake. Se filesystem bojhe, jane kernel file ta kon partition e, kon folder e. Dui OS thakle konta chalabe tar menu dekhay.
+4. **Kernel RAM e load hoy:** bootloader kernel ke RAM e ene chalu kore. Kernel driver chalu kore, root filesystem mount kore.
+5. **systemd (PID 1):** kernel prothom user process chalay, systemd (ba purono init). Systemd baki shob service (network, display, login screen) chalu kore. Tarpor login.
 
-Step ta keno eto? Protita step porer ta ke khuje pawar moto **ektu beshi** jane. Firmware chhoto, she pura Linux filesystem bojhe na, tai majhe bootloader lage.
+### Step eto keno?
+
+Protita step porer step ke **khuje load korar moto jotutuku dorkar, shudhu totutuku** jane:
+
+```
+Firmware   → shudhu disk er prothom jayga porte jane
+Bootloader → filesystem bojhe, kernel kothay ache jane
+Kernel     → puro hardware chalay, PID 1 chalu kore
+systemd    → jane kon kon service chalate hobe
+```
+
+- Firmware er chip chhoto. Se Linux er filesystem (ext4) bojhe na, tai `/boot/vmlinuz` file khuje pay na. Tai majhe bootloader lage.
+- BIOS aro limited: shudhu MBR er prothom 512 byte sector pore, jar moddhe boot code er jayga matro **446 byte**. Puro GRUB dhore na, tai oi chhoto code age GRUB er baki onsho load kore.
+- UEFI te jhamela kom: UEFI FAT32 partition (**ESP**) bojhe, tai shorasori bootloader file load korte pare.
+
+Chhoto jinish ektu boro jinish ke chalay, se aro boro ke: eta-i **bootstrapping**, "boot" shobdo eikhan theke.
 
 ## Revision sheet
 
