@@ -1,12 +1,14 @@
 # 10. Banker's Algorithm
 
-## Age bujho
+## Understand first
 
-### Banker's algorithm, golpo diye
+### Banker's algorithm as a story
 
-Bank er cash limited. Protita customer age bolche **max koto** loan lagbe. Bank dekhe: ekhon joto cash ache ta diye **ontoto ekjon** er baki puro dewa jay? Gele she kaj shesh kore **shob ferot** dibe, cash barbe, tarpor porer jon.
+Banker's algorithm is a **deadlock avoidance** algorithm: before giving resources, the OS checks that the system will stay in a **safe state**.
 
-Chhoto example, Available = (1, 1):
+A bank has limited cash. Each customer declares in advance the **maximum** loan they may need. The bank checks: with the cash it has now, can it give **at least one** customer everything they still need? If yes, that customer finishes and **returns everything**, the bank's cash grows, and it checks the next customer.
+
+Small example, Available = (1, 1):
 
 | | Allocation | Max | Need = Max − Alloc |
 |---|---|---|---|
@@ -14,29 +16,29 @@ Chhoto example, Available = (1, 1):
 | P1 | 1 1 | 2 1 | 1 0 |
 | P2 | 2 1 | 4 3 | 2 2 |
 
-1. P0 er need (2,2) > (1,1), na. P1 er (1,0) ≤ (1,1), **hobe**. Shesh e P1 tar **Allocation** ferot dey: (1,1) + (1,1) = **(2,2)**
-2. P0 (2,2) ≤ (2,2), hobe → (2,2) + (1,0) = **(3,2)**
-3. P2 (2,2) ≤ (3,2), hobe → (3,2) + (2,1) = **(5,3)**
+1. P0 needs (2,2) > (1,1), no. P1 needs (1,0) ≤ (1,1), **yes**. When P1 finishes it returns its **Allocation**: (1,1) + (1,1) = **(2,2)**
+2. P0 (2,2) ≤ (2,2), yes → (2,2) + (1,0) = **(3,2)**
+3. P2 (2,2) ≤ (3,2), yes → (3,2) + (2,1) = **(5,3)**
 
-Safe sequence: **P1, P0, P2**. Safe.
+Safe sequence: **P1, P0, P2**. The state is safe.
 
-> Common bhul: ferot e **Need** jog kora. Jog hobe **Allocation**.
-> Check: sheshe Available = total resource hote hobe. Na hole kothao bhul.
+> Common mistake: adding the **Need** when a process finishes. You add its **Allocation**.
+> Check: at the end, Available must equal the total resources. If not, there is a mistake somewhere.
 
-**Request ashle 3 step:** Request ≤ Need? → Request ≤ Available? → dhore nao dile, tarpor abar safe kina dekho.
+**When a request arrives, 3 steps:** Request ≤ Need? → Request ≤ Available? → pretend to grant it, then check again whether the state is safe.
 
-**Unsafe mane deadlock na.** Mane bank ar guarantee dite parche na.
+**Unsafe does not mean deadlock.** It means the bank can no longer guarantee that everyone will finish.
 
 ## Revision sheet
 
 **Banker's**: Need = Max − Allocation. Safe if some order exists where each process's Need ≤ Available (then Available += its Allocation).
 **Safe state → no deadlock. Unsafe → deadlock *possible*, not certain.**
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] Need er sutro?
-- [ ] Process shesh hole Available e ki jog hoy?
-- [ ] Unsafe mane ki deadlock?
+- [ ] What is the formula for Need?
+- [ ] When a process finishes, what is added to Available?
+- [ ] Does unsafe mean deadlock?
 
 ## Practice
 
@@ -45,4 +47,4 @@ Safe sequence: **P1, P0, P2**. Safe.
 
 ---
 
-[← Deadlock](09-deadlock.md) · [Index](../README.md) · [Memory Allocation ar Fragmentation →](11-memory-fragmentation.md)
+[← Deadlock](09-deadlock.md) · [Index](../README.md) · [Memory Allocation and Fragmentation →](11-memory-fragmentation.md)

@@ -1,4 +1,4 @@
-# 20. Windows Commands ar Shortcut
+# 20. Windows Commands and Shortcuts
 
 | Command | Does |
 |---|---|
@@ -43,11 +43,11 @@
 | F2 | Rename |
 | Shift + Delete | Delete permanently (skip Recycle Bin) |
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] DNS cache clear korar command?
-- [ ] Port 8080 ke use korche kivabe ber korbe?
-- [ ] Win + P ki kore?
+- [ ] Which command clears the DNS cache?
+- [ ] How do you find which process is using port 8080?
+- [ ] What does Win + P do?
 
 ## Practice
 

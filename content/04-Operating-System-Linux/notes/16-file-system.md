@@ -1,36 +1,36 @@
 # 16. File System
 
-**File allocation:** file er block gula disk e kivabe thakbe?
+**File allocation:** how are a file's blocks placed on the disk?
 
-| Method | Cinema hall er bhashay | Bhalo | Kharap |
+| Method | As cinema seats | Good | Bad |
 |---|---|---|---|
-| Contiguous | Shobai pashapashi seat | Fast, direct access | External fragmentation, file boro kora kothin |
-| Linked | Protteke jane porer jon kothay | External fragmentation nei | Direct access slow, ekta link gele baki shob gelo |
-| Indexed | Ekta list e shobar seat number | Direct access, fragmentation nei | Index block er extra jayga |
+| Contiguous | Everyone sits side by side | Fast, direct access | External fragmentation, hard to grow a file |
+| Linked | Each person knows where the next one sits | No external fragmentation | Slow direct access; one broken link loses the rest |
+| Indexed | One list holds everyone's seat number | Direct access, no fragmentation | Extra space for the index block |
 
-**FAT** = linked er table version. **UNIX/ext4 inode** = indexed.
+**FAT** = a table version of linked allocation. **UNIX/ext4 inode** = indexed.
 
-**Inode** e ki thake: size, owner, permission, time, block er address. **File er naam thake na**, naam thake directory te. Tai ek file er duita naam (hard link) howa shombhob.
+**What an inode holds:** size, owner, permissions, timestamps, addresses of the data blocks. **It does not hold the file name**; the name is stored in the directory. That is why one file can have two names (hard links).
 
 | | Hard link | Soft (symbolic) link |
 |---|---|---|
-| Ki | Ek-i inode er arekta naam | Path lekha ekta chirkut |
-| Ashol ta delete korle | Data thake | Bhenge jay |
-| Onno filesystem e | Na | Hae |
+| What it is | Another name for the same inode | A small file that stores a path |
+| If the original is deleted | Data remains | The link breaks |
+| Across file systems | No | Yes |
 
-| File system | Kothay |
+| File system | Where it is used |
 |---|---|
-| FAT32 | Pen drive, max file 4 GB |
-| NTFS | Windows, permission, journaling |
-| ext4 | Linux, journaling |
+| FAT32 | Pen drives; max file size 4 GB |
+| NTFS | Windows; permissions, journaling |
+| ext4 | Linux; journaling |
 
-**Journaling** = kaj korar age diary te lekha "eta korte jacchi". Majhe current gele diary dekhe thik kora jay.
+**Journaling** = before making a change, write "I am about to do this" in a diary (the journal). If the power fails in the middle, the system checks the journal and repairs itself.
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] 3 ta allocation method er ekta kore weakness bolo.
-- [ ] Inode e ki thake na?
-- [ ] Hard link ar soft link er difference?
+- [ ] Give one weakness of each of the 3 allocation methods.
+- [ ] What does an inode not hold?
+- [ ] What is the difference between a hard link and a soft link?
 
 ## Practice
 

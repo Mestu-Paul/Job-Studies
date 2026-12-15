@@ -1,37 +1,37 @@
 # 12. Paging, Address Translation, TLB
 
-## Age bujho
+## Understand first
 
-### Paging: boi er page er moto
+### Paging: like the pages of a book
 
-Process ke shoman tukra = **page**. RAM er shoman tukra = **frame**. Page pashapashi thaka lagbe na, **page table** bole dey kon page kon frame e.
+The process is split into equal pieces = **pages**. RAM is split into pieces of the same size = **frames**. The pages do not have to sit next to each other in RAM; the **page table** says which page is in which frame.
 
-**Address translate:** page size 1024 B, logical address 5000. Page table: page 4 → frame 7.
-- Page = 5000 ÷ 1024 = **4** (bhagfol)
-- Offset = 5000 − 4096 = **904** (bhagshesh)
+**Address translation:** page size 1024 B, logical address 5000. Page table: page 4 → frame 7.
+- Page = 5000 ÷ 1024 = **4** (quotient)
+- Offset = 5000 − 4096 = **904** (remainder)
 - Physical = 7 × 1024 + 904 = **8072**
 
-Offset **bodlay na**. Boi er "page 4, line 904" onno jaygay photocopy korleo line 904-i thake.
+The offset **never changes**. If you photocopy "page 4, line 904" of a book somewhere else, it is still line 904.
 
-**Bit er hishab:** 4 KB page = 2¹² → offset **12 bit**. 32-bit address → page number 20 bit → 2²⁰ entry. Entry 4 B hole page table = **4 MB**.
+**Bit calculation:** 4 KB page = 2¹² → offset is **12 bits**. 32-bit address → page number is 20 bits → 2²⁰ entries. With 4 B per entry, the page table = **4 MB**.
 
-### TLB
+### TLB (Translation Lookaside Buffer)
 
-Page table RAM e thake. Tai ekta data porte **2 bar** RAM e jete hoy: ekbar table, ekbar data. TLB holo pocket er chirkut jekhane ekhon use howa page er frame number lekha.
+The page table is in RAM, so reading one piece of data needs **2 RAM accesses**: one for the page table, one for the data. The TLB is a small, fast cache, like a note in your pocket listing the frame numbers of the pages in use right now.
 
-TLB 10 ns, RAM 100 ns, hit 90%:
+TLB 10 ns, RAM 100 ns, hit ratio 90%:
 - Hit: 10 + 100 = 110
 - Miss: 10 + 100 + 100 = 210
-- EAT = 0.9 × 110 + 0.1 × 210 = **120 ns**
+- EAT (effective access time) = 0.9 × 110 + 0.1 × 210 = **120 ns**
 
 ### Paging vs segmentation
 
 | | Paging | Segmentation |
 |---|---|---|
 | Size | Fixed | Variable |
-| Bhag kore | Hardware er shubidhay | Programmer er chokhe (code, data, stack) |
+| Divided by | What suits the hardware | The programmer's view (code, data, stack) |
 | Fragmentation | Internal | External |
-| Table e | Frame number | Base + limit |
+| Table holds | Frame number | Base + limit |
 
 ## Revision sheet
 
@@ -58,11 +58,11 @@ Logical address → page = ⌊addr / page size⌋, offset = addr mod page size.
   e.g. t = 20, m = 100, h = 0.8 → 0.8×120 + 0.2×220 = **140 ns**. (Some books ignore t: 0.8×100 + 0.2×200 = 120 ns — read what the question gives.)
 - Page-table base register (PTBR) points to page table; multilevel page tables cut table size; **inverted page table** = one entry per physical frame.
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] 4 KB page e offset koto bit?
-- [ ] Translate korar shomoy ki bodlay, ki bodlay na?
-- [ ] TLB miss hole koybar RAM e jete hoy?
+- [ ] How many offset bits does a 4 KB page have?
+- [ ] During translation, what changes and what stays the same?
+- [ ] On a TLB miss, how many times is RAM accessed?
 
 ## Practice
 
@@ -71,4 +71,4 @@ Logical address → page = ⌊addr / page size⌋, offset = addr mod page size.
 
 ---
 
-[← Memory Allocation ar Fragmentation](11-memory-fragmentation.md) · [Index](../README.md) · [Virtual Memory, Page Fault, Thrashing →](13-virtual-memory.md)
+[← Memory Allocation and Fragmentation](11-memory-fragmentation.md) · [Index](../README.md) · [Virtual Memory, Page Fault, Thrashing →](13-virtual-memory.md)

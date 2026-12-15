@@ -1,10 +1,11 @@
-# 18. Linux Permission ar Important File
+# 18. Linux Permissions and Important Files
 
-## Age bujho
+## Understand first
 
-**Permission:** r = 4, w = 2, x = 1. Order: owner, group, others.
+Every Linux file has 3 sets of permissions, in this order: **owner** (user), **group**, **others**. Each set is a sum of: r (read) = 4, w (write) = 2, x (execute) = 1.
+
 - `chmod 754` → 7 = rwx, 5 = r-x, 4 = r-- → `rwxr-xr--`
-- rwx, r, x chaile → 7, 4, 1 → `chmod 741` (eta BB AD 2026 er recall kora question e chilo)
+- Owner rwx, group r, others x → 7, 4, 1 → `chmod 741` (this was in the recalled BB AD 2026 questions)
 
 ## Revision sheet
 
@@ -61,11 +62,11 @@ type: - file, d directory, l symlink, c char device, b block device, p pipe, s s
 | `/home`, `/root` | User homes, root's home |
 | `/bin`, `/sbin`, `/usr`, `/opt`, `/boot`, `/tmp` | Commands, admin commands, programs, add-on software, kernel+GRUB, temporary |
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] rw-r----- er octal koto?
-- [ ] umask 022 hole notun file er permission?
-- [ ] Password hash kon file e thake?
+- [ ] What is the octal for rw-r-----?
+- [ ] With umask 022, what permission does a new file get?
+- [ ] Which file stores password hashes?
 
 ## Practice
 

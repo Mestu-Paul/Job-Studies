@@ -1,25 +1,27 @@
 # 09. Deadlock
 
-## Age bujho
+## Understand first
 
-Shoru rasta, duidik theke duita gari mukhomukhi. Keu pichabe na.
+A **deadlock** is when a set of processes are all waiting for each other, so none of them can ever continue.
 
-4 ta shorto **eksathe** lagbe:
-1. **Mutual exclusion:** rasta ek shomoy ekjon er.
-2. **Hold and wait:** nijer jayga dhore rekhe aro chacche.
-3. **No preemption:** jor kore shorano jay na.
-4. **Circular wait:** A wait kore B er jonno, B wait kore A er jonno.
+Picture a narrow road with two cars facing each other from opposite ends. Neither will back up, so neither can move.
 
-Jekono **ekta** bhangle deadlock hobe na. Eta-i **prevention**.
+All **4 conditions** must hold **at the same time** (Coffman conditions):
+1. **Mutual exclusion:** the road can be used by only one car at a time.
+2. **Hold and wait:** each car holds its part of the road while asking for more.
+3. **No preemption:** no one can force a car off the road.
+4. **Circular wait:** A waits for B, and B waits for A.
 
-> Trap: condition er naam "**No** preemption". "Preemption" option e thakle oita deadlock er shorto **na**.
+Break **any one** of them and deadlock cannot happen. That is **prevention**.
 
-| Strategy | Gari er bhashay |
+> Trap: the condition is called "**No** preemption". If an option says just "Preemption", that is **not** a deadlock condition.
+
+| Strategy | In car terms |
 |---|---|
-| Prevention | One-way rasta banao |
-| Avoidance | Traffic police age hishab kore dhukte dey (Banker's) |
-| Detection + recovery | Jam lagle crane diye ekta shorao |
-| Ignore (ostrich) | Kom hoy, tai kichu koro na. Linux, Windows |
+| Prevention | Make the road one-way (remove a condition) |
+| Avoidance | A traffic police officer calculates in advance before letting a car in (Banker's algorithm) |
+| Detection + recovery | When a jam happens, use a crane to remove one car |
+| Ignore (ostrich algorithm) | Deadlocks are rare, so do nothing. Linux, Windows |
 
 ## Revision sheet
 
@@ -46,11 +48,11 @@ Max processes for R units: n ≤ (R − 1)/(k − 1). Example: 3 processes × 4 
 
 Deadlock vs starvation: deadlock = circular wait, nobody proceeds; starvation = one process waits indefinitely while others proceed. Livelock = processes keep changing state but make no progress.
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] 4 ta condition bolo.
-- [ ] Shob resource shurutei chaile kon condition bhange?
-- [ ] Deadlock ar starvation er difference?
+- [ ] Name the 4 deadlock conditions.
+- [ ] Requesting all resources at the start breaks which condition?
+- [ ] What is the difference between deadlock and starvation?
 
 ## Practice
 

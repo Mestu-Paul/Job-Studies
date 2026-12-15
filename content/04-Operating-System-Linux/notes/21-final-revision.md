@@ -1,18 +1,18 @@
 # 21. Final Revision
 
-Shob note shesh korar por ei ta. Kono point e atke gele oi note e ferot jao.
+Do this after finishing all the other notes. If you get stuck on a point, go back to that note.
 
-## Na dekhe bolte paro?
+## Can you say these without looking?
 
-- [ ] Process state er 2 ta impossible transition, ar keno
-- [ ] Thread ki share kore, ki kore na
-- [ ] 5 minute e SRTF ar RR er Gantt chart
-- [ ] Deadlock er 4 ta shorto, ar protita bhangar upay
-- [ ] Banker's e Available e ki jog hoy
-- [ ] Logical address theke physical address
-- [ ] FIFO, LRU, Optimal trace
-- [ ] SCAN ar LOOK er difference
-- [ ] Inode e ki nei
+- [ ] The 2 impossible process-state transitions, and why
+- [ ] What threads share and what they do not
+- [ ] SRTF and RR Gantt charts in 5 minutes
+- [ ] The 4 deadlock conditions, and a way to break each
+- [ ] In Banker's, what is added to Available
+- [ ] Logical address to physical address
+- [ ] FIFO, LRU, Optimal traces
+- [ ] Difference between SCAN and LOOK
+- [ ] What an inode does not hold
 
 ## Common traps
 
@@ -33,9 +33,9 @@ Shob note shesh korar por ei ta. Kono point e atke gele oi note e ferot jao.
 
 ## Practice
 
-- [ ] [written-01](../written-01.md) er Q1–Q17, protita 6 minute e
-- [ ] 4 ta MCQ set er bhul gula abar
+- [ ] [written-01](../written-01.md) Q1–Q17, 6 minutes each
+- [ ] Redo the MCQs you got wrong in all 4 sets
 
 ---
 
-[← Windows Commands ar Shortcut](20-windows-commands.md) · [Index](../README.md)
+[← Windows Commands and Shortcuts](20-windows-commands.md) · [Index](../README.md)

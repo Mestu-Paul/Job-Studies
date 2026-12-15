@@ -1,19 +1,23 @@
-# 11. Memory Allocation ar Fragmentation
+# 11. Memory Allocation and Fragmentation
 
-## Age bujho
+## Understand first
 
-### Fragmentation: duita alada problem
+### Fragmentation: two different problems
 
-- **Internal:** 4 jon er table e 1 jon boshlo. 3 ta chair **table er bhitore** noshto. Fixed size dile hoy → **paging**.
-- **External:** 5 ta chair khali, kintu ek ek jaygay. 5 jon er family eksathe boshte parche na. Variable size e hoy → **segmentation**.
-- **Compaction** = shobai ke ek dike shoriye khali jayga eksathe kora.
+Fragmentation means memory is free but cannot be used well.
+
+- **Internal:** one person sits at a table for 4. The 3 empty chairs are wasted **inside the table** that was given out. Happens with fixed-size blocks → **paging**.
+- **External:** 5 chairs are free in total, but scattered in different places, so a family of 5 cannot sit together. Happens with variable-size blocks → **segmentation**.
+- **Compaction** = move everyone to one side so the free space becomes one block.
 
 ### First, best, worst fit
 
-Hole: 150, 400, 250, 350. Process: 220.
-- **First:** prothom je ta te dhore → 400
-- **Best:** shobcheye kachakachi boro → 250
-- **Worst:** shobcheye boro → 400
+Ways to choose a free block (hole) for a process.
+
+Holes: 150, 400, 250, 350. Process: 220.
+- **First fit:** the first hole that is big enough → 400
+- **Best fit:** the smallest hole that is big enough → 250
+- **Worst fit:** the largest hole → 400
 
 ## Revision sheet
 
@@ -28,11 +32,11 @@ Hole: 150, 400, 250, 350. Process: 220.
 | Segmentation | Logical units of varying size (code, data, stack) — user's view; segment table (base, limit) |
 | Swapping | Whole process moved between memory and disk |
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] Internal ar external fragmentation er difference?
-- [ ] Best fit ki kore?
-- [ ] Compaction ki?
+- [ ] What is the difference between internal and external fragmentation?
+- [ ] What does best fit do?
+- [ ] What is compaction?
 
 ## Practice
 

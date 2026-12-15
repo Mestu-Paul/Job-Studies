@@ -1,28 +1,28 @@
 # 15. Disk Scheduling
 
-HDD te ekta **head** track theke track e jay. Lift er moto: kom noralei fast. Kon request age?
+A hard disk (HDD) has a **head** that moves from track to track. Like a lift: the less it moves, the faster it serves. **Disk scheduling** decides which request to serve next.
 
-Head 50 e, queue 30, 85, 10, 60, track 0–99, upor dike jacche:
+Head at 50, queue 30, 85, 10, 60, tracks 0–99, head moving upward:
 
-| Algorithm | Niyom | Path | Total |
+| Algorithm | Rule | Path | Total head movement |
 |---|---|---|---|
-| FCFS | Je age | 50→30→85→10→60 | 20+55+75+50 = **200** |
-| SSTF | Kacher ta | 50→60→85→30→10 | **110** |
-| SCAN | Lift: shesh matha porjonto, tarpor ulta | 50→60→85→**99**→30→10 | **138** |
-| C-SCAN | Shesh matha, shurute lafiye abar upor e | 50→60→85→99→**0**→10→30 | **178** |
-| LOOK | SCAN, kintu shesh **request** porjonto | 50→60→85→30→10 | **110** |
-| C-LOOK | C-SCAN, kintu shesh request porjonto | 50→60→85→10→30 | **130** |
+| FCFS | First come, first served | 50→30→85→10→60 | 20+55+75+50 = **200** |
+| SSTF | Shortest seek time first: nearest request next | 50→60→85→30→10 | **110** |
+| SCAN | Lift (elevator): go to the end of the disk, then reverse | 50→60→85→**99**→30→10 | **138** |
+| C-SCAN | Go to the end, jump back to the start, go up again | 50→60→85→99→**0**→10→30 | **178** |
+| LOOK | Like SCAN, but turn at the last **request**, not the disk end | 50→60→85→30→10 | **110** |
+| C-LOOK | Like C-SCAN, but only up to the last request | 50→60→85→10→30 | **130** |
 
-- SSTF e dur er request **starve** korte pare.
-- C-SCAN shobai ke shoman wait dey.
-- Kichu boi C-SCAN er 99→0 laf ta gone na. Answer e likhe dio: "return jump count kora hoyeche".
-- **SSD te head nei**, tai eta lage na.
+- With SSTF, far-away requests can **starve**.
+- C-SCAN gives everyone a more uniform waiting time.
+- Some books do not count C-SCAN's 99→0 return jump. In the exam, write a note: "the return jump is counted".
+- **An SSD has no head**, so disk scheduling is not needed for it.
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] SCAN ar LOOK er difference?
-- [ ] Kon ta te starvation hote pare?
-- [ ] SSD te keno lage na?
+- [ ] What is the difference between SCAN and LOOK?
+- [ ] Which algorithm can cause starvation?
+- [ ] Why is disk scheduling not needed for an SSD?
 
 ## Practice
 

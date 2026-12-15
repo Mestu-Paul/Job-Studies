@@ -1,50 +1,50 @@
 # Operating System & Linux
 
-Protita note chhoto, ar ekta matro topic. Ekta shesh koro, tick dao, tarpor porer ta.
+Each note is short and covers one topic. Finish one, tick it, then move to the next.
 
-**Ekta note shesh mane 4 ta kaj:** pora → "Na dekhe bolo" → MCQ → written.
+**Finishing a note means 4 steps:** read → "Self-check" → MCQ → written.
 
-## Progress (21 ta note)
+## Progress (21 notes)
 
-### Din 1
+### Day 1
 
-- [ ] [01. OS Basics ar Kernel](notes/01-os-basics.md) — MCQ 8 ta
-- [ ] [02. Boot Process](notes/02-boot-process.md) — MCQ 8 ta
-- [ ] [03. Process, State, PCB](notes/03-process.md) — MCQ 7 ta, written Q1
-- [ ] [04. fork(), Zombie, Orphan](notes/04-fork-zombie-orphan.md) — MCQ 3 ta, written Q2
-- [ ] [05. Thread](notes/05-thread.md) — MCQ 5 ta, written Q3
+- [ ] [01. OS Basics and Kernel](notes/01-os-basics.md) — 8 MCQs
+- [ ] [02. Boot Process](notes/02-boot-process.md) — 8 MCQs
+- [ ] [03. Process, State, PCB](notes/03-process.md) — 7 MCQs, written Q1
+- [ ] [04. fork(), Zombie, Orphan](notes/04-fork-zombie-orphan.md) — 3 MCQs, written Q2
+- [ ] [05. Thread](notes/05-thread.md) — 5 MCQs, written Q3
 
-### Din 2
+### Day 2
 
-- [ ] [06. CPU Scheduling 1: FCFS, SJF, SRTF](notes/06-scheduling-fcfs-sjf-srtf.md) — MCQ 7 ta, written Q4 (FCFS, SJF, SRTF)
-- [ ] [07. CPU Scheduling 2: Round Robin, Priority](notes/07-scheduling-rr-priority.md) — MCQ 5 ta, written Q4 (RR), Q5
+- [ ] [06. CPU Scheduling 1: FCFS, SJF, SRTF](notes/06-scheduling-fcfs-sjf-srtf.md) — 7 MCQs, written Q4 (FCFS, SJF, SRTF)
+- [ ] [07. CPU Scheduling 2: Round Robin, Priority](notes/07-scheduling-rr-priority.md) — 5 MCQs, written Q4 (RR), Q5
 
-### Din 3
+### Day 3
 
-- [ ] [08. Synchronization, Mutex, Semaphore](notes/08-synchronization.md) — MCQ 8 ta, written Q6, Q9
-- [ ] [09. Deadlock](notes/09-deadlock.md) — MCQ 7 ta, written Q7
-- [ ] [10. Banker's Algorithm](notes/10-bankers-algorithm.md) — MCQ 3 ta, written Q8
+- [ ] [08. Synchronization, Mutex, Semaphore](notes/08-synchronization.md) — 8 MCQs, written Q6, Q9
+- [ ] [09. Deadlock](notes/09-deadlock.md) — 7 MCQs, written Q7
+- [ ] [10. Banker's Algorithm](notes/10-bankers-algorithm.md) — 3 MCQs, written Q8
 
-### Din 4
+### Day 4
 
-- [ ] [11. Memory Allocation ar Fragmentation](notes/11-memory-fragmentation.md) — MCQ 1 ta, written Q10
-- [ ] [12. Paging, Address Translation, TLB](notes/12-paging-tlb.md) — MCQ 9 ta, written Q11, Q12
+- [ ] [11. Memory Allocation and Fragmentation](notes/11-memory-fragmentation.md) — 1 MCQ, written Q10
+- [ ] [12. Paging, Address Translation, TLB](notes/12-paging-tlb.md) — 9 MCQs, written Q11, Q12
 
-### Din 5
+### Day 5
 
-- [ ] [13. Virtual Memory, Page Fault, Thrashing](notes/13-virtual-memory.md) — MCQ 6 ta, written Q13
-- [ ] [14. Page Replacement: FIFO, LRU, Optimal](notes/14-page-replacement.md) — MCQ 4 ta, written Q14
+- [ ] [13. Virtual Memory, Page Fault, Thrashing](notes/13-virtual-memory.md) — 6 MCQs, written Q13
+- [ ] [14. Page Replacement: FIFO, LRU, Optimal](notes/14-page-replacement.md) — 4 MCQs, written Q14
 
-### Din 6 (7 h)
+### Day 6 (7 h)
 
 - [ ] [15. Disk Scheduling](notes/15-disk-scheduling.md), written Q15
 - [ ] [16. File System](notes/16-file-system.md), written Q16
-- [ ] [17. I/O, Interrupt, System Call](notes/17-io-interrupt-system-call.md) — MCQ 9 ta, written Q17 (a)
-- [ ] [18. Linux Permission ar Important File](notes/18-linux-permission-files.md) — MCQ 11 ta, written Q17 (b)
-- [ ] [19. Linux Commands](notes/19-linux-commands.md) — MCQ 12 ta
-- [ ] [20. Windows Commands ar Shortcut](notes/20-windows-commands.md) — MCQ 7 ta
+- [ ] [17. I/O, Interrupt, System Call](notes/17-io-interrupt-system-call.md) — 9 MCQs, written Q17 (a)
+- [ ] [18. Linux Permissions and Important Files](notes/18-linux-permission-files.md) — 11 MCQs, written Q17 (b)
+- [ ] [19. Linux Commands](notes/19-linux-commands.md) — 12 MCQs
+- [ ] [20. Windows Commands and Shortcuts](notes/20-windows-commands.md) — 7 MCQs
 
-### Din 7 (7 h)
+### Day 7 (7 h)
 
 - [ ] [21. Final Revision](notes/21-final-revision.md)
 
@@ -53,10 +53,10 @@ Protita note chhoto, ar ekta matro topic. Ekta shesh koro, tick dao, tarpor pore
 - [mcq-01](mcq-01.md): OS basics, boot, process, thread
 - [mcq-02](mcq-02.md): scheduling, synchronization, deadlock
 - [mcq-03](mcq-03.md): memory, I/O, system call
-- [mcq-04](mcq-04.md): Linux ar Windows command
-- [written-01](written-01.md): 17 ta written question, model answer shoho
+- [mcq-04](mcq-04.md): Linux and Windows commands
+- [written-01](written-01.md): 17 written questions with model answers
 
-## Exam e ki ashe
+## What the exam asks
 
 - Role/functions of an OS, OS types (batch, multiprogramming, time-sharing, real-time), kernel types (monolithic vs microkernel vs hybrid, plus nanokernel and exokernel) with examples.
 - Boot process: where BIOS/UEFI lives (ROM/flash), POST, boot order, MBR vs GPT, bootloader, PXE network boot.

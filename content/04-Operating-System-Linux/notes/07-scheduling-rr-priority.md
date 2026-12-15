@@ -1,38 +1,40 @@
 # 07. CPU Scheduling 2: Round Robin, Priority
 
-## Age bujho
+## Understand first
 
-### Round Robin (q = 2): shobai ektu ektu
+### Round Robin (q = 2): everyone gets a small turn
 
-Note 06 er same example: A (arrival 0, burst 5), B (1, 2), C (2, 1).
+Each process runs for at most one **time quantum** (q), then goes to the back of the ready queue.
 
-Queue ta likhe likhe koro, mathay rakhte jeyo na.
+Same example as note 06: A (arrival 0, burst 5), B (1, 2), C (2, 1).
 
-| Time | Cholche | Er por queue |
+Write the queue down step by step; don't try to keep it in your head.
+
+| Time | Running | Queue after this |
 |---|---|---|
-| 0–2 | A (baki 3) | B, C, A |
-| 2–4 | B (shesh) | C, A |
-| 4–5 | C (shesh) | A |
-| 5–8 | A (shesh) | — |
+| 0–2 | A (3 left) | B, C, A |
+| 2–4 | B (done) | C, A |
+| 4–5 | C (done) | A |
+| 5–8 | A (done) | — |
 
 WT: A 3, B 1, C 2 → avg **2**
 
-> **Rule:** ek-i shomoy e notun process ashle ar purono tar quantum shesh hole, **notun ta age** queue te dhoke (shadharon convention). t = 2 te tai C age, A pore.
+> **Rule:** if a new process arrives at the same moment an old one's quantum ends, the **new one enters the queue first** (the usual convention). That is why at t = 2, C goes before A.
 
-- q khub boro → FCFS hoye jay. q khub chhoto → shudhu context switch.
+- q very large → RR becomes FCFS. q very small → the CPU spends most of its time on context switches.
 
-### Priority ar starvation
+### Priority and starvation
 
-VIP customer ashtei thakle shadharon customer konodin khabar pabe na = **starvation**. Solution **aging**: joto boshe thakbe, priority toto barbe.
+Each process has a priority; the highest-priority ready process runs. If VIP customers keep arriving, an ordinary customer may never get served = **starvation**. Solution: **aging**, the longer a process waits, the higher its priority becomes.
 
-### Kon ta kobe
+### Which one when
 
-| Question e thakle | Answer |
+| If the question mentions | Answer |
 |---|---|
 | Minimum average waiting time | SJF / SRTF |
 | Convoy effect | FCFS |
 | Time-sharing, fair | Round Robin |
-| Starvation hoy na | FCFS, RR |
+| No starvation | FCFS, RR |
 | Preemptive | SRTF, RR |
 
 ## Revision sheet
@@ -53,11 +55,11 @@ Starvation possible: SJF, SRTF, priority, multilevel queue. Never: FCFS, RR.
 
 Tips: draw the Gantt chart; at every arrival/completion re-check the ready queue (preemptive); on ties use FCFS order; WT for preemptive = CT − AT − BT (don't add pieces by hand).
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] Quantum khub boro hole ki hoy?
-- [ ] Starvation er solution ki?
-- [ ] Kon duita algorithm e starvation hoy na?
+- [ ] What happens if the time quantum is very large?
+- [ ] What is the solution to starvation?
+- [ ] Which two algorithms never cause starvation?
 
 ## Practice
 

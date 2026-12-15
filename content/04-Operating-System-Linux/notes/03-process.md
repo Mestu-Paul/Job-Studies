@@ -1,6 +1,6 @@
 # 03. Process, State, PCB
 
-## Age bujho
+## Understand first
 
 A **program** is a file sitting on disk, doing nothing (for example `/usr/bin/firefox`). A **process** is that program **while it is running**: loaded into memory, with the CPU executing it. Open Firefox three times and you get **three processes** from **one program**.
 
@@ -116,13 +116,29 @@ Example: q = 20 ms, s = 5 ms → 20 / (20 + 5) = 20 / 25 = **80%** useful work, 
 
 ### Preemption
 
-Taking the CPU away from a running process **before it has finished or asked for I/O**. Happens when its time quantum expires (timer interrupt) or a higher-priority process becomes ready. The preempted process goes **Running → Ready**, because it still wants the CPU.
+The OS **forcibly takes the CPU away** from a running process **while the process still wants it**. This happens when:
+
+- its time quantum expires (timer interrupt), or
+- a higher-priority process becomes ready.
+
+The preempted process goes **Running → Ready**, because it still wants the CPU and waits for its next turn.
+
+**Asking for I/O is not preemption.** There the process **gives up the CPU itself**, because it cannot continue until the I/O finishes. So it goes **Running → Waiting**, not Ready.
+
+| What happened | Transition | Preemption? |
+|---|---|---|
+| Time quantum expired / higher-priority process arrived | Running → Ready | **Yes** (OS took the CPU) |
+| Process asked for I/O | Running → Waiting | No (process gave up the CPU itself) |
+| I/O finished | Waiting → Ready | No (it does not go straight to Running) |
+| Process finished | Running → Terminated | No |
 
 ### Degree of multiprogramming
 
 The **number of processes in memory** at the same time. More processes in memory → more chances that one of them is ready when the CPU becomes free. Too many → memory runs out and the system slows down.
 
 ### Schedulers
+
+A **scheduler** is the part of the OS that **decides which process gets a resource (mainly the CPU) and when**. Many processes want the CPU, but one core can run only one at a time, so the scheduler picks who goes next.
 
 The OS has three kinds of scheduler, each deciding something different:
 
@@ -181,7 +197,7 @@ Save state of current process into its PCB → load saved state of next process.
 | Medium-term | Swaps processes out/in (reduces multiprogramming) | Medium |
 | Dispatcher | Actually gives CPU: context switch, switch to user mode, jump to PC. Time taken = dispatch latency | — |
 
-## Na dekhe bolo
+## Self-check (without looking)
 
 - [ ] Draw the 5-state diagram with the cause of every arrow.
 - [ ] Why are Waiting → Running and Ready → Waiting impossible?

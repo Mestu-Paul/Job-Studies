@@ -1,46 +1,46 @@
 # 08. Synchronization, Mutex, Semaphore
 
-## Age bujho
+## Understand first
 
-Bank account e 1000 taka. Duita ATM theke eksathe 500 kore tulcho:
-1. ATM-1 porlo: 1000
-2. ATM-2 porlo: 1000
-3. ATM-1 likhlo: 500
-4. ATM-2 likhlo: 500
+A bank account has 1000 Tk. You withdraw 500 from two ATMs at the same moment:
+1. ATM-1 reads the balance: 1000
+2. ATM-2 reads the balance: 1000
+3. ATM-1 writes: 500
+4. ATM-2 writes: 500
 
-1000 taka beriye gelo, kintu account e 500 ache. Eta **race condition**: result nirbhor korche ke kokhon cholche tar upor. Je code e shared data te hat dewa hoy sheta **critical section**.
+1000 Tk came out, but the account still shows 500. This is a **race condition**: the result depends on which process runs when. The part of the code that touches shared data is the **critical section**.
 
-**Bhalo solution er 3 ta shorto**, ekta toilet er line diye:
-- **Mutual exclusion:** bhitore ekjon-i.
-- **Progress:** khali thakle je jete chay she jete parbe, bahire ghumano lok atkabe na.
-- **Bounded waiting:** tomar shamne ononto kal keu dhukte parbe na.
+**3 requirements of a correct solution**, explained with a queue for one toilet:
+- **Mutual exclusion:** only one person inside at a time.
+- **Progress:** if it is empty, someone who wants to go in can go in; a person sleeping outside cannot block it.
+- **Bounded waiting:** others cannot keep going ahead of you forever.
 
 ### Mutex vs semaphore
 
-- **Mutex** = toilet er **ek-i chabi**. Je niyeche shei ferot dibe (ownership).
-- **Semaphore** = parking er **khali slot er board**. 5 ta slot: gari dhukle 4 (wait/P), ber hole 5 (signal/V). 0 hole wait.
+- **Mutex** = the toilet's **single key**. Whoever took it must return it (ownership).
+- **Semaphore** = a parking lot's **free-slots board**. 5 slots: a car enters → 4 (wait/P), a car leaves → 5 (signal/V). At 0, the next car waits.
 
-Hishab: S = 7, 10 ta P, 4 ta V → 7 − 10 + 4 = **1**.
+Calculation: S = 7, 10 P operations, 4 V operations → 7 − 10 + 4 = **1**.
 
 ### Producer–consumer
 
-Chef (producer) plate rakhe, waiter (consumer) ney. Counter e N ta plate er jayga.
-- `empty` = koyta jayga khali (shuru N). Chef wait kore **jayga** na thakle.
-- `full` = koyta plate ready (shuru 0). Waiter wait kore **plate** na thakle.
-- `mutex` = counter e ek shomoy ekjon (shuru 1).
+The chef (producer) puts plates on the counter; the waiter (consumer) takes them. The counter holds N plates.
+- `empty` = number of free spaces (starts at N). The chef waits when there is **no space**.
+- `full` = number of ready plates (starts at 0). The waiter waits when there is **no plate**.
+- `mutex` = only one person at the counter at a time (starts at 1).
 
 ```
-Chef:   wait(empty); wait(mutex); rakho; signal(mutex); signal(full);
-Waiter: wait(full);  wait(mutex); nao;   signal(mutex); signal(empty);
+Chef:   wait(empty); wait(mutex); put plate;  signal(mutex); signal(full);
+Waiter: wait(full);  wait(mutex); take plate; signal(mutex); signal(empty);
 ```
 
-**Keno mutex age na?** Counter bhorti. Chef age mutex nilo, tarpor empty er jonno wait. Waiter plate shoraibe, kintu mutex chef er hate. Duijon-i atke gelo = deadlock.
-Mone rakho: **age count, pore lock**.
+**Why not take the mutex first?** Suppose the counter is full. The chef takes the mutex first, then waits for `empty`. The waiter wants to take a plate, but the chef holds the mutex. Both are stuck = deadlock.
+Remember: **count first, lock second**.
 
 ### Dining philosophers
 
-5 jon gol table e, 5 ta kata-chamoch, khete 2 ta lage. Shobai eksathe **bam er ta** nilo → shobai dan er tar jonno wait → deadlock.
-Fix: ekjon **ulta order** e nibe, ba ek shomoy e max 4 jon boshbe.
+5 philosophers at a round table, 5 forks, each needs 2 forks to eat. If all pick up their **left fork** at the same time, all wait for the right one → deadlock.
+Fix: one philosopher picks up forks in the **opposite order**, or allow at most 4 at the table at a time.
 
 ## Revision sheet
 
@@ -69,11 +69,11 @@ Trap: swapping the order to `wait(mutex)` before `wait(empty)` can deadlock.
 
 Other classics: readers–writers (writer starvation), dining philosophers (all pick left fork → deadlock; fix: allow ≤ 4 at table, asymmetric pick-up).
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] Critical section solution er 3 ta shorto?
-- [ ] S = 5, 8 ta P, 4 ta V. Final value koto? (answer: 1)
-- [ ] Producer keno age empty, pore mutex ney?
+- [ ] What are the 3 requirements of a critical-section solution?
+- [ ] S = 5, 8 P operations, 4 V operations. What is the final value? (answer: 1)
+- [ ] Why does the producer wait on `empty` before `mutex`?
 
 ## Practice
 

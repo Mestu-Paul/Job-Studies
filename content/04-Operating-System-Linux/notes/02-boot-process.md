@@ -1,6 +1,6 @@
 # 02. Boot Process
 
-## Age bujho
+## Understand first
 
 RAM is empty at power-on, so the first instruction cannot come from RAM. It comes from the **firmware on the motherboard's flash chip**, which keeps its contents without power.
 
@@ -189,11 +189,11 @@ Power on → firmware (BIOS/UEFI in ROM / flash EEPROM) → POST
 | Cold vs warm boot | Power-on start vs restart without power-off |
 | Linux PIDs | PID 1 = systemd (or init); PID 0 = idle/swapper; PID 2 = kthreadd |
 
-## Na dekhe bolo
+## Self-check (without looking)
 
 - [ ] Name the 7 steps from power button to login, and say who loads whom.
-- [ ] MBR ar GPT er difference?
-- [ ] PXE ki, kon duita protocol use kore?
+- [ ] What is the difference between MBR and GPT?
+- [ ] What is PXE, and which two protocols does it use?
 
 ## Practice
 
@@ -201,4 +201,4 @@ Power on → firmware (BIOS/UEFI in ROM / flash EEPROM) → POST
 
 ---
 
-[← OS Basics ar Kernel](01-os-basics.md) · [Index](../README.md) · [Process, State, PCB →](03-process.md)
+[← OS Basics and Kernel](01-os-basics.md) · [Index](../README.md) · [Process, State, PCB →](03-process.md)

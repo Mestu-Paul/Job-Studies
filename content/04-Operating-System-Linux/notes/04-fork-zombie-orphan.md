@@ -1,34 +1,49 @@
 # 04. fork(), Zombie, Orphan
 
-## Age bujho
+## Understand first
 
-### fork(): photocopy
+### fork(): a photocopy of the process
 
-`fork()` process er photocopy banay. Duita-i **fork er porer line** theke chole.
-- Child pay **0**, parent pay **child er PID**.
+`fork()` creates a copy of the calling process. The original is the **parent**, the copy is the **child**. Both continue running from **the line right after the fork()**. The child does not start the program again from the top.
+
+The only difference is the value fork() returns:
+- The **child** gets **0**.
+- The **parent** gets the **child's PID** (a positive number).
+- If fork() fails, it returns **−1** and no child is created.
 
 ```c
 fork();
 fork();
 printf("X");
 ```
-1 → 2 → 4 process, tai X 4 bar. Sutro: n ta fork porpor = **2ⁿ process**, notun child 2ⁿ − 1.
+1 process → 2 after the first fork → 4 after the second, so X is printed 4 times. Rule: n fork() calls in a row = **2ⁿ processes**, of which 2ⁿ − 1 are new children.
 
-Kintu `if` thakle sutro cholbe na, tree aka lagbe:
+But if there is an `if`, the rule does not work. Draw a tree instead:
 
 ```c
 if (fork() == 0)
     fork();
 printf("X");
 ```
-- Parent: if false, shudhu print → 1
-- Child: if true, abar fork → child + grandchild → 2
+- Fork #1 creates a child C. The `if` asks each process "am I the child?"
+- Parent P: fork() returned C's PID, not 0 → the `if` is false → only prints → **1**
+- Child C: fork() returned 0 → the `if` is true → calls fork #2, creating grandchild G
+- G starts right after fork #2, so it goes straight to `printf`. It never re-checks the `if`, so it does not fork again.
+- C and G both print → **2**
 - Total **3**
+
+```
+P ──fork #1──> C ──fork #2──> G
+│              │              │
+X              X              X
+```
+
+Tricks: `if (fork() == 0)` → only the child enters. `if (fork() > 0)` or `if (fork())` → only the parent enters. A fork() inside a loop is not recursion: each child just runs the remaining loop rounds.
 
 ### Zombie vs orphan
 
-- **Zombie:** child er kaj shesh, kintu parent `wait()` kore result ney nai. Ranna shesh, kintu bill khatay ekhono ache. CPU ba RAM khay na, shudhu process table er ekta entry.
-- **Orphan:** parent age more geche, child ekhono cholche. systemd (PID 1) take dottok ney.
+- **Zombie:** the child has finished, but the parent has not called `wait()` to collect its exit status. Like a finished order whose bill is still open in the book. A zombie uses no CPU or RAM, only one entry in the process table.
+- **Orphan:** the parent died first while the child is still running. init/systemd (PID 1) adopts it.
 
 ## Revision sheet
 
@@ -46,11 +61,11 @@ printf("X");
 
 IPC methods: shared memory (fast, needs sync) and message passing (pipes, message queues, sockets, signals).
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] 3 ta fork() porpor thakle total koyta process?
-- [ ] Child e fork() ki return kore?
-- [ ] Zombie ar orphan er difference?
+- [ ] With 3 fork() calls in a row, how many processes are there in total?
+- [ ] What does fork() return in the child?
+- [ ] What is the difference between a zombie and an orphan?
 
 ## Practice
 

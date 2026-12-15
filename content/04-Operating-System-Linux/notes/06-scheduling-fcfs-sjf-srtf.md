@@ -1,15 +1,17 @@
 # 06. CPU Scheduling 1: FCFS, SJF, SRTF
 
-## Age bujho
+## Understand first
 
-Chef ekta, order onek. Ke age? Protita algorithm shudhu ei question er alada answer.
+One chef, many orders. Who gets served first? Each scheduling algorithm is just a different answer to this question.
 
-**3 ta sutro, er baire kichu lage na:**
-- TAT = Completion − Arrival *(customer dhokar por theke khabar pawa porjonto)*
-- WT = TAT − Burst *(tar moddhe koto khon shudhu boshe chilo)*
-- Response = prothom CPU pawa − Arrival
+**3 formulas, nothing else needed:**
+- TAT (turnaround time) = Completion − Arrival *(from the moment the customer walks in until the food arrives)*
+- WT (waiting time) = TAT − Burst *(how much of that time was spent just sitting)*
+- Response time = first time on CPU − Arrival
 
-Ekta-i example shob algorithm e:
+Burst time = how much CPU time the process needs.
+
+One example for every algorithm:
 
 | Process | Arrival | Burst |
 |---|---|---|
@@ -17,7 +19,7 @@ Ekta-i example shob algorithm e:
 | B | 1 | 2 |
 | C | 2 | 1 |
 
-### FCFS: je age she age
+### FCFS (First Come, First Served): whoever comes first runs first
 
 ```
 | A     | B   | C |
@@ -25,32 +27,32 @@ Ekta-i example shob algorithm e:
 ```
 WT: A = 0, B = 7−1−2 = 4, C = 8−2−1 = 5 → avg **3**
 
-C er kaj matro 1, tobu 5 boshe thaklo. Boro truck er pichone chhoto gari atke thakar moto, tai naam **convoy effect**.
+C needs only 1 unit of work but waits 5. Like small cars stuck behind a slow truck, hence the name **convoy effect**.
 
-### SJF: chhoto ta age, kintu majhpothe thamano jabe na
+### SJF (Shortest Job First): shortest job first, but no interrupting
 
-t = 0 te shudhu A ache, tai A-i cholbe. t = 5 e B(2) ar C(1) duita-i ache, chhoto C age.
+At t = 0 only A has arrived, so A runs. At t = 5, both B (2) and C (1) are waiting, so the shorter one, C, goes first.
 ```
 | A     | C | B   |
 0       5   6     8
 ```
 WT: A 0, B 5, C 3 → avg **2.67**
 
-> Common bhul: t = 0 te C ke age dewa. C tokhon **ashei nai**. Protibar dekho: *ekhon porjonto ke ke esheche?*
+> Common mistake: running C first at t = 0. C **has not arrived yet** then. Each time, ask: *who has arrived by now?*
 
-### SRTF: SJF, kintu thamano jay
+### SRTF (Shortest Remaining Time First): SJF with interrupting (preemptive)
 
-Notun keu ashlei tulona: **kar baki kaj shobcheye kom?**
-- t = 0: shudhu A → A
-- t = 1: A baki 4, B 2 → B
-- t = 2: B baki 1, C 1 → tie, B age esheche → B
-- t = 3: A baki 4, C 1 → C
-- t = 4: shudhu A
+Whenever a new process arrives, compare: **who has the least work remaining?**
+- t = 0: only A → A
+- t = 1: A has 4 left, B has 2 → B
+- t = 2: B has 1 left, C has 1 → tie, B arrived first → B
+- t = 3: A has 4 left, C has 1 → C
+- t = 4: only A
 ```
 | A | B   | C | A       |
 0   1     3   4         8
 ```
-WT: A = 8−0−5 = 3, B = 0, C = 4−2−1 = 1 → avg **1.33**. Shobcheye kom.
+WT: A = 8−0−5 = 3, B = 0, C = 4−2−1 = 1 → avg **1.33**. The lowest of all.
 
 ## Revision sheet
 
@@ -69,11 +71,11 @@ WT: A = 8−0−5 = 3, B = 0, C = 4−2−1 = 1 → avg **1.33**. Shobcheye kom.
 | SJF (non-preemptive) | P1 0–8, P2 8–12, P4 12–17, P3 17–26 | 0, 7, 15, 9 | 7.75 |
 | SRTF | P1 0–1, P2 1–5, P4 5–10, P1 10–17, P3 17–26 | 9, 0, 15, 2 | 6.5 |
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] TAT ar WT er sutro?
-- [ ] Convoy effect ki?
-- [ ] Uporer A, B, C er SRTF Gantt chart na dekhe aako.
+- [ ] What are the formulas for TAT and WT?
+- [ ] What is the convoy effect?
+- [ ] Draw the SRTF Gantt chart for A, B, C above without looking.
 
 ## Practice
 

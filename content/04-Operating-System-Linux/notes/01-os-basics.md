@@ -1,53 +1,53 @@
-# 01. OS Basics ar Kernel
+# 01. OS Basics and Kernel
 
-## Age bujho
+## Understand first
 
-Puro OS e ekta-i story cholbe: **Rahim er restaurant**.
+An **operating system (OS)** is the software that manages the computer's hardware and provides services to programs. One story runs through all the OS notes: **Rahim's restaurant**.
 
 | Restaurant | Computer |
 |---|---|
 | Rahim (manager) | Operating system |
 | Chef | CPU |
-| Kitchen er table | RAM |
+| Kitchen table | RAM |
 | Store room | Disk |
 | Recipe book | Program |
-| Ekta order ja ekhon ranna hocche | Process |
-| Waiter, bazar er lok | I/O device |
+| An order being cooked right now | Process |
+| Waiters, people who go to the market | I/O devices |
 
-OS chara prottek program ke nijei disk, keyboard, RAM control korte hoto. Duita program eksathe printer e likhle page e duitar lekha mishe jeto. Tai majhkhane ekjon manager lage: **OS resource bhag kore dey ar hardware er jhamela lukiye rakhe.**
+Without an OS, every program would have to control the disk, keyboard and RAM by itself. If two programs printed at the same time, their text would mix on the page. So a manager is needed in the middle: **the OS shares out the resources and hides the details of the hardware.**
 
-**6 ta main kaj:** process, memory, file, device (I/O), security, user interface.
-- Prothom 4 ta resource bhag kora: chef (CPU), table (RAM), store room (file), waiter (device).
-- Security: kitchen e baire er keu dhukbe na.
-- User interface: customer Rahim er sathe kotha bole menu ba counter diye (CLI / GUI).
+**6 main functions:** process, memory, file, device (I/O), security, user interface.
+- The first 4 share out resources: the chef (CPU), the table (RAM), the store room (files), the waiters (devices).
+- Security: no outsider enters the kitchen.
+- User interface: customers talk to Rahim through a menu or a counter (CLI / GUI).
 
-> Fixed shonkha nei. Kono boi e storage, networking, error detection, job accounting alada kore likhe, tai list 9-10 ta porjonto hoy. Exam e shonkha na, **"kon ta OS er kaj na?"** ashe: compiling, word processing er moto application er kaj.
+> There is no fixed number. Some books list storage, networking, error detection and job accounting separately, so lists go up to 9–10. The exam does not ask for the number; it asks **"which of these is NOT a function of the OS?"**: application work such as compiling or word processing.
 
-### Batch theke multitasking, ekta line e story
+### From batch to multitasking, one line each
 
-- **Batch:** chef ek order shesh na kore porer ta dhore na. Majhe kono kotha nei.
-- **Multiprogramming:** biryani chulay, chef boshe nei, salad katche. Goal: **CPU ke busy rakha**.
-- **Time-sharing / multitasking:** chef protita order ke 2 minute kore dey, shob customer mone kore tar kaj hocche. Goal: **fast response**.
-- **Multiprocessing:** shotti shotti ekadhik chef.
-- **Real-time:** deadline miss kora jabe na. Airbag = **hard**, video streaming = **soft**.
+- **Batch:** the chef does not start the next order until the current one is finished. No interaction in between.
+- **Multiprogramming:** while the biryani is on the stove, the chef does not sit idle but cuts the salad. Goal: **keep the CPU busy**.
+- **Time-sharing / multitasking:** the chef gives every order 2 minutes in turn, so every customer feels their order is being worked on. Goal: **fast response**.
+- **Multiprocessing:** there really is more than one chef.
+- **Real-time:** a deadline must not be missed. Airbag = **hard**, video streaming = **soft**.
 
-> Trap: multiprogramming er jonno ekta CPU-i enough. Multiprocessing e ekadhik CPU lage.
+> Trap: one CPU is enough for multiprogramming. Multiprocessing needs more than one CPU.
 
-### Kernel ar dual mode
+### Kernel and dual mode
 
-Kitchen e shudhu staff dhukte pare. Customer kichu chaile **waiter ke bole**.
+The **kernel** is the core of the OS. Only staff can enter the kitchen. A customer who wants something **asks a waiter**.
 - Customer area = **user mode** (mode bit 1)
 - Kitchen = **kernel mode** (mode bit 0)
-- Waiter ke order dewa = **system call**
+- Giving the order to the waiter = **system call**
 
-Keno? Kono program jodi direct disk e likhte parto, ekta bug e puro disk noshto hoto.
+Why? If any program could write to the disk directly, a single bug could destroy the whole disk.
 
-**5 rokom kernel:**
-- Monolithic (Linux): shob staff ek kitchen e. Kotha bola fast, kintu ekjon agun lagale puro kitchen bondho.
-- Microkernel (QNX, MINIX): kitchen e shudhu chef, baki shobai alada room e. Ekjon er problem onno ke chhoy na, kintu protibar message pathate hoy, tai **slow**.
-- Hybrid (Windows, macOS): majhamajhi.
-- Nanokernel: kitchen e chef o nei, shudhu ghonta ar ghori (interrupt, timer). Microkernel er cheyeo chhoto. Embedded/real-time ar virtualization layer e.
-- Exokernel: Rahim kichu sajiye dey na, shudhu bole kon chula kar. Customer nijei ranna kore (app nijei hardware manage kore). Research.
+**5 types of kernel:**
+- **Monolithic** (Linux): all staff work in one kitchen. Communication is fast, but if one person starts a fire, the whole kitchen shuts down.
+- **Microkernel** (QNX, MINIX): only the chef is in the kitchen; everyone else works in separate rooms. One person's problem does not affect the others, but every request needs a message, so it is **slower**.
+- **Hybrid** (Windows, macOS): in between.
+- **Nanokernel:** not even the chef is in the kitchen, only the bell and the clock (interrupts, timer). Even smaller than a microkernel. Used in embedded/real-time systems and virtualization layers.
+- **Exokernel:** Rahim arranges nothing; he only says which stove belongs to whom. Customers cook for themselves (applications manage the hardware). Research only.
 
 ## Revision sheet
 
@@ -76,12 +76,12 @@ Keno? Kono program jodi direct disk e likhte parto, ekta bug e puro disk noshto 
 
 > Micro vs nano: microkernel keeps IPC + basic scheduling + memory; nanokernel keeps less — mostly interrupt and timer handling. Some books treat **picokernel** as another name for nanokernel.
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] OS er 6 ta main kaj ki?
-- [ ] Multiprogramming ar multiprocessing er difference?
-- [ ] Microkernel keno slow?
-- [ ] 5 rokom kernel er nam, ar nanokernel e kernel er bhitore ki thake?
+- [ ] What are the 6 main functions of an OS?
+- [ ] What is the difference between multiprogramming and multiprocessing?
+- [ ] Why is a microkernel slower?
+- [ ] Name the 5 kernel types. What stays inside a nanokernel?
 
 ## Practice
 

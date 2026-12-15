@@ -1,13 +1,13 @@
 # Operating System — Written Practice 01
 
-17 ta question, protita **10 marks**. Answer English e, karon exam e erokom-i likhbe.
+17 questions, **10 marks** each. Answer in English, the way you will write in the exam.
 
-**Kivabe korbe**
-1. Kagoje lekho, calculator chara. Prothom bar 10 minute, pore **6 minute**.
-2. Tarpor answer khule **marking point** dekhe nijeke number dao.
-3. 7 er kom pele 3 din por abar.
+**How to practise**
+1. Write on paper, without a calculator. 10 minutes the first time, later **6 minutes**.
+2. Then open the answer and mark yourself using the **marking points**.
+3. If you score below 7, try again after 3 days.
 
-Bujhte problem hole [README](README.md) theke oi topic er note khulo.
+If something is unclear, open that topic's note from the [README](README.md).
 
 | Q | Topic | Score 1 | Score 2 |
 |---|---|---|---|
@@ -119,7 +119,7 @@ The parent skips the second fork, so only 3 processes reach printf.
 | P3 | 2 | 2 |
 | P4 | 3 | 3 |
 
-*(Exam e shadharonoto 1–2 ta algorithm ashe. Practice er jonno ekhane 4 ta.)*
+*(The exam usually asks for 1–2 algorithms. Here there are 4 for practice.)*
 
 <details><summary>Answer</summary>
 

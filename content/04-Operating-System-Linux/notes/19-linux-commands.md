@@ -62,11 +62,11 @@ Example: `grep "404" access.log | wc -l` → number of lines containing 404.
 | 15 | SIGTERM | Default `kill` |
 | 19 / 20 | SIGSTOP / SIGTSTP | Stop / Ctrl+Z |
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] df ar du er difference?
-- [ ] ps ar top er difference?
-- [ ] > ar >> er difference?
+- [ ] What is the difference between df and du?
+- [ ] What is the difference between ps and top?
+- [ ] What is the difference between > and >>?
 
 ## Practice
 
@@ -74,4 +74,4 @@ Example: `grep "404" access.log | wc -l` → number of lines containing 404.
 
 ---
 
-[← Linux Permission ar Important File](18-linux-permission-files.md) · [Index](../README.md) · [Windows Commands ar Shortcut →](20-windows-commands.md)
+[← Linux Permissions and Important Files](18-linux-permission-files.md) · [Index](../README.md) · [Windows Commands and Shortcuts →](20-windows-commands.md)

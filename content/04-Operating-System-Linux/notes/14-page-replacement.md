@@ -1,25 +1,27 @@
 # 14. Page Replacement: FIFO, LRU, Optimal
 
-## Age bujho
+## Understand first
 
-### Page replacement: kake shorabo?
+### Page replacement: which page to remove?
 
-3 ta frame, string: 1, 2, 3, 1, 4, 2, 5
+When a page fault happens and every frame is full, the OS must remove one page to make room.
 
-Prothom 4 ta te shob same: 1, 2, 3 fault, 1 hit. Ekhon 4 ashlo, kake ber korbo?
+3 frames, reference string: 1, 2, 3, 1, 4, 2, 5
 
-| Algorithm | Question | Ber hoy |
+The first 4 references are the same for every algorithm: 1, 2, 3 are faults, 1 is a hit. Now 4 arrives. Which page goes out?
+
+| Algorithm | Question it asks | Removed |
 |---|---|---|
-| FIFO | Ke shobcheye **age dhukeche**? | 1 |
-| LRU | Ke shobcheye **onek khon use hoy nai**? | 2 |
-| Optimal | Ke **shamne shobcheye deri te** lagbe? | 1 (ar lagbei na) |
+| FIFO | Who **came in first**? | 1 |
+| LRU | Who has **not been used for the longest time**? | 2 |
+| Optimal | Who will be needed **furthest in the future**? | 1 (never needed again) |
 
-Baki ta: FIFO total **5**, LRU **6** (2 ke ber korar porei abar 2 laglo), Optimal **5**.
+For the full string: FIFO total **5** faults, LRU **6** (2 is needed again right after it was removed), Optimal **5**.
 
-> Ekhane LRU FIFO er cheye kharap holo. Shadharonoto LRU bhalo, kintu **protibar na**. Guarantee shudhu Optimal er.
+> Here LRU did worse than FIFO. LRU is usually better, but **not always**. Only Optimal is guaranteed to give the fewest faults.
 
-- Optimal bastobe banano jay na, karon bhobishyot jana nei. Tulona korar jonno use hoy.
-- **Belady's anomaly:** FIFO te frame **baraleo** fault barte pare. 1,2,3,4,1,2,5,1,2,3,4,5 → 3 frame e 9, 4 frame e 10.
+- Optimal cannot be built in practice, because the OS cannot know the future. It is used as a benchmark for comparison.
+- **Belady's anomaly:** with FIFO, **adding frames** can increase faults. 1,2,3,4,1,2,5,1,2,3,4,5 → 9 faults with 3 frames, 10 with 4.
 
 ## Revision sheet
 
@@ -39,11 +41,11 @@ Counting tip: first k distinct references are always faults (compulsory misses).
 
 **Thrashing**: process spends more time paging than executing; CPU utilisation collapses. Cause: **too high degree of multiprogramming** / too few frames. Fix: working-set model, page-fault-frequency control, reduce multiprogramming (suspend processes), add RAM.
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] LRU kon page ber kore?
-- [ ] Optimal keno bastobe nei?
-- [ ] Belady's anomaly kon algorithm e hoy?
+- [ ] Which page does LRU remove?
+- [ ] Why can Optimal not be used in practice?
+- [ ] Which algorithm shows Belady's anomaly?
 
 ## Practice
 

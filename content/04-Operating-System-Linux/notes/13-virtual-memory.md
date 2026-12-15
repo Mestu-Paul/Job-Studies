@@ -1,22 +1,22 @@
 # 13. Virtual Memory, Page Fault, Thrashing
 
-## Age bujho
+## Understand first
 
-Kitchen er table chhoto, kintu recipe er shob jinish eksathe lage na. Ja **ekhon** lage ta table e (RAM), baki store room e (disk). Tai RAM 8 GB holeo 20 GB er kaj cholte pare.
+**Virtual memory** lets a process run even when it does not fit in RAM. The kitchen table is small, but a recipe does not need every ingredient at once. What is needed **right now** stays on the table (RAM); the rest stays in the store room (disk). That is how a program that needs 20 GB can run on 8 GB of RAM.
 
-**Page fault:** haat barale, jinish table e nei.
-1. Page table e bit = invalid → OS er kache trap
-2. Address ta legal kina check. Na hole program bondho (segmentation fault)
-3. Khali frame khojo, na thakle ekta **victim** shorao
-4. Victim bodlano (**dirty**) hole age disk e likho
-5. Dorkari page disk theke ano
-6. Page table update
-7. **Shei instruction abar** shuru theke
+**Page fault:** you reach for an ingredient and it is not on the table. The steps:
+1. The page table bit is invalid → trap to the OS
+2. Check whether the address is legal. If not, the program is stopped (segmentation fault)
+3. Find a free frame; if none, choose a **victim** page to remove
+4. If the victim was modified (**dirty**), write it to disk first
+5. Read the needed page from disk
+6. Update the page table
+7. **Restart the same instruction** from the beginning
 
 ### Thrashing
 
-Table eto chhoto je chef shara din store room e doure, ranna hoy na. CPU utilization pore jay. OS bhabe "CPU khali", aro process ane, obostha **aro kharap**.
-Fix: process **komao**, RAM barao, working set follow koro.
+The table is so small that the chef spends the whole day running to the store room, and no cooking gets done. CPU utilization drops. The OS thinks "the CPU is idle" and admits more processes, which makes it **even worse**.
+Fix: **reduce** the number of processes, add RAM, follow the working-set model.
 
 ## Revision sheet
 
@@ -34,11 +34,11 @@ Fix: process **komao**, RAM barao, working set follow koro.
 | Working set | Pages used in the last Δ references; give each process its working set |
 | EAT with faults | EAT = (1 − p) × memory time + p × fault service time |
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] Page fault er step gula bolo.
-- [ ] Dirty bit keno lage?
-- [ ] Thrashing hole process barabe na komabe?
+- [ ] List the steps of handling a page fault.
+- [ ] Why is the dirty bit needed?
+- [ ] During thrashing, should the OS add or remove processes?
 
 ## Practice
 

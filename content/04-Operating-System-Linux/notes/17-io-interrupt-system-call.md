@@ -1,11 +1,15 @@
 # 17. I/O, Interrupt, System Call
 
-## Age bujho
+## Understand first
 
-- **Polling:** 1 minute por por dorja khule dekho mehman eshche kina. CPU noshto.
-- **Interrupt:** calling bell bajle jao.
-- **DMA:** darwan ke bolo "shob mal bhitore rekhe **sheshe ekbar** bell dio". Boro data te best.
-- **Spooling:** printer slow, tai print job gula disk e line e thake.
+Ways the CPU can deal with a slow device, explained with a guest arriving at your house:
+
+- **Polling:** you open the door every minute to check whether the guest has come. The CPU wastes its time checking.
+- **Interrupt:** you go to the door only when the doorbell rings. The device tells the CPU when it is ready.
+- **DMA (Direct Memory Access):** you tell the doorman "bring all the goods inside, and ring the bell **only once at the end**". Best for large data transfers.
+- **Spooling:** the printer is slow, so print jobs wait in a queue on the disk.
+
+A **system call** is how a user program asks the kernel to do something it is not allowed to do itself (read a file, create a process). It switches the CPU from user mode to kernel mode.
 
 ## Revision sheet
 
@@ -55,11 +59,11 @@
 
 SMP = symmetric (all CPUs equal, share OS); AMP = asymmetric (master–slave). UMA vs NUMA (non-uniform memory access).
 
-## Na dekhe bolo
+## Self-check (without looking)
 
-- [ ] DMA te CPU koybar interrupt pay?
-- [ ] System call ar library function er ekta kore example?
-- [ ] Spooling kothay use hoy?
+- [ ] How many times is the CPU interrupted in a DMA transfer?
+- [ ] Give one example each of a system call and a library function.
+- [ ] Where is spooling used?
 
 ## Practice
 
@@ -68,4 +72,4 @@ SMP = symmetric (all CPUs equal, share OS); AMP = asymmetric (master–slave). U
 
 ---
 
-[← File System](16-file-system.md) · [Index](../README.md) · [Linux Permission ar Important File →](18-linux-permission-files.md)
+[← File System](16-file-system.md) · [Index](../README.md) · [Linux Permissions and Important Files →](18-linux-permission-files.md)
