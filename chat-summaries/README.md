@@ -12,7 +12,7 @@ Claude Code-এর conversation-এর summary। অন্য PC থেকে �
 - **Exam:** Bangladesh Bank Assistant Director (ICT), 1 ঘণ্টার MCQ, হয়েছে **11 December 2026**। 50টা প্রশ্ন (~40 technical, 5 math, 5 GK), ভুল উত্তরে −0.25। MCQ result আর written date এখনো বাকি।
 - **পরের লক্ষ্য:** BB AD written আর Combined Bank Senior Officer (IT)। 12 সপ্তাহের plan চলছে, 13 Dec 2026 থেকে 6 Mar 2027 পর্যন্ত, written practice আগে। দেখুন `Study-Plan/`।
 - **Format:** study material chat-এ না, file-এ রাখতে হবে। Practice MCQ লাগবে অনেক বেশি পরিমাণে।
-- **Language:** Banglish। Grammar বাংলায়, কিন্তু technical বা ধার করা শব্দ English-এ (address, range, fixed, multiple…)। খাঁটি বাংলা প্রতিশব্দ (ঠিকানা ইত্যাদি) এড়িয়ে চলতে হবে।
+- **Language:** study note (`content/` folder-এর notes, README, written) সব **English-এ** লিখতে হবে, যাতে term-গুলো শেখা হয় আর written exam-এ কাজে লাগে (14 Dec 2026 থেকে)। User কোনো নির্দিষ্ট জিনিস Banglish-এ বুঝিয়ে দিতে বললে তখন chat-এ Banglish-এ বোঝাতে হবে: grammar বাংলায়, technical শব্দ English-এ, খাঁটি বাংলা প্রতিশব্দ (ঠিকানা ইত্যাদি) নয়।
 - **Past paper source:** it.jobqns.com (user-এর paid subscription)। User নিজে browser-এ login করে, pasted cookie কখনো ব্যবহার করা যাবে না। নিজের লেখা original MCQ বানাতে হবে, site থেকে কপি না।
 
 ## Folder layout
