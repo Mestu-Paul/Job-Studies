@@ -42,6 +42,144 @@ Remember: **count first, lock second**.
 5 philosophers at a round table, 5 forks, each needs 2 forks to eat. If all pick up their **left fork** at the same time, all wait for the right one → deadlock.
 Fix: one philosopher picks up forks in the **opposite order**, or allow at most 4 at the table at a time.
 
+## In depth
+
+### Structure of a solution
+
+```
+do {
+    entry section        // ask permission to enter
+        critical section
+    exit section         // announce you have left
+        remainder section
+} while (true);
+```
+
+### Software solutions
+
+**Peterson's solution (2 processes, Pi and Pj)**
+
+```
+flag[i] = true;          // I want to enter
+turn = j;                // but you go first if you also want to
+while (flag[j] && turn == j)
+    ;                    // busy wait
+    /* critical section */
+flag[i] = false;         // I'm out
+```
+
+- `flag[i]` = Pi is ready to enter; `turn` = whose turn it is when both want to enter.
+- Satisfies mutual exclusion, progress and bounded waiting.
+- Can fail on modern CPUs that **reorder** instructions, unless memory barriers are used.
+
+Other software solutions: **Dekker's algorithm** (the first correct solution for 2 processes), **Lamport's bakery algorithm** (for **n** processes: each process takes a number like in a bakery queue; the smallest number enters first; ties broken by process ID).
+
+### Hardware solutions
+
+- **Disabling interrupts:** on a **single** CPU, a process disables interrupts before its critical section, so it can't be preempted. Not usable on multiprocessors (disabling on all CPUs is slow) and dangerous to give to user programs.
+- **test_and_set (TSL):** atomically returns the old value of a variable and sets it to true.
+
+```
+boolean test_and_set(boolean *target) {   // executed atomically by hardware
+    boolean rv = *target;
+    *target = true;
+    return rv;
+}
+// lock initially false
+while (test_and_set(&lock)) ;    // spin until it returned false
+    /* critical section */
+lock = false;
+```
+  Gives mutual exclusion but **not bounded waiting** (a process may keep losing the race).
+- **compare_and_swap (CAS):** atomically sets a variable to a new value **only if** it currently equals an expected value; returns the old value. Basis of lock-free data structures and **atomic variables** (e.g. atomic increment).
+- **Memory barrier (fence):** instruction that forces all earlier memory operations to complete before later ones, so reordering doesn't break synchronization.
+
+### Semaphore implementation
+
+**Busy-waiting version (spinlock):**
+```
+wait(S)   { while (S <= 0) ; S--; }
+signal(S) { S++; }
+```
+Wastes CPU while spinning, but no context switch, so it's good for **short** waits on **multiprocessors**.
+
+**Blocking version (no busy waiting):** each semaphore has a value and a list of waiting processes.
+```
+wait(S)   { S.value--; if (S.value < 0) { add this process to S.list; block(); } }
+signal(S) { S.value++; if (S.value <= 0) { remove a process P from S.list; wakeup(P); } }
+```
+- A **negative value** means: |value| = **number of processes waiting**. Example: S = −3 → 3 processes are blocked on S.
+- `block()` moves the process to the waiting state; `wakeup(P)` moves P to ready.
+- wait and signal must themselves be atomic (done using disabled interrupts or a spinlock inside the kernel).
+
+### Problems semaphores can cause
+
+**Deadlock:** S = Q = 1
+```
+P0: wait(S); wait(Q); ... signal(S); signal(Q);
+P1: wait(Q); wait(S); ... signal(Q); signal(S);
+```
+P0 gets S, P1 gets Q, then each waits forever for the other's semaphore.
+
+**Starvation:** if a semaphore's waiting list is served in LIFO order, a process may never be woken.
+
+**Priority inversion:** see [note 07](07-scheduling-rr-priority.md).
+
+**Programming errors:** swapping signal and wait (breaks mutual exclusion), writing wait twice (deadlock), or forgetting one. This is why higher-level tools like monitors exist.
+
+### Monitors
+
+A **monitor** is a high-level language construct (an abstract data type) that bundles shared data with the procedures that operate on it. **Only one process can be active inside the monitor at a time**, and the compiler enforces this, so the programmer can't forget a lock.
+
+**Condition variables** let a process wait inside a monitor for a condition:
+- `x.wait()`: the process is suspended until another process calls `x.signal()`.
+- `x.signal()`: resumes **exactly one** suspended process; if none is waiting, it does nothing (unlike a semaphore's signal, which always increments the value).
+
+When P signals and Q is woken, both can't be active. **Signal-and-wait:** P waits until Q leaves the monitor (Hoare). **Signal-and-continue:** Q waits until P leaves (Mesa, used by Java).
+
+Languages with monitors: Java (`synchronized` methods, `wait()`/`notify()`), C#. Concurrent Pascal introduced them.
+
+### Classic synchronization problems
+
+**1. Bounded buffer (producer–consumer):** see above.
+
+**2. Readers–writers:** many readers can read shared data at the same time, but a writer needs **exclusive** access.
+
+First readers–writers problem (readers have priority): `rw_mutex = 1`, `mutex = 1`, `read_count = 0`
+```
+Writer:
+    wait(rw_mutex);
+        /* writing */
+    signal(rw_mutex);
+
+Reader:
+    wait(mutex);
+    read_count++;
+    if (read_count == 1) wait(rw_mutex);    // first reader locks out writers
+    signal(mutex);
+        /* reading */
+    wait(mutex);
+    read_count--;
+    if (read_count == 0) signal(rw_mutex);  // last reader lets writers in
+    signal(mutex);
+```
+- **First problem:** no reader waits unless a writer already has access → **writers can starve**.
+- **Second problem:** once a writer is waiting, no new reader may start → **readers can starve**.
+- Many OSes provide **reader–writer locks** (`pthread_rwlock_t`).
+
+**3. Dining philosophers:** 5 philosophers, 5 chopsticks (semaphores, each initialized to 1). Philosopher i does `wait(chopstick[i]); wait(chopstick[(i+1) % 5]);`. If all pick up their left chopstick at once → deadlock.
+Remedies:
+- Allow at most **4** philosophers at the table.
+- Pick up both chopsticks only if **both** are available (inside a critical section / monitor).
+- **Asymmetric:** odd philosophers pick up left then right, even ones right then left.
+- A deadlock-free solution can still let one philosopher **starve**.
+
+**Other classic problems:** sleeping barber (a barber sleeps when there are no customers; limited waiting chairs), cigarette smokers.
+
+### Liveness
+
+- **Liveness** = the system keeps making progress. Failures: **deadlock**, **starvation** (indefinite blocking), **livelock** (processes keep reacting to each other and retrying, but none makes progress, like two people stepping aside in a corridor in the same direction again and again), **priority inversion**.
+
 ## Revision sheet
 
 | Term | Remember |
@@ -55,7 +193,11 @@ Fix: one philosopher picks up forks in the **opposite order**, or allow at most 
 | Counting vs binary | Counting: any value (pool of N resources). Binary: 0/1 |
 | Mutex | Lock with **ownership** — only the thread that locked it unlocks it |
 | Spinlock | Waiting thread **busy-waits** (loops); fine for short waits on multiprocessors |
-| Monitor | High-level construct; only one process active inside; condition variables wait/signal |
+| Monitor | High-level construct; only one process active inside; condition variables wait/signal (signal with no waiter does nothing) |
+| Dekker / Bakery | Dekker = first correct 2-process software solution; Lamport's bakery = n processes, take a number |
+| Disable interrupts | Works only on a single CPU |
+| Semaphore negative value | \|value\| = number of processes waiting |
+| Livelock | Processes keep changing state in response to each other, no progress |
 | Semaphore arithmetic | Final value = initial − (#P) + (#V) |
 
 **Producer–consumer (bounded buffer of N)**: `mutex = 1, empty = N, full = 0`
@@ -74,6 +216,12 @@ Other classics: readers–writers (writer starvation), dining philosophers (all 
 - [ ] What are the 3 requirements of a critical-section solution?
 - [ ] S = 5, 8 P operations, 4 V operations. What is the final value? (answer: 1)
 - [ ] Why does the producer wait on `empty` before `mutex`?
+- [ ] Write Peterson's solution. What do `flag` and `turn` mean?
+- [ ] Which requirement does a simple test_and_set lock fail to meet?
+- [ ] In the blocking semaphore implementation, what does S = −2 mean?
+- [ ] In the first readers–writers problem, who can starve, and why?
+- [ ] How is a condition variable's signal different from a semaphore's signal?
+- [ ] Give 3 remedies for the dining philosophers deadlock.
 
 ## Practice
 
