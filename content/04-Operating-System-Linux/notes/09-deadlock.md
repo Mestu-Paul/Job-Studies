@@ -23,6 +23,68 @@ Break **any one** of them and deadlock cannot happen. That is **prevention**.
 | Detection + recovery | When a jam happens, use a crane to remove one car |
 | Ignore (ostrich algorithm) | Deadlocks are rare, so do nothing. Linux, Windows |
 
+## In depth
+
+### System model
+
+A process uses a resource in 3 steps: **request** (wait if not available) → **use** → **release**. Resources are of several **types** (CPU cycles, memory, printers, files, mutex locks), and each type has one or more identical **instances**.
+
+### Resource-allocation graph (RAG)
+
+- **Vertices:** processes (circles, P1, P2, …) and resource types (rectangles R1, R2, …). Each **dot** inside a rectangle is one instance.
+- **Request edge** P → R: the process has requested the resource and is waiting.
+- **Assignment edge** R → P: an instance of the resource is held by the process.
+- **Claim edge** P ⇢ R (dashed): the process **may** request R in the future (used for avoidance).
+
+Rules:
+- **No cycle → no deadlock.**
+- **Cycle, and every resource type in it has one instance → deadlock.**
+- **Cycle, with multiple instances → deadlock possible but not certain.** (Example: P1 waits for R1, held by P2 and P3; if P3 isn't in the cycle, it can finish and release its instance, breaking the cycle.)
+
+**Wait-for graph:** remove the resource nodes and draw Pi → Pj if Pi waits for a resource Pj holds. Used for **detection when every resource has a single instance**: deadlock exists **if and only if** there's a cycle. Detecting a cycle costs O(n²) for n processes.
+
+### Prevention: drawbacks of each rule
+
+- Breaking **hold and wait** (request everything at the start) → **low resource utilization** (resources held but unused for a long time) and possible **starvation** (a process needing many popular resources waits forever).
+- Breaking **no preemption** → works only for resources whose state can be saved and restored (CPU registers, memory), **not** for printers or mutexes.
+- Breaking **circular wait** (order resource types, request only in increasing order) → the most practical. Example: F(tape) = 1, F(disk) = 5, F(printer) = 12; a process holding the disk may request the printer but not the tape. Lock-ordering tools such as **witness** (BSD) check this.
+- Mutual exclusion usually can't be broken: some resources (printers, mutex locks) are non-shareable by nature. Read-only files are shareable.
+
+### Avoidance: safe state
+
+- **Safe state:** there exists a **safe sequence** <P1, P2, …, Pn> in which every process can get the resources it still needs from what's available plus what all earlier processes release.
+- **Safe → no deadlock. Unsafe → deadlock possible. Deadlocked states are a subset of unsafe states.**
+- Avoidance requires each process to declare its **maximum** need in advance.
+- **Single instance per type:** use the **resource-allocation-graph algorithm**: convert a claim edge into an assignment edge only if doing so creates **no cycle**.
+- **Multiple instances:** use the **Banker's algorithm** ([note 10](10-bankers-algorithm.md)).
+
+### Detection
+
+- Single instance per type → find a cycle in the **wait-for graph**.
+- Multiple instances → **detection algorithm**, similar to Banker's safety algorithm but using the current **Request** matrix instead of Need ([note 10](10-bankers-algorithm.md)).
+- **How often to run it?** Depends on how often deadlocks happen and how many processes they affect. Running it on every request that can't be granted immediately finds the culprit but is expensive; running it periodically (say once an hour, or when CPU utilization drops below 40%) is cheaper but can't tell which process caused it.
+
+### Recovery
+
+**1. Process termination**
+- **Abort all** deadlocked processes: breaks the deadlock for sure, but expensive: all their work is lost.
+- **Abort one at a time** until the cycle is gone: less waste, but the detection algorithm must run again after each abort.
+- Choosing whom to abort (minimum cost): priority, how long it has run and how long it still needs, resources used, resources still needed, how many processes would have to be terminated, interactive or batch.
+
+**2. Resource preemption**
+- **Selecting a victim:** which resources from which process, at minimum cost.
+- **Rollback:** the victim can't continue normally, so roll it back to a **safe state** (a checkpoint) and restart it from there. **Total rollback** = abort and restart from the beginning.
+- **Starvation:** the same process may be picked as victim every time. Fix: include the **number of rollbacks** in the cost factor.
+
+### Comparison
+
+| | Prevention | Avoidance | Detection + recovery | Ignore |
+|---|---|---|---|---|
+| Idea | Make one condition impossible | Check every request; stay in safe states | Allow deadlock, find it, fix it | Pretend it never happens |
+| Needs advance info | No | **Yes, maximum need** | No | No |
+| Cost | Low utilization | Runtime check on every request | Detection runs + lost work | None; manual reboot if it happens |
+| Example | Resource ordering | Banker's | Wait-for graph, detection algorithm | Ostrich (Linux, Windows) |
+
 ## Revision sheet
 
 **Coffman conditions — all four must hold at once**: Mutual exclusion · Hold and wait · **No preemption** · Circular wait.
@@ -53,6 +115,10 @@ Deadlock vs starvation: deadlock = circular wait, nobody proceeds; starvation = 
 - [ ] Name the 4 deadlock conditions.
 - [ ] Requesting all resources at the start breaks which condition?
 - [ ] What is the difference between deadlock and starvation?
+- [ ] When does a cycle in a RAG mean deadlock for certain?
+- [ ] What is a wait-for graph, and when can it be used?
+- [ ] Give one drawback of breaking hold and wait.
+- [ ] Two ways to recover from deadlock, and the three issues with resource preemption.
 
 ## Practice
 
