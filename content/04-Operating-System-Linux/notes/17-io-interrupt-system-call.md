@@ -219,6 +219,7 @@ SMP = symmetric (all CPUs equal, share OS); AMP = asymmetric (master–slave). U
 
 - [ ] MCQ: [set 3](../mcq-03.md) question 21–26, 28–30
 - [ ] Written: [written-01](../written-01.md) Q17 (a)
+- [ ] MCQ: [set 5](../mcq-05.md) question 39
 
 ---
 

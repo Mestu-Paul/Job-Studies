@@ -14,5 +14,4 @@
 
 ## Next
 
-- No MCQs yet for the new material; an mcq-05 set (scheduling extras, memory, disk/RAID, file system, I/O, protection) was offered.
-- README's "Practice file" list and per-note MCQ counts don't include the new material.
+- mcq-05 (40 questions) now covers the new material; written questions for it are still missing.

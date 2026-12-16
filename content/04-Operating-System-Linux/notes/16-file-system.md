@@ -188,6 +188,7 @@ Bit vector example: blocks 2, 3, 4, 5, 8, 9 free → **001111001100…** First f
 ## Practice
 
 - [ ] Written: [written-01](../written-01.md) Q16
+- [ ] MCQ: [set 5](../mcq-05.md) question 36–38
 
 ---
 

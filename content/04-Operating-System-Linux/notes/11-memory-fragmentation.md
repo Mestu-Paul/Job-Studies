@@ -132,6 +132,7 @@ The kernel needs memory for structures of many different sizes, and some hardwar
 
 - [ ] MCQ: [set 3](../mcq-03.md) question 17
 - [ ] Written: [written-01](../written-01.md) Q10
+- [ ] MCQ: [set 5](../mcq-05.md) question 19–21
 
 ---
 

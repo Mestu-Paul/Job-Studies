@@ -227,6 +227,7 @@ Other classics: readers–writers (writer starvation), dining philosophers (all 
 
 - [ ] MCQ: [set 2](../mcq-02.md) question 13–20
 - [ ] Written: [written-01](../written-01.md) Q6, Q9
+- [ ] MCQ: [set 5](../mcq-05.md) question 11–14
 
 ---
 

@@ -175,7 +175,8 @@ Security must be applied at four levels: **physical** (locked server rooms), **n
 
 ## Practice
 
-- [ ] MCQ: no OS set covers this note yet. For related questions, use the Computer Security MCQs in `BB-AD-ICT-2026/02-Computer-Security/`
+- [ ] MCQ: [set 5](../mcq-05.md) question 40
+- [ ] More: Computer Security MCQs in `BB-AD-ICT-2026/02-Computer-Security/`
 
 ---
 

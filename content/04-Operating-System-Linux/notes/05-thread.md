@@ -124,6 +124,7 @@ Letting libraries and compilers create and manage threads instead of the program
 
 - [ ] MCQ: [set 1](../mcq-01.md) question 23–26, 30
 - [ ] Written: [written-01](../written-01.md) Q3
+- [ ] MCQ: [set 5](../mcq-05.md) question 8, 10
 
 ---
 

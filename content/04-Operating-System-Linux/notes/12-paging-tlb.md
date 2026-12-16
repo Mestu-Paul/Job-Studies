@@ -170,6 +170,7 @@ Logical address → page = ⌊addr / page size⌋, offset = addr mod page size.
 
 - [ ] MCQ: [set 3](../mcq-03.md) question 1–6, 12, 15, 16
 - [ ] Written: [written-01](../written-01.md) Q11, Q12
+- [ ] MCQ: [set 5](../mcq-05.md) question 22–25
 
 ---
 

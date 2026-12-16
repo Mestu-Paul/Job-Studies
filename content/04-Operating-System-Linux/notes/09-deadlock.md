@@ -124,6 +124,7 @@ Deadlock vs starvation: deadlock = circular wait, nobody proceeds; starvation = 
 
 - [ ] MCQ: [set 2](../mcq-02.md) question 21–23, 25, 26, 28, 30
 - [ ] Written: [written-01](../written-01.md) Q7
+- [ ] MCQ: [set 5](../mcq-05.md) question 17, 18
 
 ---
 

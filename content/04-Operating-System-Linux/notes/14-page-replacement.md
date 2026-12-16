@@ -142,6 +142,7 @@ Counting tip: first k distinct references are always faults (compulsory misses).
 
 - [ ] MCQ: [set 3](../mcq-03.md) question 7–10
 - [ ] Written: [written-01](../written-01.md) Q14
+- [ ] MCQ: [set 5](../mcq-05.md) question 29–31
 
 ---
 

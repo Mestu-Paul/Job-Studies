@@ -123,6 +123,7 @@ The predictions 10, 8, 6, 6, 5, 9, 11, 12 follow the real bursts with a delay. O
 
 - [ ] MCQ: [set 2](../mcq-02.md) question 1–3, 5, 6, 8, 12
 - [ ] Written: [written-01](../written-01.md) Q4 (FCFS, SJF, SRTF)
+- [ ] MCQ: [set 5](../mcq-05.md) question 9
 
 ---
 

@@ -125,6 +125,7 @@ Examples: 4 disks of 2 TB → RAID 0 = 8 TB, RAID 1 (as two mirror pairs = RAID 
 ## Practice
 
 - [ ] Written: [written-01](../written-01.md) Q15
+- [ ] MCQ: [set 5](../mcq-05.md) question 32–35
 
 ---
 

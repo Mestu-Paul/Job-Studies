@@ -131,6 +131,7 @@ How many frames does each process get?
 
 - [ ] MCQ: [set 3](../mcq-03.md) question 11, 13, 14, 18–20
 - [ ] Written: [written-01](../written-01.md) Q13
+- [ ] MCQ: [set 5](../mcq-05.md) question 26–28
 
 ---
 

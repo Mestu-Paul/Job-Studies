@@ -55,6 +55,7 @@ Each note is short and covers one topic. Finish one, tick it, then move to the n
 - [mcq-02](mcq-02.md): scheduling, synchronization, deadlock
 - [mcq-03](mcq-03.md): memory, I/O, system call
 - [mcq-04](mcq-04.md): Linux and Windows commands
+- [mcq-05](mcq-05.md): in-depth topics: scheduling extras, synchronization, Banker's, memory, page tables, VM, replacement, disk/RAID, file system, I/O, protection (40 questions)
 - [written-01](written-01.md): 17 written questions with model answers
 
 ## What the exam asks

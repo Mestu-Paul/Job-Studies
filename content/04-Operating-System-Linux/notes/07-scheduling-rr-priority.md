@@ -312,6 +312,7 @@ Tips: draw the Gantt chart; at every arrival/completion re-check the ready queue
 
 - [ ] MCQ: [set 2](../mcq-02.md) question 4, 7, 9–11
 - [ ] Written: [written-01](../written-01.md) Q4 (RR), Q5
+- [ ] MCQ: [set 5](../mcq-05.md) question 1–7
 
 ---
 

@@ -136,6 +136,7 @@ Detection algorithm: uses Request (not Need); processes holding nothing start as
 
 - [ ] MCQ: [set 2](../mcq-02.md) question 24, 27, 29
 - [ ] Written: [written-01](../written-01.md) Q8
+- [ ] MCQ: [set 5](../mcq-05.md) question 15–17
 
 ---
 
