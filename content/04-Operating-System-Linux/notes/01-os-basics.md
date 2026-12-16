@@ -49,6 +49,67 @@ Why? If any program could write to the disk directly, a single bug could destroy
 - **Nanokernel:** not even the chef is in the kitchen, only the bell and the clock (interrupts, timer). Even smaller than a microkernel. Used in embedded/real-time systems and virtualization layers.
 - **Exokernel:** Rahim arranges nothing; he only says which stove belongs to whom. Customers cook for themselves (applications manage the hardware). Research only.
 
+## In depth
+
+### OS services (what the OS provides)
+
+For the user: user interface (CLI, GUI, touch, batch), program execution, I/O operations, file-system manipulation, communication (between processes, local or over a network), error detection.
+For efficient operation of the system itself: resource allocation, logging/accounting (who used how much), protection and security.
+
+### Two views of an OS
+
+- **Resource manager (allocator):** decides who gets CPU time, memory, disk and devices, and resolves conflicting requests.
+- **Extended machine (control program):** hides hardware details behind simple abstractions (files instead of disk sectors, processes instead of raw CPU) and controls program execution to prevent errors and misuse.
+
+### System programs vs application programs
+
+- **System programs (utilities):** come with the OS and give a convenient environment: file managers, compilers/assemblers, loaders and linkers, shells, status tools (`top`, Task Manager), communication tools (`ssh`, `ftp`).
+- **Application programs:** solve user problems: browsers, word processors, games, databases.
+- The kernel is the one program running at all times; everything else is a system program or an application.
+
+### OS structures
+
+| Structure | Idea | Example | Pro / Con |
+|---|---|---|---|
+| **Simple / monolithic** | No clear modules or layers; interfaces and levels not well separated | MS-DOS, original UNIX | Fast; hard to maintain, one bug can crash everything |
+| **Layered** | OS split into layers: layer 0 = hardware, layer N = user interface. Each layer uses **only the layer below** | THE OS (Dijkstra), partly MULTICS | Easy to build and debug layer by layer; slow (a call passes through many layers), hard to decide layer order |
+| **Microkernel** | Move services out of the kernel into user space; communicate by message passing | Mach, QNX, MINIX 3 | Reliable, extensible; IPC overhead |
+| **Modular (loadable kernel modules)** | Core kernel + modules loaded/unloaded at run time (`insmod`, `lsmod`, `modprobe` in Linux) | Linux, Solaris | Flexible like a microkernel, fast like a monolithic kernel (modules call each other directly) |
+| **Hybrid** | Mix of the above | Windows, macOS, Android | Practical compromise |
+
+### Virtualization and virtual machines
+
+A **virtual machine (VM)** is a software copy of a whole computer; each VM runs its own **guest OS** on top of a **host**. The software that creates and runs VMs is the **hypervisor**, also called the **virtual machine monitor (VMM)**.
+
+| | Type 1 (bare-metal / native) | Type 2 (hosted) |
+|---|---|---|
+| Runs on | Directly on the hardware | On top of a normal host OS |
+| Speed | Faster, used in data centers and cloud | Slower (extra layer) |
+| Examples | VMware ESXi, Microsoft Hyper-V, Xen, KVM | VMware Workstation, Oracle VirtualBox, Parallels Desktop |
+
+- **Full virtualization:** the guest OS runs unmodified and doesn't know it's virtualized.
+- **Paravirtualization:** the guest OS is modified to cooperate with the hypervisor (Xen), which is faster.
+- **Hardware-assisted virtualization:** CPU support: Intel **VT-x**, AMD **AMD-V**.
+- **Containers** (Docker, LXC, Kubernetes for orchestrating them): isolate applications but **share the host kernel**. Much lighter and faster to start than VMs, but all containers must use the host's kernel type (Linux containers need a Linux kernel). Linux builds them from **namespaces** (isolation) and **cgroups** (resource limits).
+- **Emulation:** imitating a **different CPU architecture** in software (QEMU running ARM code on x86). Much slower than virtualization.
+- **JVM** (Java Virtual Machine): a **process VM** that runs Java bytecode, so the same `.class` file runs on any OS ("write once, run anywhere").
+
+Benefits of VMs: isolation (one VM crashing doesn't affect others), running several OSes on one machine, server consolidation, snapshots and easy migration (**live migration** moves a running VM to another host).
+
+### Other OS types
+
+- **Distributed OS:** many networked computers appear to users as **one** system; resources are shared transparently.
+- **Network OS:** each computer has its own OS, plus services to share files and printers over a network (Windows Server, Novell NetWare).
+- **Embedded OS:** inside devices with a fixed function (routers, washing machines, cars), small and often real-time.
+- **Mobile OS:** Android (Linux kernel), iOS (XNU kernel, Darwin).
+- **Cloud computing models:** **IaaS** (VMs, storage: AWS EC2), **PaaS** (a platform to deploy code: Google App Engine, Heroku), **SaaS** (finished software in a browser: Gmail, Office 365).
+
+### Open source and licensing
+
+- **Linux** kernel: written by **Linus Torvalds** (1991), license **GPL v2**. A "distribution" = kernel + GNU tools + package manager (Ubuntu, Debian, Fedora, RHEL, CentOS, Arch).
+- **UNIX:** Ken Thompson and Dennis Ritchie, Bell Labs, 1969; rewritten in **C** in 1973. BSD (FreeBSD, OpenBSD) and macOS descend from it.
+- **POSIX:** IEEE standard API so programs are portable across UNIX-like systems.
+
 ## Revision sheet
 
 | Item | Remember |
@@ -82,6 +143,10 @@ Why? If any program could write to the disk directly, a single bug could destroy
 - [ ] What is the difference between multiprogramming and multiprocessing?
 - [ ] Why is a microkernel slower?
 - [ ] Name the 5 kernel types. What stays inside a nanokernel?
+- [ ] Layered vs modular structure: one advantage and one disadvantage of each.
+- [ ] Type 1 vs type 2 hypervisor, with two examples each.
+- [ ] How is a container different from a VM?
+- [ ] System program vs application program: one example each.
 
 ## Practice
 
