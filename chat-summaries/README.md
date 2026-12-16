@@ -30,6 +30,7 @@ Claude Code-এর conversation-এর summary। অন্য PC থেকে �
 
 ## Sessions
 
+- [2026-12-16 — Completing the OS notes](2026-12-16-os-notes-completion.md)
 - [2026-12-12 — Exam question bank & mock overlap](2026-12-12-exam-question-bank.md)
 - [2026-12-09 — Mock test PDF](2026-12-09-mock-test-pdfs.md)
 - [2026-12-03 → 12-09 — Subnetting আর security explainer](2026-12-03-subnetting-and-security-explainers.md)
