@@ -62,11 +62,84 @@ Example: `grep "404" access.log | wc -l` → number of lines containing 404.
 | 15 | SIGTERM | Default `kill` |
 | 19 / 20 | SIGSTOP / SIGTSTP | Stop / Ctrl+Z |
 
+### Shell scripting basics
+
+```bash
+#!/bin/bash
+# backup.sh — first line is the shebang: which interpreter runs the script
+name="Rahim"                 # no spaces around =
+echo "Hello, $name"
+today=$(date +%F)            # command substitution (old form: `date +%F`)
+count=$((3 + 4))             # arithmetic → 7
+if [ -f /etc/passwd ]; then
+    echo "file exists"
+elif [ -d /tmp ]; then
+    echo "directory exists"
+else
+    echo "neither"
+fi
+for f in *.log; do
+    echo "$f"
+done
+i=1
+while [ $i -le 3 ]; do
+    echo $i; i=$((i + 1))
+done
+```
+
+Run it: `chmod +x backup.sh` then `./backup.sh`, or `bash backup.sh`.
+
+| Special variable | Meaning |
+|---|---|
+| `$0` | Name of the script |
+| `$1`, `$2` … | First, second … argument |
+| `$#` | **Number** of arguments |
+| `$@` / `$*` | All arguments |
+| `$?` | **Exit status** of the last command (0 = success) |
+| `$$` | PID of the current shell |
+| `$!` | PID of the last background job |
+
+| Test | True if |
+|---|---|
+| `-f file` / `-d dir` / `-e path` | Regular file exists / directory exists / anything exists |
+| `-r` / `-w` / `-x file` | Readable / writable / executable |
+| `-z str` / `-n str` | String is empty / not empty |
+| `a = b`, `a != b` | Strings equal / not equal |
+| `-eq -ne -lt -le -gt -ge` | Numbers: equal, not equal, less, less or equal, greater, greater or equal |
+
+- `read name` reads user input into a variable; `export VAR` makes it visible to child processes.
+- `case $x in a) …;; b) …;; *) …;; esac` for multi-way choices.
+- Functions: `greet() { echo "Hi $1"; }` then `greet Rahim`.
+- Quoting: `"double"` expands variables, `'single'` keeps text literal (`'$HOME'` prints `$HOME`).
+- Startup files: `~/.bashrc` (every interactive shell), `~/.bash_profile` or `~/.profile` (login shells), `/etc/profile` (all users).
+- Shells: `sh` (Bourne), `bash` (Bourne Again, Linux default), `zsh` (macOS default since Catalina), `csh`/`tcsh`, `ksh`, `fish`. `echo $SHELL` shows yours; `chsh` changes it.
+
+### Process management in Linux
+
+- **Process states** in `ps`/`top`: **R** running or runnable, **S** interruptible sleep (waiting for an event), **D** uninterruptible sleep (usually waiting for disk I/O), **T** stopped, **Z** **zombie**.
+- **Load average** (`uptime`, `top`): average number of processes running or waiting for the CPU (plus in D state) over **1, 5 and 15 minutes**. On a 4-core machine, a load of 4 means fully busy.
+- `pstree` shows the process tree; `pgrep name` finds PIDs by name; `lsof` lists open files (`lsof -i :80` shows who uses port 80).
+- `/proc/<PID>/` holds information about each process (status, open file descriptors, memory maps).
+- **Run levels vs systemd targets:** 0 = halt (`poweroff.target`), 1 = single user (`rescue.target`), 3 = multi-user text (`multi-user.target`), 5 = graphical (`graphical.target`), 6 = reboot (`reboot.target`). `systemctl get-default`, `systemctl isolate rescue.target`.
+- **Kernel modules:** `lsmod` (list loaded), `modprobe name` (load with dependencies), `rmmod` (remove), `insmod` (insert a single file), `modinfo`.
+- `vmstat` (memory, swap, CPU, I/O summary), `iostat` (disk I/O), `sar` (history), `strace` (system calls of a process).
+
+### Text editors
+
+- **vi / vim:** modes: **normal** (commands, the default), **insert** (`i`, `a`, `o` to enter; `Esc` to leave), **command-line** (`:`). Save `:w`, quit `:q`, save and quit `:wq` or `ZZ`, quit without saving `:q!`, delete line `dd`, copy line `yy`, paste `p`, undo `u`, search `/text`.
+- **nano:** simpler; `Ctrl+O` save, `Ctrl+X` exit.
+
 ## Self-check (without looking)
 
 - [ ] What is the difference between df and du?
 - [ ] What is the difference between ps and top?
 - [ ] What is the difference between > and >>?
+- [ ] What do `$#`, `$?` and `$0` hold?
+- [ ] Which test checks that a directory exists? Which compares numbers for "less than"?
+- [ ] Single vs double quotes in bash.
+- [ ] What do the process states R, S, D, Z mean?
+- [ ] What does a load average of 4.00 mean on a 4-core machine?
+- [ ] How do you save and quit in vi? Quit without saving?
 
 ## Practice
 
