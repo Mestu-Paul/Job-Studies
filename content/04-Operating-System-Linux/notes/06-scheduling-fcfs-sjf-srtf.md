@@ -54,6 +54,46 @@ Whenever a new process arrives, compare: **who has the least work remaining?**
 ```
 WT: A = 8−0−5 = 3, B = 0, C = 4−2−1 = 1 → avg **1.33**. The lowest of all.
 
+## In depth
+
+### Predicting the next CPU burst (exponential averaging)
+
+SJF/SRTF need the length of the **next** CPU burst, which the OS can't know. It predicts it from past bursts:
+
+**τₙ₊₁ = α·tₙ + (1 − α)·τₙ**
+
+- tₙ = actual length of the n-th (most recent) burst
+- τₙ = what was predicted for that burst
+- τₙ₊₁ = prediction for the next burst
+- α (0 ≤ α ≤ 1) = how much weight recent history gets. Usually α = 1/2.
+
+Special cases:
+- **α = 0:** τₙ₊₁ = τₙ, so recent history counts for nothing and the prediction never changes.
+- **α = 1:** τₙ₊₁ = tₙ, so only the most recent burst counts.
+
+Example: α = 0.5, initial guess τ₀ = 10, actual bursts 6, 4, 6, 4, 13, 13, 13
+
+| n | Actual burst tₙ | Prediction τₙ | Next prediction τₙ₊₁ = 0.5·tₙ + 0.5·τₙ |
+|---|---|---|---|
+| 0 | 6 | 10 | 8 |
+| 1 | 4 | 8 | 6 |
+| 2 | 6 | 6 | 6 |
+| 3 | 4 | 6 | 5 |
+| 4 | 13 | 5 | 9 |
+| 5 | 13 | 9 | 11 |
+| 6 | 13 | 11 | 12 |
+
+The predictions 10, 8, 6, 6, 5, 9, 11, 12 follow the real bursts with a delay. Older bursts count less and less: expanded, τₙ₊₁ = α·tₙ + (1−α)·α·tₙ₋₁ + (1−α)²·α·tₙ₋₂ + … , so each older term is multiplied by another (1 − α).
+
+### Other points about these three algorithms
+
+- **SJF is optimal** for average waiting time: moving a short job before a long one reduces the short job's wait by more than it increases the long one's.
+- SJF is often used for **long-term (job) scheduling** in batch systems, where the user gives a time limit. For short-term scheduling the burst must be predicted.
+- **Non-preemptive SJF** is also called **shortest-next-CPU-burst** scheduling; **SRTF** is also called **shortest-remaining-time-next (SRTN)** or preemptive SJF.
+- **FCFS** is implemented with a **FIFO queue**; it's bad for **time-sharing** systems because one process can keep the CPU for a long time.
+- If the CPU is idle at some point (it is free but no process has arrived yet), the Gantt chart shows an **idle** gap. Include it in completion times; it isn't waiting time for anyone.
+- With a **context-switch time** given, add it between processes in the Gantt chart. CPU efficiency = useful time / (useful time + switch time).
+
 ## Revision sheet
 
 **Formulas** (CT = completion, AT = arrival, BT = burst)
@@ -76,6 +116,8 @@ WT: A = 8−0−5 = 3, B = 0, C = 4−2−1 = 1 → avg **1.33**. The lowest of 
 - [ ] What are the formulas for TAT and WT?
 - [ ] What is the convoy effect?
 - [ ] Draw the SRTF Gantt chart for A, B, C above without looking.
+- [ ] α = 0.5, τ = 10, actual burst 6. What is the next prediction? (8)
+- [ ] What happens to the prediction when α = 0? When α = 1?
 
 ## Practice
 
