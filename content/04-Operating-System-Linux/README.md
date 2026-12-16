@@ -17,7 +17,7 @@ Each note is short and covers one topic. Finish one, tick it, then move to the n
 ### Day 2
 
 - [ ] [06. CPU Scheduling 1: FCFS, SJF, SRTF](notes/06-scheduling-fcfs-sjf-srtf.md) — 7 MCQs, written Q4 (FCFS, SJF, SRTF)
-- [ ] [07. CPU Scheduling 2: Round Robin, Priority](notes/07-scheduling-rr-priority.md) — 5 MCQs, written Q4 (RR), Q5
+- [ ] [07. CPU Scheduling 2: Round Robin, Priority, Multilevel Queues](notes/07-scheduling-rr-priority.md) — 5 MCQs, written Q4 (RR), Q5
 
 ### Day 3
 

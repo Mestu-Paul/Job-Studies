@@ -84,4 +84,4 @@ WT: A = 8−0−5 = 3, B = 0, C = 4−2−1 = 1 → avg **1.33**. The lowest of 
 
 ---
 
-[← Thread](05-thread.md) · [Index](../README.md) · [CPU Scheduling 2: Round Robin, Priority →](07-scheduling-rr-priority.md)
+[← Thread](05-thread.md) · [Index](../README.md) · [CPU Scheduling 2: Round Robin, Priority, Multilevel Queues →](07-scheduling-rr-priority.md)

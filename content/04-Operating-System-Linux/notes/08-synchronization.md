@@ -82,4 +82,4 @@ Other classics: readers–writers (writer starvation), dining philosophers (all 
 
 ---
 
-[← CPU Scheduling 2: Round Robin, Priority](07-scheduling-rr-priority.md) · [Index](../README.md) · [Deadlock →](09-deadlock.md)
+[← CPU Scheduling 2: Round Robin, Priority, Multilevel Queues](07-scheduling-rr-priority.md) · [Index](../README.md) · [Deadlock →](09-deadlock.md)
