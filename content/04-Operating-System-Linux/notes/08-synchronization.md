@@ -17,25 +17,86 @@ A bank account has 1000 Tk. You withdraw 500 from two ATMs at the same moment:
 
 ### Mutex vs semaphore
 
-- **Mutex** = the toilet's **single key**. Whoever took it must return it (ownership).
-- **Semaphore** = a parking lot's **free-slots board**. 5 slots: a car enters → 4 (wait/P), a car leaves → 5 (signal/V). At 0, the next car waits.
+Both make processes or threads wait, but they answer different questions.
 
-Calculation: S = 7, 10 P operations, 4 V operations → 7 − 10 + 4 = **1**.
-
-### Producer–consumer
-
-The chef (producer) puts plates on the counter; the waiter (consumer) takes them. The counter holds N plates.
-- `empty` = number of free spaces (starts at N). The chef waits when there is **no space**.
-- `full` = number of ready plates (starts at 0). The waiter waits when there is **no plate**.
-- `mutex` = only one person at the counter at a time (starts at 1).
+**Mutex** (mutual exclusion lock): *is the critical section free?* It is either locked or unlocked.
 
 ```
-Chef:   wait(empty); wait(mutex); put plate;  signal(mutex); signal(full);
-Waiter: wait(full);  wait(mutex); take plate; signal(mutex); signal(empty);
+lock(m);      // if already locked, wait here
+   critical section
+unlock(m);    // only the thread that locked it may unlock it (ownership)
 ```
 
-**Why not take the mutex first?** Suppose the counter is full. The chef takes the mutex first, then waits for `empty`. The waiter wants to take a plate, but the chef holds the mutex. Both are stuck = deadlock.
-Remember: **count first, lock second**.
+**Semaphore**: *how many units of a resource are available?* It is an integer S, changed only by two atomic operations:
+
+| Operation | Other names | What it does |
+|---|---|---|
+| `wait(S)` | P, down | If S > 0: S = S − 1 and continue. If S = 0: **block** until another process signals |
+| `signal(S)` | V, up | S = S + 1, and wake one blocked process if there is one |
+
+Example: 2 printers, so S = 2.
+
+| Step | Event | S | Result |
+|---|---|---|---|
+| 1 | P1 calls wait(S) | 1 | P1 gets a printer |
+| 2 | P2 calls wait(S) | 0 | P2 gets a printer |
+| 3 | P3 calls wait(S) | 0 | S is 0, so **P3 blocks** |
+| 4 | P1 calls signal(S) | 0 | S becomes 1, P3 wakes and takes it, so S is 0 again |
+
+| | Mutex | Semaphore |
+|---|---|---|
+| Value | Locked / unlocked | Integer ≥ 0 |
+| How many can enter | 1 | Up to the initial value of S |
+| Who releases | Only the thread that locked it | **Any** process can signal |
+| Used for | Protecting a critical section | Counting resources; making one process wait for another |
+
+**Semaphore arithmetic:** final S = initial S − (number of P) + (number of V). With S = 7, 10 P and 4 V: 7 − 10 + 4 = **1**.
+
+> Two definitions exist. In the one above, S never goes below 0. In the blocking implementation (see "Semaphore implementation" below), wait() always decrements, so S can be negative, and |S| = number of blocked processes. The arithmetic formula follows this second definition.
+
+### Producer–consumer (bounded buffer)
+
+**The setup:** a producer adds items to a shared buffer with N slots, and a consumer removes them.
+
+**Three rules, so three semaphores:**
+
+| Rule | Semaphore | Initial value |
+|---|---|---|
+| The producer must wait if the buffer is **full** | `empty` = number of empty slots | N |
+| The consumer must wait if the buffer is **empty** | `full` = number of filled slots | 0 |
+| Only one process may change the buffer at a time | `mutex` | 1 |
+
+```
+Producer:                          Consumer:
+  wait(empty);   // need a slot      wait(full);    // need an item
+  wait(mutex);   // lock buffer      wait(mutex);   // lock buffer
+  add item                           remove item
+  signal(mutex); // unlock           signal(mutex); // unlock
+  signal(full);  // one more item    signal(empty); // one more free slot
+```
+
+Each process **waits on one counter and signals the other**: the producer uses up an empty slot and creates a filled one; the consumer does the reverse.
+
+**Trace with N = 2:**
+
+| Step | Action | empty | full |
+|---|---|---|---|
+| 0 | Start | 2 | 0 |
+| 1 | Producer adds an item | 1 | 1 |
+| 2 | Producer adds an item | 0 | 2 |
+| 3 | Producer tries again: `empty` = 0 → **blocks** | 0 | 2 |
+| 4 | Consumer removes an item, calls signal(empty) → producer wakes | 1 → 0 | 1 |
+| 5 | Producer adds its item | 0 | 2 |
+
+When no process is in the middle of an operation, **empty + full = N**.
+
+**Why `wait(empty)` must come before `wait(mutex)`.** Suppose the producer takes the mutex first, and the buffer is full:
+1. Producer: wait(mutex) succeeds, so it holds the lock.
+2. Producer: wait(empty) blocks, because `empty` = 0. It is **still holding the mutex**.
+3. Consumer: wait(full) succeeds, then wait(mutex) blocks, because the producer holds it.
+4. The producer needs the consumer to free a slot; the consumer needs the producer to release the mutex → **deadlock**.
+
+Rule: **wait on the counting semaphore first, then the mutex.** The order of the two signal() calls cannot cause a deadlock, because signal() never blocks.
 
 ### Dining philosophers
 
