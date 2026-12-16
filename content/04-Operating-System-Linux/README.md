@@ -4,7 +4,7 @@ Each note is short and covers one topic. Finish one, tick it, then move to the n
 
 **Finishing a note means 4 steps:** read → "Self-check" → MCQ → written.
 
-## Progress (21 notes)
+## Progress (22 notes)
 
 ### Day 1
 
@@ -46,7 +46,8 @@ Each note is short and covers one topic. Finish one, tick it, then move to the n
 
 ### Day 7 (7 h)
 
-- [ ] [21. Final Revision](notes/21-final-revision.md)
+- [ ] [21. Protection and Security](notes/21-protection-security.md)
+- [ ] [22. Final Revision](notes/22-final-revision.md)
 
 ## Practice file
 
