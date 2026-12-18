@@ -51,6 +51,10 @@ Safe sequence: **P1, P0, P2**. The state is safe.
 
 Takes about **m × n²** operations.
 
+**How to "find i" in step 2 (exam convention):** scan P0, P1, … in order. When a process fits, finish it, add its Allocation to Work, and **keep scanning from the next process**, not from P0. At the end of the list, start a new pass from P0. Stop when a whole pass finishes nobody. A different scan order can give a different (also correct) safe sequence.
+
+Runnable C++ version that prints every check: [code/bankers.cpp](../code/bankers.cpp).
+
 ### Resource-request algorithm (when process Pi requests Request[i])
 
 1. If Request[i] ≤ Need[i], go on; otherwise **error** (it asked for more than its declared maximum).
@@ -76,9 +80,15 @@ Takes about **m × n²** operations.
 Allocation column sums = (7, 2, 5), so **Available = (10, 5, 7) − (7, 2, 5) = (3, 3, 2)**.
 
 **Is it safe?** Work = (3, 3, 2)
-- P0: Need (7,4,3) ≤ (3,3,2)? No. P1: (1,2,2) ≤ (3,3,2)? **Yes** → Work = (3,3,2) + (2,0,0) = (5,3,2)
+
+Pass 1 (P0 → P4):
+- P0: Need (7,4,3) ≤ (3,3,2)? No
+- P1: (1,2,2) ≤ (3,3,2)? **Yes** → Work = (3,3,2) + (2,0,0) = (5,3,2)
+- P2: (6,0,0) ≤ (5,3,2)? No (A: 6 > 5)
 - P3: (0,1,1) ≤ (5,3,2)? **Yes** → (5,3,2) + (2,1,1) = (7,4,3)
 - P4: (4,3,1) ≤ (7,4,3)? **Yes** → (7,4,3) + (0,0,2) = (7,4,5)
+
+Pass 2 (only P0 and P2 are left):
 - P0: (7,4,3) ≤ (7,4,5)? **Yes** → (7,4,5) + (0,1,0) = (7,5,5)
 - P2: (6,0,0) ≤ (7,5,5)? **Yes** → (7,5,5) + (3,0,2) = **(10,5,7)** = total ✓
 
@@ -88,7 +98,7 @@ Safe sequence: **<P1, P3, P4, P0, P2>**. (Other safe sequences exist too, such a
 1. (1,0,2) ≤ Need P1 (1,2,2) ✓
 2. (1,0,2) ≤ Available (3,3,2) ✓
 3. Pretend: Available = (2,3,0), Allocation P1 = (3,0,2), Need P1 = (0,2,0)
-4. Safety: P1 (0,2,0) ≤ (2,3,0) → (5,3,2); P3 → (7,4,3); P4 → (7,4,5); P0 → (7,5,5); P2 → (10,5,7). **Safe → granted.**
+4. Safety, Work = (2,3,0). Pass 1: P0 no; P1 (0,2,0) ≤ (2,3,0) yes → (5,3,2); P2 no; P3 → (7,4,3); P4 → (7,4,5). Pass 2: P0 → (7,5,5); P2 → (10,5,7). **Safe → granted.**
 
 **Request 2 (after request 1): P4 requests (3, 3, 0)**
 (3,3,0) ≤ Need P4 (4,3,1) ✓, but (3,3,0) ≤ Available (2,3,0)? **No** (A: 3 > 2) → **P4 must wait**.
