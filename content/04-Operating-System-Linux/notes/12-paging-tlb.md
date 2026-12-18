@@ -66,6 +66,12 @@ The usual exam case is 4 KB pages and 32-bit addresses:
 
 Paging removes external fragmentation, but not every kind of waste. A process is rarely an exact multiple of the page size. Take a page size of 2048 bytes and a process of 72,766 bytes. 72,766 ÷ 2048 = 35 full pages, with 1,086 bytes left over. Those last 1,086 bytes still need a page of their own, so the process needs **36 frames**. In the last frame only 1,086 of the 2048 bytes are used, and the other 2048 − 1086 = **962 bytes** are wasted. Nobody else can use them, because the frame belongs to this process. This is **internal fragmentation**, and in paging it only happens in a process's **last page**. In the worst case the last page holds just 1 byte, and almost a whole page is wasted.
 
+**What if many processes each waste part of their last page? Isn't that external fragmentation again?** No. Say the page size is 4 KB and there are 3 processes, each with a last page that uses only 1 KB. Then 3 × 3 KB = 9 KB is wasted in total, which looks like enough room for two more pages. But those 3 KB pieces are not free memory. Each piece sits inside a frame that is already given to a process, and the frame table marks all three frames as used. The OS cannot hand a 3 KB piece to anyone else, because it only gives out whole frames. So the waste is **inside** allocated frames, and that is internal fragmentation, however many processes have it.
+
+External fragmentation means something different: memory that the OS counts as **free** but can't use, because it is split into holes that are each too small for the request. In paging that can't happen. Every free frame is exactly one page in size, and any page of any process can go into any free frame, because a process's frames don't have to sit next to each other. If 5 frames are free anywhere in RAM, a process needing 5 pages can be loaded. So there are never free pieces that are "too small" or "in the wrong place."
+
+An easy test: ask whether the OS counts the wasted space as free. If it does, but the space can't be used, that's **external** fragmentation. If it doesn't, because the space was given to a process that isn't using all of it, that's **internal** fragmentation.
+
 So what's the right page size? With **small pages**, the last page wastes less. But a process then has more pages, so its page table is bigger, and moving data to and from disk happens in many small pieces, which is slow. With **large pages**, the page table is smaller and disk transfers are more efficient, but the last page can waste more. Today, the usual page size is 4 KB, and modern systems also support much bigger "huge pages" (2 MB and 1 GB) for programs that use a lot of memory.
 
 Besides one page table per process, the OS also keeps a single **frame table** for the whole of RAM. It has one row per frame, saying whether that frame is free, and if not, which page of which process is in it. The OS uses it to find free frames when loading a process.
@@ -76,6 +82,8 @@ Paging also gives **protection** for free. A process can only reach memory throu
 
 - Paging has **internal fragmentation** in the last page of a process. Worst case: almost one whole page.
 - Example: page 2048 B, process 72,766 B → 36 frames, 962 B wasted.
+- Many half-empty last pages are still **internal** fragmentation: the space is inside allocated frames, not free. Paging has **no external fragmentation**, because any free frame fits any page.
+- Test: wasted space counted as free but unusable → external. Allocated but unused → internal.
 - **Small pages:** less internal fragmentation, bigger page tables, slower disk I/O. **Large pages:** the opposite. Typical: 4 KB; huge pages 2 MB and 1 GB.
 - **Frame table:** one entry per physical frame, free or used, and by whom.
 - A process can't reach frames outside its page table, which gives protection.
