@@ -64,7 +64,7 @@ FIFO: **5 faults**.
 
 **Rule:** remove the page that will be needed again **furthest in the future** (or never again). This is the best possible choice, because it delays the next fault as long as possible.
 
-At reference 4, the frames hold 1, 2 and 3. Look at what comes after 4: the rest of the string is 2, 5. Page 2 is needed soon. Pages 1 and 3 are never needed again, so either can go. Say page 1 goes. Then 2 is a hit, and 5 is a fault (remove 3 or 4, since neither is used again).
+At reference 4, the frames hold 1, 2 and 3. Look at what comes after 4: the rest of the string is 2, 5. Page 2 is needed soon. Pages 1 and 3 are never needed again, so either can go. Say page 1 goes. Then 2 is a hit, and 5 is a fault. The frames now hold 2, 3 and 4, and none of them is used again, so any of them can go.
 
 Optimal: **5 faults**.
 
