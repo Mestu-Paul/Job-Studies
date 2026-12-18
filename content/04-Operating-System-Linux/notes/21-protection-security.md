@@ -1,39 +1,108 @@
 # 21. Protection and Security
 
-**Protection** = the **internal** mechanisms that control which processes and users may access which resources (files, memory, CPU, devices).
-**Security** = defending the system against **external and internal attacks** (unauthorized access, malicious changes, denial of service). Protection is one of the tools security is built on.
+Each topic has two parts. **What happens** explains the idea in full sentences and follows one example step by step. **Key points** is the short list to remember for the exam. The **Revision sheet** at the end is the compact version for the last days before the exam.
 
 Malware, cryptography and network attacks are covered in detail in the Computer Security topic (`BB-AD-ICT-2026/02-Computer-Security/`). This note covers the OS side.
 
-## Protection
+## Protection vs security
 
-### Goals and principles
+### What happens
 
-- Prevent processes from accessing resources they're not allowed to, and detect errors at the interfaces between components.
-- **Mechanism vs policy:** a **mechanism** decides **how** something is done (rwx bits, ACLs); a **policy** decides **what** will be done (who may read the payroll file). Keeping them separate lets policies change without changing the mechanism.
-- **Principle of least privilege:** give each program, user and system only the privileges it needs to do its job, and no more. Limits damage from bugs and attacks.
-- **Compartmentalization:** protect each component with its own permissions and access restrictions.
-- **Need-to-know principle:** a process should access only the resources it currently needs, at that moment.
-- **Defense in depth:** several layers of protection, so one failure isn't enough.
+These two words sound alike, but they mean different things.
 
-### Protection rings
+**Protection** is about the **inside** of the system. Many processes and users share one computer: its files, memory, CPU and devices. Protection is the set of **mechanisms** that decide which process or user may use which resource, and in what way. For example: Karim's process may read his own files but not Rahim's; a user program may not write into the kernel's memory.
 
-CPUs provide hierarchical privilege levels called **rings**. **Ring 0** is the most privileged; higher rings are less privileged.
-- Intel x86 has 4 rings (0–3). Operating systems use only two: **ring 0 = kernel mode**, **ring 3 = user mode**.
-- Hypervisors run at an even more privileged level (sometimes called **ring −1**, using VT-x / AMD-V).
-- ARM uses **exception levels**: EL0 (user apps), EL1 (kernel), EL2 (hypervisor), EL3 (secure monitor / TrustZone).
-- Moving to a more privileged ring happens only through controlled gates: system calls, interrupts, traps.
+**Security** is about defending the system against **attacks**, from outside or inside: someone breaking in, stealing data, changing data or making the system unusable. Security is the bigger goal, and protection is one of the tools it's built on. Perfect protection mechanisms are useless if, for example, an attacker simply steals an administrator's password.
 
-### Domain of protection
+### Key points
 
-- A computer system is a collection of **objects**: hardware (CPU, memory, printers, disks) and software (files, programs, semaphores). Each object has a unique name and a set of operations.
-- A **domain** is a set of **access rights**; an access right is a pair **<object-name, rights-set>**, e.g. <file F, {read, write}>.
-- A process runs in a domain, which defines what it may do. Domains can be a **user** (the user ID decides access), a **process**, or a **procedure**.
-- **Static association:** the set of resources available to a process is fixed for its lifetime. **Dynamic association:** a process can **switch domains**. UNIX example: running a **setuid** program switches the process into the file owner's domain (`passwd` runs as root to update `/etc/shadow`).
+- **Protection** = **internal** mechanisms that control which processes and users can access which resources.
+- **Security** = defending the system against **external and internal attacks**. Protection is one of its tools.
 
-### Access matrix
+## Goals and principles of protection
 
-The general model of protection: **rows = domains**, **columns = objects**, and entry access(i, j) = the operations a process in domain Di may perform on object Oj.
+### What happens
+
+The goal of protection is to stop each process from using resources it isn't allowed to use, and to catch errors where components of the system meet, before one faulty part damages another. A few principles guide how this is designed.
+
+**Mechanism vs policy.** A **mechanism** is **how** something is enforced, such as the rwx permission bits or ACLs (note 18). A **policy** is **what** is decided, such as "only the accounts department may read the payroll file". Keeping them separate means a policy can change (the HR team also needs access now) without changing the mechanism.
+
+**Principle of least privilege.** Every program, user and system should get **only the privileges it needs** to do its job, and no more. A web server only needs to read its web files, so it shouldn't run as root. Then if an attacker takes over the web server, or it has a bug, the damage is limited to what the web server could do.
+
+**Compartmentalization.** Each component is protected separately, with its own permissions, so that a problem in one part doesn't spread to others.
+
+**Need-to-know principle.** A process should be able to reach only the resources it needs **right now**, at this moment of its work, not everything it might ever need.
+
+**Defense in depth.** Several layers of protection are used, one behind another, so that breaking through one layer isn't enough.
+
+### Key points
+
+- **Mechanism** = **how** (rwx bits, ACLs). **Policy** = **what** (who may read the payroll file). Keep them separate.
+- **Least privilege:** only the privileges needed, no more.
+- **Compartmentalization:** each component protected separately.
+- **Need-to-know:** only the resources needed at the moment.
+- **Defense in depth:** several layers.
+
+## Protection rings
+
+### What happens
+
+The most basic protection comes from the **CPU itself**. The CPU has **privilege levels**, called **rings**. Code running in **ring 0**, the innermost ring, can do anything: run every instruction, reach all memory, control devices. Code in outer rings is restricted.
+
+Intel x86 CPUs have four rings, 0 to 3, but operating systems use only two of them:
+- **Ring 0 = kernel mode**, where the OS kernel runs.
+- **Ring 3 = user mode**, where normal programs run.
+
+A user program in ring 3 can't just jump into ring 0. The only ways in are **controlled gates**: a **system call**, an **interrupt** or a **trap** (note 17). Each of these jumps to a fixed place in the kernel that the OS chose, never to an address the program picks. So a program can ask the kernel for a service, but it can't run kernel code of its own choosing.
+
+**Hypervisors**, which run virtual machines, need to control even the kernels of the guest OSes. So modern CPUs (with Intel VT-x or AMD-V) provide a level more privileged than ring 0, sometimes called **ring −1**.
+
+**ARM** CPUs, used in phones, use **exception levels** instead of rings, where a higher number means more privilege:
+- **EL0:** user applications.
+- **EL1:** the OS kernel.
+- **EL2:** the hypervisor.
+- **EL3:** the secure monitor (TrustZone).
+
+### Key points
+
+- Rings: **ring 0** = most privileged. x86 has 4 rings; OSes use **ring 0 = kernel mode**, **ring 3 = user mode**.
+- Hypervisors: **ring −1** (VT-x, AMD-V).
+- ARM exception levels: **EL0** apps, **EL1** kernel, **EL2** hypervisor, **EL3** secure monitor (TrustZone).
+- Moving to a more privileged level only through **system calls, interrupts, traps**.
+
+## Domains of protection
+
+### What happens
+
+To describe protection in general, the theory uses two ideas.
+
+**Objects.** A computer system is a collection of **objects**. Some are hardware: the CPU, memory segments, printers, disks. Some are software: files, programs, semaphores. Each object has a unique name and a set of operations that make sense for it: a file can be read and written, a printer can print, a program can be executed.
+
+**Domains.** A **domain** is a set of **access rights**. Each access right is a pair: an object, and the set of operations allowed on it. For example, <file F, {read, write}> means "may read and write file F". A process always runs **in** some domain, and the domain decides what the process may do.
+
+What counts as a domain depends on the system:
+- Each **user** can be a domain. This is the usual case: your user ID decides what you may access.
+- Each **process** can be a domain.
+- Even each **procedure** (function) can be a domain.
+
+The link between a process and its domain can be:
+- **Static:** the process's rights are fixed for its whole life.
+- **Dynamic:** the process can **switch** to a different domain while it runs.
+
+UNIX gives a clear example of switching. When Karim runs `passwd`, his process normally has only Karim's rights. But `passwd` has the **setuid** bit (note 18), so while running it, the process switches into the domain of the file's owner, root. That lets it update `/etc/shadow`, which Karim himself could never change. When `passwd` ends, so does the extra power.
+
+### Key points
+
+- **Object** = hardware or software resource with a unique name and a set of operations.
+- **Domain** = a set of **access rights**; an access right = **<object, rights-set>**, e.g. <file F, {read, write}>.
+- A domain can be a **user**, a **process** or a **procedure**.
+- **Static** association: fixed rights. **Dynamic**: the process can **switch domains** (UNIX **setuid**: `passwd` runs as root).
+
+## The access matrix
+
+### What happens
+
+All the access rights in a system can be drawn as one big table, the **access matrix**. Each **row** is a domain, each **column** is an object, and each cell lists the operations a process in that domain may perform on that object. An empty cell means no access.
 
 | | F1 | F2 | F3 | Printer |
 |---|---|---|---|---|
@@ -42,100 +111,270 @@ The general model of protection: **rows = domains**, **columns = objects**, and 
 | D3 | | read | execute | |
 | D4 | read, write | | read, write | |
 
-Extra rights that control the matrix itself:
-- **switch:** a process in Di may switch to domain Dj (domains as objects).
-- **copy (\*):** a right marked read\* can be copied to other domains in the same column. Variants: **transfer** (the right moves, the original is removed) and **limited copy** (the copy can't be copied again).
-- **owner:** the owner of an object can add and remove any right in that column.
-- **control:** a process in Di can remove rights from the row of domain Dj.
+Read it like this: a process in domain D1 may read files F1 and F3 and do nothing else. D2 may only print. D3 may read F2 and execute F3. D4 may read and write F1 and F3.
 
-### Implementing the access matrix
+The matrix can also control **changes to itself**, using extra kinds of rights:
 
-The matrix is large and mostly empty (sparse), so it's stored in other forms:
+- **switch:** domains can be listed as columns too. If cell (D1, D2) holds "switch", a process in D1 may move into domain D2.
+- **copy:** written with a star, such as **read\***. A process holding read\* on an object may copy the read right into another domain's cell **in the same column**, sharing its access. There are two variants: with **transfer**, the right moves to the other domain and the original is removed; with **limited copy**, the copied right has no star, so it can't be copied again.
+- **owner:** a process whose domain has "owner" on an object may add or remove **any** right in that object's column, meaning it decides who may access the object.
+- **control:** if cell (Di, Dj) holds "control", a process in Di may **remove** rights from domain Dj's row.
 
-| Implementation | How | Pros / cons |
+### Key points
+
+- **Access matrix:** **rows = domains**, **columns = objects**; each cell = the allowed operations.
+- **switch:** may move from Di to Dj.
+- **copy (\*):** may copy the right to other domains in the same column. Variants: **transfer** (move it), **limited copy** (copy can't be copied again).
+- **owner:** may add or remove any right in that column.
+- **control:** may remove rights from another domain's row.
+
+## Storing the access matrix
+
+### What happens
+
+A real system has thousands of users and millions of files, and most users have no rights to most files. So the matrix would be enormous and almost entirely empty (**sparse**). Nobody stores it as a full table. There are four ways to store it.
+
+**Global table.** Store only the non-empty cells, as a list of triples <domain, object, rights>. Simple, but the list is far too large to keep in memory, and it's hard to group things (for example, to say "everyone may read this file" you'd need one triple per domain).
+
+**Access-control list (ACL): store by column.** For each **object**, keep a list of the domains that have any rights to it, with their rights. This is the **column** of the matrix, kept with the object. For example, the ACL of `payroll.xlsx` might say "Rahim: read, write; accounts group: read". It's easy to see and change who can reach a given object. The cost is that on every access, the OS must search the object's list for the process's domain. ACLs are what file systems use: NTFS uses them, and Linux has them too (`setfacl`, note 16).
+
+**Capability list: store by row.** For each **domain**, keep a list of the objects it can access, with the rights. This is the **row** of the matrix, kept with the domain. Each entry is called a **capability**: a protected, unforgeable "ticket" that names an object and the rights over it. Holding the capability **is** the proof of permission, so checks are fast: there's no list to search. The problem is **revocation**, taking access away: the capabilities for one object are scattered across many domains' lists, so finding and removing them all is hard. Capabilities are used in the Mach and Hydra systems, in **Linux capabilities** (which split root's powers into separate pieces, such as `CAP_NET_ADMIN` for network configuration, so a program can get one power without full root), and in **Android permissions**.
+
+**Lock–key.** A compromise between the two. Each object has a list of **locks** (unique bit patterns), and each domain has a list of **keys**. A process may access an object if one of its domain's keys matches one of the object's locks. Taking access away is easy: change the lock, and the old keys stop working.
+
+**What real systems do.** Most systems **combine** ACLs and capabilities. When a process **opens** a file, the OS checks the file's ACL once. If access is allowed, it returns a **file descriptor** (note 16). The file descriptor then works like a capability: later reads and writes just present it, without checking the ACL again.
+
+### Revoking access
+
+Taking rights away raises several questions. Should it happen **immediately** or later? Should it apply to **some** users (selective) or **everyone** (general)? Should it remove **some** rights (partial) or **all** of them (total)? Is it **temporary** or **permanent**?
+
+With an ACL, revocation is easy: just delete the entry from the object's list. With capabilities it's hard, because the capabilities are spread around. Systems use several methods for it:
+- **Reacquisition:** capabilities are deleted regularly, and processes must ask for them again.
+- **Back-pointers:** each object keeps pointers to all of its capabilities.
+- **Indirection:** capabilities point to a table entry, not directly to the object, so deleting the entry cancels them all.
+- **Keys:** as in the lock–key scheme.
+
+### Key points
+
+| Method | Stores | Pros / cons |
 |---|---|---|
-| **Global table** | A list of triples <domain, object, rights-set> | Simple, but too large for memory; grouping is hard |
-| **Access-control list (ACL)** | Each **column** stored with its **object**: list of <domain, rights> for that object | Easy to see and change who can access an object; checking needs a search on every access. Used for files (NTFS, Linux `setfacl`) |
-| **Capability list** | Each **row** stored with its **domain**: list of <object, rights> the domain holds. A **capability** is like an unforgeable ticket; holding it is proof of permission | Fast checks; hard to **revoke** access, because capabilities are scattered. Used in Mach, Hydra, Linux capabilities (split root powers like `CAP_NET_ADMIN`), Android permissions |
-| **Lock–key** | Each object has a list of **locks** (bit patterns), each domain a list of **keys**; access allowed if a key matches a lock | Compromise between ACLs and capabilities; revocation is easy (change the lock) |
+| **Global table** | Triples <domain, object, rights> | Simple; too big; grouping is hard |
+| **ACL** | Each **column** with its **object** | Easy to see and change access to an object; search on every access. Files (NTFS, `setfacl`) |
+| **Capability list** | Each **row** with its **domain**; a capability = unforgeable ticket | Fast checks; **hard to revoke**. Mach, Hydra, Linux capabilities (`CAP_NET_ADMIN`), Android permissions |
+| **Lock–key** | Locks on objects, keys in domains | Compromise; easy revocation (change the lock) |
 
-Most systems combine ACLs and capabilities: the ACL is checked when a file is **opened**, and the returned **file descriptor** acts like a capability for later reads and writes.
+- Real systems: check the **ACL** at `open()`; the **file descriptor** then acts as a **capability**.
+- Revocation questions: immediate/delayed, selective/general, partial/total, temporary/permanent. Easy with ACLs; hard with capabilities (reacquisition, back-pointers, indirection, keys).
 
-**Revocation of access rights** raises questions: immediate or delayed? selective (some users) or general (all)? partial (some rights) or total? temporary or permanent? Easy with ACLs (delete from the list); hard with capabilities (methods: reacquisition, back-pointers, indirection, keys).
+## Access control models
 
-### Access control models
+### What happens
 
-- **DAC (discretionary access control):** the **owner** decides who can access the object. UNIX rwx permissions and Windows ACLs.
-- **MAC (mandatory access control):** a **system-wide policy** set by administrators decides access; owners **can't** override it. Labels (Top Secret, Secret…) on users and objects. Used in military systems; **SELinux** and **AppArmor** in Linux, Mandatory Integrity Control in Windows.
-- **RBAC (role-based access control):** permissions are given to **roles** (Teller, Manager, Auditor), and users are assigned roles. Easier to manage in organizations, and supports least privilege. Solaris 10, many databases and enterprise systems.
-- **ABAC (attribute-based):** decisions based on attributes (department, time, location).
+There are a few overall approaches to **who decides** what access is allowed.
 
-### Other protection mechanisms
+**DAC (Discretionary Access Control).** The **owner** of an object decides who may access it, "at their discretion". If Rahim owns a file, he can run `chmod` to let anyone read it. UNIX rwx permissions and Windows ACLs are DAC. It's flexible, but it depends on every owner making good choices.
 
-- **Sandboxing:** running a process with strictly limited access (no file system, no network) so it can do little harm. Browsers, Android apps, Linux `seccomp`.
-- **Code signing:** programs are digitally signed; the OS checks the signature before running them (Windows driver signing, macOS Gatekeeper, iOS).
-- **Language-based protection:** the programming language or runtime enforces access (Java: type safety, the JVM's bytecode verifier, class loaders, stack inspection).
-- **System integrity protection:** even root can't modify core system files (macOS SIP).
+**MAC (Mandatory Access Control).** A **system-wide policy**, set by administrators, decides access, and owners **can't override** it. Users and objects get **labels**, such as Top Secret, Secret or Unclassified, and the system enforces rules between them, for example "a user cleared for Secret can't read a Top Secret file", no matter what the file's owner wants. It's used in military and government systems. On Linux, **SELinux** and **AppArmor** add MAC; Windows has **Mandatory Integrity Control**.
 
-## Security
+**RBAC (Role-Based Access Control).** Permissions are given to **roles**, not to individual users. In a bank, there might be roles such as Teller, Manager and Auditor, each with its own set of permissions. Each user is then assigned one or more roles. When someone changes jobs, you change their role instead of editing hundreds of permissions. It fits how organizations work and supports least privilege. Solaris 10, many databases and enterprise systems use RBAC.
 
-### Security goals and violations
+**ABAC (Attribute-Based Access Control).** Decisions are based on **attributes** of the user, the resource and the situation, such as department, time of day or location. For example: "staff of the loans department may view loan files, but only during office hours and only from the office network".
 
-The **CIA triad**: **confidentiality** (only authorized users read data), **integrity** (data isn't changed without authorization), **availability** (the system is usable when needed). Often extended with **authentication** and **non-repudiation**.
+### Key points
 
-Types of violations: breach of confidentiality (stealing data), breach of integrity (modifying data), breach of availability (destroying data, vandalism), **theft of service** (using resources without permission), **denial of service (DoS)**.
+- **DAC:** the **owner** decides. UNIX rwx, Windows ACLs.
+- **MAC:** a **system-wide policy** decides; owners can't override. Labels (Top Secret, Secret). Military; **SELinux**, **AppArmor**, Windows Mandatory Integrity Control.
+- **RBAC:** permissions go to **roles**; users get roles. Easy to manage; supports least privilege.
+- **ABAC:** decisions based on attributes (department, time, location).
 
-Security must be applied at four levels: **physical** (locked server rooms), **network**, **operating system**, **application**. Plus the **human** factor (phishing, social engineering), often the weakest link.
+## Other protection mechanisms
 
-### Program threats (OS terms)
+### What happens
+
+- **Sandboxing.** A program is run with strictly limited access, for example no access to the file system and no network, so that even if it's malicious or gets taken over, it can do very little harm. Web browsers run each website's code in a sandbox, every Android app runs in its own sandbox, and Linux's `seccomp` limits which system calls a process may make.
+- **Code signing.** Programs are **digitally signed** by their developer. Before running a program or loading a driver, the OS checks that the signature is valid, which proves who made the program and that it hasn't been changed since. Examples: Windows driver signing, macOS Gatekeeper, and iOS, which runs only signed apps.
+- **Language-based protection.** The programming language or its runtime enforces access rules itself. Java is the classic example: its **type safety** stops a program from treating memory as the wrong type, the JVM's **bytecode verifier** checks code before running it, **class loaders** keep code from different sources apart, and **stack inspection** checks the permissions of every method in the call chain before a sensitive operation.
+- **System integrity protection.** Even root can't modify the core system files. macOS **SIP** works this way, so that malware that gains root still can't change the OS itself.
+
+### Key points
+
+- **Sandboxing:** strictly limited access (browsers, Android apps, Linux `seccomp`).
+- **Code signing:** the OS checks the digital signature before running (Windows driver signing, macOS Gatekeeper, iOS).
+- **Language-based protection:** Java type safety, bytecode verifier, class loaders, stack inspection.
+- **System integrity protection:** even root can't change core system files (macOS SIP).
+
+## Security goals and violations
+
+### What happens
+
+Security is usually described with three goals, the **CIA triad**:
+- **Confidentiality:** only authorized people can **read** the data. Broken when a customer database is stolen.
+- **Integrity:** data isn't **changed** without authorization. Broken when someone alters account balances.
+- **Availability:** the system is **usable** when it's needed. Broken when an attack takes the bank's website offline.
+
+Two more goals are often added: **authentication** (being sure who a user really is) and **non-repudiation** (someone who did something can't later deny it, for example because they digitally signed it).
+
+The kinds of security violations follow from these goals:
+- **Breach of confidentiality:** reading or stealing data without permission.
+- **Breach of integrity:** changing data without permission.
+- **Breach of availability:** destroying data, or vandalism.
+- **Theft of service:** using resources without permission, for example running a cryptocurrency miner on someone else's server.
+- **Denial of service (DoS):** stopping legitimate users from using the system.
+
+Security has to be applied at **four levels**, because an attacker will use the weakest one:
+- **Physical:** locked server rooms, so nobody can just walk off with a disk.
+- **Network:** firewalls and encryption.
+- **Operating system:** protection, authentication, updates.
+- **Application:** secure programs without exploitable bugs.
+
+On top of these is the **human** factor. **Phishing** (fake emails that trick people into giving away passwords) and **social engineering** (manipulating people, for example by phoning and pretending to be IT support) are often the easiest way in. People are usually the weakest link.
+
+### Key points
+
+- **CIA triad:** **confidentiality** (only authorized reading), **integrity** (no unauthorized changes), **availability** (usable when needed). Plus **authentication** and **non-repudiation**.
+- Violations: breach of confidentiality, integrity, availability; **theft of service**; **DoS**.
+- Four levels: **physical, network, operating system, application**, plus the **human** factor (phishing, social engineering), often the weakest link.
+
+## Program threats
+
+### What happens
+
+These are threats that come from **programs**, whether malicious programs or bugs in legitimate ones.
+
+**Trojan horse.** A program that **looks useful**, and may even work, but secretly does something harmful as well. A classic example is **login spoofing**: a program that draws a fake login screen exactly like the real one. A user types their user name and password, the fake program records them, shows "wrong password" and then starts the real login screen, so the user doesn't notice anything.
+
+**Trap door (back door).** A hidden way in, deliberately left in a program by its programmer, that **bypasses normal security**. For example, a login program that lets anyone in who types a particular secret user name.
+
+**Logic bomb.** Code hidden in a program that does nothing until a certain **condition** is met, and then does damage. For example, code written by a programmer that deletes the company's files on a certain date, or when the programmer's name is removed from the payroll.
+
+**Buffer overflow (stack overflow).** This is a **bug** that an attacker can exploit. A program reserves, say, 100 bytes on the stack for a user's input, but doesn't check the length of what it receives. The attacker sends 300 bytes. The extra bytes overwrite whatever is stored on the stack after the buffer, including the **return address**: the address the function will jump back to when it finishes. The attacker fills the input with their own machine code and sets the return address to point at it. When the function returns, the CPU jumps into the attacker's code. Several defenses work against this:
+- **Bounds checking:** the program checks the length before copying.
+- **Stack canaries:** a secret value is placed just before the return address. If an overflow overwrites the return address, it overwrites the canary too, and the program detects this before returning.
+- **NX bit / DEP (Data Execution Prevention):** the stack and heap are marked as **not executable**, so the CPU refuses to run code placed there.
+- **ASLR (Address Space Layout Randomization):** the stack, heap and libraries are placed at random addresses each time the program runs, so the attacker can't know which address to jump to.
+
+**Virus.** Code that **attaches itself** to a legitimate program or file. When that program is run, the virus runs too, and copies itself into other programs or files. A virus needs a **host** to live in, and usually needs a **user action** (running the infected program) to spread.
+
+**Worm.** A **standalone** program, needing no host, that spreads **by itself** across a network by exploiting weaknesses in systems. It copies itself from machine to machine without anyone running it. The **Morris worm** of 1988 was the first famous example.
+
+**Others:**
+- **Spyware** secretly collects data about the user.
+- **Ransomware** encrypts the user's files and demands payment to unlock them.
+- A **rootkit** hides itself deep in the OS so that it keeps privileged access without being detected.
+
+### Key points
 
 | Threat | Definition |
 |---|---|
-| **Trojan horse** | A program that looks useful but secretly does something harmful (e.g. a fake login screen that steals passwords: **login spoofing**) |
-| **Trap door / back door** | A hidden entry point left by the programmer that bypasses normal security |
-| **Logic bomb** | Code that does harm only when a condition is met (a date, an employee's name removed from payroll) |
-| **Buffer / stack overflow** | Writing past the end of a buffer to overwrite the return address and run injected code. Defenses: bounds checking, **stack canaries**, the **NX bit / DEP** (data execution prevention: stack and heap not executable), **ASLR** (address space layout randomization) |
-| **Virus** | Code that attaches itself to legitimate programs or files and spreads when they run; needs a host and user action |
-| **Worm** | A standalone program that spreads **by itself** over the network, using system weaknesses (Morris worm, 1988) |
-| **Spyware, ransomware, rootkit** | Collects data / encrypts files and demands payment / hides itself deep in the OS to keep privileged access |
+| **Trojan horse** | Looks useful, secretly harmful (**login spoofing**) |
+| **Trap door / back door** | Hidden entry left by the programmer, bypasses security |
+| **Logic bomb** | Harm only when a condition is met (a date, a name removed from payroll) |
+| **Buffer / stack overflow** | Write past a buffer to overwrite the return address and run injected code. Defenses: bounds checking, **stack canaries**, **NX bit / DEP**, **ASLR** |
+| **Virus** | Attaches to a program; spreads when it runs; needs a host and user action |
+| **Worm** | Standalone; spreads **by itself** over the network (Morris worm, 1988) |
+| **Spyware / ransomware / rootkit** | Collects data / encrypts and demands payment / hides in the OS |
 
-### System and network threats
+## System and network threats
 
-- **Port scanning:** probing a host's ports to find running services and weaknesses (`nmap`).
-- **Denial of service (DoS):** overloading a system so legitimate users can't use it; **DDoS** uses many machines (a **botnet**).
-- **Zombie systems:** compromised hosts used by attackers.
+### What happens
+
+- **Port scanning.** Before attacking, an attacker probes a host's network ports to find out which services are running and which might be weak. `nmap` is the standard tool. A scan isn't an attack in itself, but it's often the first step of one.
+- **Denial of service (DoS).** The attacker floods a system with so much traffic or so many requests that real users can't use it. In a **DDoS (distributed denial of service)**, the flood comes from thousands of machines at once, usually a **botnet**: a network of computers the attacker has taken over.
+- **Zombie systems.** Those taken-over computers are called **zombies**. Their owners usually don't know, and the attacker uses them for DDoS attacks, spam, or to hide where an attack is really coming from.
+- **Privilege escalation.** An attacker who gets in as an ordinary user exploits a bug to gain **more rights** than allowed, typically going from a normal user to root.
+
+### Key points
+
+- **Port scanning:** probe ports to find services and weaknesses (`nmap`).
+- **DoS:** overload the system; **DDoS** uses many machines (a **botnet**).
+- **Zombie:** a compromised host controlled by an attacker.
 - **Privilege escalation:** gaining more rights than allowed (user → root).
 
-### User authentication
+## User authentication
 
-- **Something you know** (password, PIN), **something you have** (phone, smart card, hardware key), **something you are** (fingerprint, face: **biometrics**). Using two or more = **multi-factor authentication (MFA / 2FA)**.
-- **Password storage:** never in plain text. The OS stores a **hash** (one-way function) and compares hashes. A random **salt** is added to each password before hashing, so identical passwords have different hashes and precomputed (rainbow-table) attacks fail. Linux: `/etc/shadow` with SHA-512 or yescrypt; Windows: the SAM database.
-- **One-time passwords (OTP):** valid for a single login (SMS codes, authenticator apps: TOTP).
-- **Password attacks:** guessing, **brute force**, **dictionary attacks**, shoulder surfing, sniffing. Defenses: long passwords, account lockout after failed attempts, password aging.
+### What happens
 
-### OS security features to know
+Before giving a user any rights, the OS must be sure **who they are**. This is **authentication**. There are three kinds of proof, called **factors**:
+- **Something you know:** a password or PIN.
+- **Something you have:** a phone, a smart card or a hardware security key.
+- **Something you are:** a fingerprint or face scan (**biometrics**).
+
+Using **two or more different** factors is **multi-factor authentication (MFA)**, or **2FA** with two. For example, a password plus a code sent to your phone. A stolen password alone is then not enough.
+
+**How passwords are stored.** The OS must never store passwords as plain text, or anyone who reads the file gets every password. Instead it stores a **hash** of each password. A hash is a **one-way function**: easy to compute from the password, but practically impossible to reverse. When you log in, the OS hashes what you typed and compares it with the stored hash.
+
+There's still a weakness. If two users have the same password, they'd have the same hash. And an attacker could compute the hashes of millions of common passwords in advance (a **rainbow table**) and just look stolen hashes up. So the OS adds a **salt**: a random value, different for each user, that is mixed into the password before hashing and stored next to the hash. Now identical passwords produce different hashes, and precomputed tables are useless, because they'd have to be rebuilt for every possible salt. On Linux, salted hashes are kept in `/etc/shadow` (note 18), using SHA-512 or yescrypt. On Windows they're in the **SAM** database.
+
+**One-time passwords (OTP)** can be used only for **one** login. Examples are SMS codes and the six-digit codes from authenticator apps, which change every 30 seconds (**TOTP**, time-based one-time password). Even if someone sees the code, it's useless a moment later.
+
+**Password attacks and defenses.** Attackers try to get passwords by guessing, by **brute force** (trying every possible combination), by **dictionary attacks** (trying common words and known leaked passwords), by **shoulder surfing** (watching someone type), and by **sniffing** (capturing them from network traffic). Defenses include requiring **long passwords**, **locking the account** after several failed attempts, and **password aging** (forcing a change after some time).
+
+### Key points
+
+- Factors: **something you know** (password, PIN), **something you have** (phone, smart card, key), **something you are** (biometrics). Two or more = **MFA / 2FA**.
+- Passwords stored as a **hash** (one-way), with a random **salt** per user so identical passwords differ and **rainbow tables** fail. Linux `/etc/shadow` (SHA-512, yescrypt); Windows **SAM**.
+- **OTP:** valid for one login (SMS, authenticator apps, **TOTP**).
+- Attacks: guessing, **brute force**, **dictionary**, shoulder surfing, sniffing. Defenses: long passwords, **account lockout**, password aging.
+
+## OS security features
+
+### What happens
+
+**Limiting administrator power.**
+- On Windows, **UAC (User Account Control)** makes even administrators run normally with **standard rights**. When a program needs admin rights, a prompt asks for consent first. So malware running in the user's session can't silently gain full control.
+- On Linux, **`sudo`** does a similar job. The user works as a normal user and runs single commands as root when needed, as allowed by `/etc/sudoers`, and each use is logged.
+- **SELinux** and **AppArmor** add mandatory access control to Linux (see above). SELinux uses **labels** on every process and file and is used by RHEL and Fedora. AppArmor uses **profiles based on file paths** and is used by Ubuntu.
+
+**Encryption.** If a laptop is stolen, file permissions don't help, because the thief can read the disk from another computer. **Full-disk encryption** protects against that: **BitLocker** on Windows, **LUKS** on Linux, **FileVault** on macOS. On Windows, **EFS** can also encrypt individual files on NTFS.
+
+**Hardware support.** A **TPM (Trusted Platform Module)** is a security chip on the motherboard. It stores encryption keys safely (BitLocker can keep its key there) and **measures** the boot process, recording what code was loaded. **Secure Boot** allows only **digitally signed** boot loaders and kernels to run, which blocks malware that tries to load before the OS ([note 02](02-boot-process.md)).
+
+**Network and malware defenses.** A **firewall** filters network traffic according to rules. Windows has Windows Defender Firewall; Linux has `iptables` / `nftables`, with friendlier front-ends `ufw` (Ubuntu) and `firewalld` (RHEL). **Antivirus** software such as Windows Defender detects malware in two ways: **signature-based**, matching known malware patterns, and **behavior-based (heuristic)**, spotting suspicious actions.
+
+**Audit logs** record security events, such as logins, failed logins and permission changes, so that attacks can be detected and investigated. On Windows this is the Security log in Event Viewer; on Linux, `/var/log/auth.log` and the `auditd` service (note 17).
+
+**Security ratings.** The US Department of Defense's old **Orange Book (TCSEC)** rated how secure a system was, from **D** (minimal protection) through **C1, C2, B1, B2, B3** up to **A1** (verified design). It has been replaced by the international **Common Criteria**, which rates systems at evaluation assurance levels **EAL 1 to 7**.
+
+### Key points
 
 | Feature | What it does |
 |---|---|
-| **UAC** (User Account Control, Windows) | Even administrators run with standard rights; a prompt asks for consent before elevation |
-| `sudo` (Linux) | Run one command as root, logged, as allowed by `/etc/sudoers` |
-| **SELinux / AppArmor** | Linux mandatory access control (SELinux: labels, RHEL/Fedora; AppArmor: path-based profiles, Ubuntu) |
-| **BitLocker** (Windows), **LUKS** (Linux), **FileVault** (macOS) | Full-disk encryption |
+| **UAC** (Windows) | Admins run with standard rights; prompt before elevation |
+| `sudo` (Linux) | Run one command as root, logged, per `/etc/sudoers` |
+| **SELinux / AppArmor** | Linux MAC: SELinux labels (RHEL, Fedora); AppArmor path-based profiles (Ubuntu) |
+| **BitLocker / LUKS / FileVault** | Full-disk encryption: Windows / Linux / macOS |
 | **EFS** | Windows per-file encryption on NTFS |
-| **TPM** (Trusted Platform Module) | Hardware chip that stores keys and measures the boot process |
-| **Secure Boot** | Only signed bootloaders and kernels can run ([note 02](02-boot-process.md)) |
-| **Firewall** | Filters network traffic: Windows Defender Firewall; Linux `iptables` / `nftables`, `ufw`, `firewalld` |
-| **Windows Defender / antivirus** | Signature-based and behavior-based (heuristic) malware detection |
-| **Audit logs** | Record security events: Windows Security log (Event Viewer), Linux `/var/log/auth.log`, `auditd` |
-| **Orange Book (TCSEC)** | Old US DoD rating classes for secure systems: D (minimal), C1, C2, B1, B2, B3, A1 (verified design). Replaced by the **Common Criteria** (EAL 1–7) |
+| **TPM** | Chip that stores keys and measures the boot |
+| **Secure Boot** | Only signed boot loaders and kernels run |
+| **Firewall** | Filters traffic: Windows Defender Firewall; `iptables` / `nftables`, `ufw`, `firewalld` |
+| **Antivirus** | Signature-based and behavior-based (heuristic) detection |
+| **Audit logs** | Windows Security log; Linux `/var/log/auth.log`, `auditd` |
+| **Orange Book (TCSEC)** | D, C1, C2, B1, B2, B3, A1 (highest); replaced by **Common Criteria** (EAL 1–7) |
 
-### Intrusion detection
+## Intrusion detection
 
-- **IDS (intrusion detection system):** detects attacks and raises alerts. **IPS (intrusion prevention system):** also blocks them.
-- **Signature-based detection:** matches known attack patterns (like antivirus signatures); can't detect new attacks.
-- **Anomaly detection:** learns normal behaviour and flags deviations; can detect new (**zero-day**) attacks but gives more **false positives**.
-- **Host-based (HIDS)** vs **network-based (NIDS)**. Examples: Snort, Suricata (NIDS), OSSEC, Tripwire (file integrity checking).
-- **Honeypot:** a decoy system that attracts attackers so their methods can be studied.
+### What happens
+
+Prevention never stops every attack, so systems also try to **detect** attacks while they happen.
+
+An **IDS (intrusion detection system)** watches activity and **raises an alert** when it sees an attack. An **IPS (intrusion prevention system)** goes one step further and also **blocks** the attack automatically.
+
+There are two ways to recognize an attack:
+- **Signature-based detection** compares activity with a database of **known attack patterns**, the same way antivirus software matches malware signatures. It's accurate for known attacks, but it **can't detect new ones** that aren't in the database yet.
+- **Anomaly detection** first learns what **normal** behavior looks like on the system, then flags anything that's **different**: for example, a user who normally logs in during the day suddenly downloading gigabytes at 3 a.m. It can catch new, never-seen-before (**zero-day**) attacks. But unusual isn't always malicious, so it raises more **false positives** (alarms about harmless activity).
+
+An IDS can watch from two places:
+- A **host-based IDS (HIDS)** runs on one machine and watches its files, logs and processes. Examples are OSSEC, and Tripwire, which detects changes to important files by checking them against stored checksums.
+- A **network-based IDS (NIDS)** watches the network traffic of many machines. Examples are Snort and Suricata.
+
+A **honeypot** is a **decoy** system set up to look like a real, attractive target. It has no real users, so anyone who connects to it is probably an attacker. Watching what they do there reveals their methods without risking real systems.
+
+### Key points
+
+- **IDS** detects and alerts; **IPS** also blocks.
+- **Signature-based:** known patterns; can't detect new attacks. **Anomaly-based:** learns normal behavior; catches **zero-day** attacks but more **false positives**.
+- **HIDS** (one host: OSSEC, Tripwire) vs **NIDS** (network: Snort, Suricata).
+- **Honeypot:** a decoy that attracts attackers to study them.
 
 ## Revision sheet
 
