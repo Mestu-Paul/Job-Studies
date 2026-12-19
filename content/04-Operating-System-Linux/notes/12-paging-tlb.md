@@ -151,7 +151,17 @@ The TLB entries belong to the process that's running. When the OS switches to an
 
 ### TLB reach
 
-How much memory can be used without any TLB miss? That's the **TLB reach** = number of TLB entries × page size. With 64 entries and 4 KB pages, the reach is 64 × 4 KB = **256 KB**. Using larger pages increases the reach, which is one reason huge pages exist.
+The TLB is small, so it can only remember a few pages at a time. **TLB reach** answers this question: how much memory can a program use while every single address it touches is found in the TLB, so there is never a TLB miss?
+
+Start with one TLB entry. One entry remembers where **one page** is: for example, "page 4 of this process is in frame 7." If the page size is 4 KB, then page 4 is a block of 4 KB of memory. Any address inside that block, whether it's the first byte of page 4, the last byte or anything in between, belongs to page 4. So the CPU finds every one of those addresses through this same entry. In other words, **one entry covers 4 KB of memory**.
+
+Now take a TLB with 64 entries. Each entry can remember a different page, so the TLB can remember 64 pages at the same time. Each of those pages is 4 KB, so together they cover 64 pages × 4 KB per page = **256 KB**. That's why the formula multiplies the two numbers:
+
+**TLB reach = number of TLB entries × page size**
+
+What this means in practice: if a program does all its work inside 256 KB of memory (64 pages), then once those 64 pages are loaded into the TLB, every address it uses is a TLB hit. If the program starts using a 65th page, the TLB has no free entry left, so it has to throw out one of the 64 pages it remembers to make room. Then, the next time the program uses the page that was thrown out, it gets a TLB miss and the page table has to be read from RAM again.
+
+Bigger pages make the reach much larger, even though the TLB still has the same number of entries. With 2 MB "huge pages," each entry covers 2 MB instead of 4 KB, so 64 entries cover 64 × 2 MB = **128 MB**. Programs that use a lot of memory, such as databases, get far fewer TLB misses this way. That's one reason huge pages exist.
 
 ### Key points
 
@@ -161,7 +171,7 @@ How much memory can be used without any TLB miss? That's the **TLB reach** = num
 - **EAT = h × (t + m) + (1 − h) × (t + 2m)**. With t = 10, m = 100, h = 0.9 → **120 ns**.
 - **Wired-down** entries are never replaced.
 - **ASID** tags each entry with its process, so the TLB doesn't need to be flushed on a context switch.
-- **TLB reach** = entries × page size. 64 × 4 KB = 256 KB.
+- **TLB reach** = entries × page size, because each entry covers one page. 64 × 4 KB = 256 KB; with 2 MB huge pages, 64 × 2 MB = 128 MB.
 
 ## Shared pages
 
