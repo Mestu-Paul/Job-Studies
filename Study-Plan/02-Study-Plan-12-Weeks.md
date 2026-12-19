@@ -115,6 +115,8 @@ Target এখানে আমার ঠিক করা checkpoint, কোনো
 
 ## Score log
 
+Study hours are estimated automatically in [05-Study-Time-Log.md](05-Study-Time-Log.md).
+
 | Week | MCQ mock | Written mock | পড়া ঘণ্টা / 29 | সবচেয়ে দুর্বল topic |
 |---|---|---|---|---|
 | 1 | | | | |

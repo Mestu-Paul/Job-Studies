@@ -11,3 +11,7 @@ Personal study repo for Govt IT job exams (Bangladesh Bank AD ICT, Combined Bank
 ## Context
 
 To pick up where the last session stopped, read `chat-summaries/README.md` (folder layout, standing preferences) and the newest summary in `chat-summaries/`.
+
+## Study time
+
+A SessionStart hook (`.claude/settings.json`) runs `tools/study_time.py`, which estimates study time from chat message times and rewrites `Study-Plan/05-Study-Time-Log.md` and `Study-Plan/study-time-data.json`. If those two files show as changed at the start of a session, commit and push them ("Update study time log"). Rough estimate only.
