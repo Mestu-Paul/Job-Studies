@@ -14,6 +14,8 @@ Each surface is divided into rings called **tracks**, one inside the other, like
 
 Because the heads move together, when the arm is at one position, each head is over the same track number on its own surface. The set of all tracks at one arm position is called a **cylinder**.
 
+![Top view of a platter with tracks, a sector, the read-write head and the disk arm; side view of three stacked platters with one head per surface and a cylinder marked](../images/disk-structure.svg)
+
 To read a sector, two things must happen: the arm must move the head to the right track, and the platter must turn until the right sector passes under the head.
 
 The OS doesn't deal with cylinders and sectors directly. The disk presents itself as a simple numbered list of blocks: block 0, block 1, block 2, and so on. This is **LBA (logical block addressing)**. Block 0 is the first sector of the first track on the outermost cylinder, and the disk controller translates each block number to the physical location. The older scheme, where the OS gave the cylinder, head and sector numbers itself, was **CHS**.

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" width="1080" height="480" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#10131a">
+<rect width="1080" height="480" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10131a"/></marker></defs>
+<text x="30" y="36" font-size="19" font-weight="bold">Top view: one surface of a platter</text>
+<circle cx="230" cy="260" r="180" fill="#dfe3ea" stroke="#10131a" stroke-width="2"/>
+<circle cx="230" cy="260" r="60" fill="none" stroke="#8a8f98" stroke-width="1"/>
+<circle cx="230" cy="260" r="80" fill="none" stroke="#8a8f98" stroke-width="1"/>
+<circle cx="230" cy="260" r="100" fill="none" stroke="#8a8f98" stroke-width="1"/>
+<circle cx="230" cy="260" r="120" fill="none" stroke="#8a8f98" stroke-width="1"/>
+<circle cx="230" cy="260" r="140" fill="none" stroke="#8a8f98" stroke-width="1"/>
+<circle cx="230" cy="260" r="160" fill="none" stroke="#8a8f98" stroke-width="1"/>
+<circle cx="230" cy="260" r="180" fill="none" stroke="#8a8f98" stroke-width="1"/>
+<line x1="290.0" y1="260.0" x2="410.0" y2="260.0" stroke="#8a8f98" stroke-width="1"/>
+<line x1="285.4" y1="283.0" x2="396.3" y2="328.9" stroke="#8a8f98" stroke-width="1"/>
+<line x1="272.4" y1="302.4" x2="357.3" y2="387.3" stroke="#8a8f98" stroke-width="1"/>
+<line x1="253.0" y1="315.4" x2="298.9" y2="426.3" stroke="#8a8f98" stroke-width="1"/>
+<line x1="230.0" y1="320.0" x2="230.0" y2="440.0" stroke="#8a8f98" stroke-width="1"/>
+<line x1="207.0" y1="315.4" x2="161.1" y2="426.3" stroke="#8a8f98" stroke-width="1"/>
+<line x1="187.6" y1="302.4" x2="102.7" y2="387.3" stroke="#8a8f98" stroke-width="1"/>
+<line x1="174.6" y1="283.0" x2="63.7" y2="328.9" stroke="#8a8f98" stroke-width="1"/>
+<line x1="170.0" y1="260.0" x2="50.0" y2="260.0" stroke="#8a8f98" stroke-width="1"/>
+<line x1="174.6" y1="237.0" x2="63.7" y2="191.1" stroke="#8a8f98" stroke-width="1"/>
+<line x1="187.6" y1="217.6" x2="102.7" y2="132.7" stroke="#8a8f98" stroke-width="1"/>
+<line x1="207.0" y1="204.6" x2="161.1" y2="93.7" stroke="#8a8f98" stroke-width="1"/>
+<line x1="230.0" y1="200.0" x2="230.0" y2="80.0" stroke="#8a8f98" stroke-width="1"/>
+<line x1="253.0" y1="204.6" x2="298.9" y2="93.7" stroke="#8a8f98" stroke-width="1"/>
+<line x1="272.4" y1="217.6" x2="357.3" y2="132.7" stroke="#8a8f98" stroke-width="1"/>
+<line x1="285.4" y1="237.0" x2="396.3" y2="191.1" stroke="#8a8f98" stroke-width="1"/>
+<circle cx="230" cy="260" r="130" fill="none" stroke="#0b4f8a" stroke-width="18" stroke-opacity="0.35"/>
+<path d="M283.6,130.7 A140,140 0 0 1 329.0,161.0 L314.9,175.1 A120,120 0 0 0 275.9,149.1 z" fill="#c1121f"/>
+<circle cx="230" cy="260" r="22" fill="#ffffff" stroke="#10131a" stroke-width="2"/><circle cx="230" cy="260" r="5" fill="#10131a"/>
+<path d="M62.9,159.5 A195,195 0 0 1 167.0,75.5" fill="none" stroke="#10131a" stroke-width="2" marker-end="url(#ar)"/>
+<text x="80" y="70">platter spins (e.g. 7,200 RPM)</text>
+<line x1="440" y1="420" x2="355.6" y2="226.4" stroke="#5a5f68" stroke-width="9" stroke-linecap="round"/>
+<circle cx="440" cy="420" r="16" fill="#5a5f68"/>
+<rect x="348.6" y="219.4" width="14" height="14" fill="#10131a" transform="rotate(30 355.6 226.4)"/>
+<line x1="302.2" y1="151.9" x2="440.0" y2="90.0" stroke="#10131a" stroke-width="1"/>
+<text x="444.0" y="95.0" text-anchor="start" fill="#c1121f">Sector: smallest unit</text>
+<text x="444" y="111" fill="#c1121f">read or written</text>
+<line x1="361.6" y1="222.4" x2="440.0" y2="180.0" stroke="#10131a" stroke-width="1"/>
+<text x="444.0" y="185.0" text-anchor="start" fill="#10131a">Read-write head</text>
+<line x1="347.8" y1="314.9" x2="440.0" y2="290.0" stroke="#10131a" stroke-width="1"/>
+<text x="444.0" y="295.0" text-anchor="start" fill="#0b4f8a">Track: one ring</text>
+<line x1="420.0" y1="380.0" x2="440.0" y2="385.0" stroke="#10131a" stroke-width="1"/>
+<text x="444.0" y="390.0" text-anchor="start" fill="#10131a">Disk arm (swings in and out)</text>
+<text x="230" y="300" text-anchor="middle" font-size="14">spindle</text>
+<text x="650" y="36" font-size="19" font-weight="bold">Side view: platters stacked on one spindle</text>
+<rect x="702" y="115" width="16" height="255" fill="#5a5f68"/>
+<rect x="660" y="124" width="300" height="12" rx="3" fill="#dfe3ea" stroke="#10131a" stroke-width="1.5"/>
+<rect x="610" y="124" width="50" height="12" rx="3" fill="#dfe3ea" stroke="#10131a" stroke-width="1.5"/>
+<rect x="660" y="214" width="300" height="12" rx="3" fill="#dfe3ea" stroke="#10131a" stroke-width="1.5"/>
+<rect x="610" y="214" width="50" height="12" rx="3" fill="#dfe3ea" stroke="#10131a" stroke-width="1.5"/>
+<rect x="660" y="304" width="300" height="12" rx="3" fill="#dfe3ea" stroke="#10131a" stroke-width="1.5"/>
+<rect x="610" y="304" width="50" height="12" rx="3" fill="#dfe3ea" stroke="#10131a" stroke-width="1.5"/>
+<rect x="1010" y="85" width="22" height="270" rx="4" fill="#5a5f68"/>
+<line x1="880" y1="114" x2="1015" y2="106" stroke="#5a5f68" stroke-width="5"/>
+<rect x="874" y="110" width="12" height="8" fill="#10131a"/>
+<line x1="880" y1="146" x2="1015" y2="154" stroke="#5a5f68" stroke-width="5"/>
+<rect x="874" y="142" width="12" height="8" fill="#10131a"/>
+<line x1="880" y1="204" x2="1015" y2="196" stroke="#5a5f68" stroke-width="5"/>
+<rect x="874" y="200" width="12" height="8" fill="#10131a"/>
+<line x1="880" y1="236" x2="1015" y2="244" stroke="#5a5f68" stroke-width="5"/>
+<rect x="874" y="232" width="12" height="8" fill="#10131a"/>
+<line x1="880" y1="294" x2="1015" y2="286" stroke="#5a5f68" stroke-width="5"/>
+<rect x="874" y="290" width="12" height="8" fill="#10131a"/>
+<line x1="880" y1="326" x2="1015" y2="334" stroke="#5a5f68" stroke-width="5"/>
+<rect x="874" y="322" width="12" height="8" fill="#10131a"/>
+<rect x="868" y="100" width="24" height="240" fill="#0b4f8a" fill-opacity="0.18" stroke="#0b4f8a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="650" y="420" fill="#0b4f8a" font-weight="bold">Cylinder</text>
+<text x="650" y="440">= the same track on every surface, all under the heads</text>
+<text x="650" y="460">at one arm position (blue dashed box)</text>
+<line x1="730" y1="414" x2="868" y2="330" stroke="#10131a" stroke-width="1"/>
+<text x="610" y="108" font-size="14">platter (both surfaces hold data)</text>
+<text x="1064" y="378" text-anchor="end" font-size="14">one head per surface; all heads move together</text>
+</svg>
