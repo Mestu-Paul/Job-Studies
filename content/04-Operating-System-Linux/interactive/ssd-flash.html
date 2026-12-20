@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSD and flash explainer</title>
+<meta name="claude:search" content="An interactive explainer of how an SSD or USB flash drive stores data. Click logical blocks to write or delete them and watch the flash pages, the flash translation layer, garbage collection, TRIM, wear leveling and write amplification change. Also compares HDD and SSD access time, SLC to QLC cells, and SATA and NVMe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--grey:light-dark(#8c8c8c,#7a7a7a);--soft:light-dark(#f1f1f1,#1c1c1c);--line:light-dark(#d9d9d9,#333);--red:#e4002b;--inv:light-dark(#c9c9c9,#4a4a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:6px solid var(--ink)}
+.band:first-child{border-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:20px;margin-top:18px}
+p{max-width:68ch;margin:0 0 12px}
+.lead{font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+button.main{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:inline-flex}.seg button+button{border-left:0}
+.lbl{font-size:14px;color:var(--grey);margin-right:4px}
+/* logical view */
+.lbas{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.lba{min-height:52px;padding:4px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:14px;line-height:1.15;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.lba small{font-weight:400;font-size:12px;color:var(--grey)}
+.lba.used{background:var(--ink);color:var(--bg)}
+.lba.used small{color:var(--bg);opacity:.75}
+.lba.stale{background:var(--soft);border-style:dashed}
+.lba.hot{background:var(--red);border-color:var(--red);color:#fff}
+.lba.hot small{color:#fff}
+/* physical view */
+.chip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;background:var(--soft);padding:10px;border:2px solid var(--ink)}
+.blk{display:grid;gap:3px;padding:6px;border:2px solid transparent;transition:border-color .2s}
+.blk.victim{border-color:var(--red)}
+.blk.active{border-color:var(--ink)}
+.blk h4{margin:0 0 2px;font-size:13px;font-weight:700}
+.pg{height:30px;border:1px solid var(--grey);background:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.pg.v{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pg.i{background:repeating-linear-gradient(45deg,var(--inv) 0 4px,transparent 4px 8px);color:var(--grey)}
+.pg.new{background:var(--red);border-color:var(--red);color:#fff}
+.wear{font-size:12px;color:var(--grey)}
+.wear span{display:block;height:6px;background:var(--line);margin-top:2px}
+.wear span i{display:block;height:100%;background:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:8px 0;color:var(--grey)}
+.key b{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:5px;border:1px solid var(--grey)}
+.msg{border-left:4px solid var(--red);padding:6px 0 6px 12px;margin:12px 0;font-weight:600;min-height:4.8em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:14px}
+.stats div{border-top:2px solid var(--ink);padding-top:6px}
+.stats b{display:block;font-size:clamp(26px,3.4vw,36px);font-stretch:112%;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:var(--grey)}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 9.5em;gap:10px;align-items:center}
+.bars span.b{height:22px;background:var(--grey)}
+.bars div.hi span.b{background:var(--red)}
+.bars .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+.note{font-size:14px;color:var(--grey)}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}.lbas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cell{border:2px solid var(--ink);padding:10px}
+.cell h4{margin:0;font-size:22px;font-stretch:112%}
+.lev{display:flex;gap:2px;margin:8px 0;height:40px;align-items:end}
+.lev i{flex:1;background:var(--ink)}
+.lev i.on{background:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--grey);font-weight:600}
+td:first-child{font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<h1>Inside an SSD: why flash can't just overwrite</h1>
+<p class="lead">An SSD has no platter, arm or head, so there is no seek time and no rotational latency. But flash has its own rules: it writes in small <b>pages</b>, can only erase whole <b>blocks</b>, and can never overwrite a page in place. Click a logical block below to write to it, and watch where the data really goes.</p>
+<div class="grid">
+  <div>
+    <h3>What the OS sees: 32 logical blocks</h3>
+    <p class="note">Each square is one logical block number (LBA). The small text under it is where the FTL says that data really is in the flash chip.</p>
+    <div class="ctl">
+      <span class="lbl">A click will</span>
+      <div class="seg" id="mode"><button data-m="w" aria-pressed="true">Write</button><button data-m="d" aria-pressed="false">Delete</button></div>
+      <span class="lbl" style="margin-left:8px">TRIM</span>
+      <div class="seg" id="trim"><button data-t="1" aria-pressed="true">On</button><button data-t="0" aria-pressed="false">Off</button></div>
+    </div>
+    <div class="lbas" id="lbas"></div>
+    <div class="ctl">
+      <button class="main" id="fill">Write all 32</button>
+      <button id="rnd">10 random writes</button>
+      <button id="reset">Start again</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite">The drive is empty. Click any logical block to write it.</p>
+  </div>
+  <div>
+    <h3>What is really in the flash chip: 5 blocks × 8 pages</h3>
+    <p class="note">40 physical pages hold 32 logical blocks. The extra 8 pages (20%) are hidden spare space, called over-provisioning. The bar under each block is how many times it has been erased.</p>
+    <div class="chip" id="chip"></div>
+    <div class="key"><span><b style="background:var(--ink)"></b>valid data (LBA number)</span><span><b style="background:repeating-linear-gradient(45deg,var(--inv) 0 4px,transparent 4px 8px)"></b>invalid: old copy, waiting for erase</span><span><b></b>empty (erased)</span><span><b style="background:var(--red);border-color:var(--red)"></b>just written</span></div>
+    <div class="stats">
+      <div><b id="sHost">0</b><span>pages the OS asked to write</span></div>
+      <div><b id="sFlash">0</b><span>pages actually written to flash</span></div>
+      <div><b id="sWA">1.00</b><span>write amplification (flash ÷ OS)</span></div>
+      <div><b id="sErase">0</b><span>block erases</span></div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>What to try, and what it shows</h2>
+<div class="grid">
+<div>
+<h3>No overwrite in place</h3>
+<p>Write the same block twice. The second write doesn't touch the first page: the new data goes to a fresh empty page, the old page turns <b>invalid</b>, and the FTL is updated to point to the new page. That's the <b>flash translation layer</b> at work.</p>
+<h3>Garbage collection</h3>
+<p>Press "Write all 32", then "10 random writes" a few times. When there are no empty pages left to write into, the controller picks the block with the most invalid pages (outlined in red), copies its valid pages to a spare block, and erases the whole block. Those copies are extra writes the OS never asked for, so "pages actually written" grows faster than "pages the OS asked to write". That ratio is <b>write amplification</b>.</p>
+</div>
+<div>
+<h3>TRIM</h3>
+<p>Turn TRIM <b>off</b>, fill the drive, and delete a few blocks. The OS now treats them as free (dashed squares), but the SSD wasn't told, so their pages stay valid and garbage collection keeps copying deleted data. Turn TRIM <b>on</b> and delete again: now each deleted page turns invalid at once, and it's never copied.</p>
+<h3>Wear leveling</h3>
+<p>Each block can only be erased a limited number of times (its <b>P/E cycles</b>). When the controller needs an empty block, it picks the one erased the <b>fewest</b> times, so the wear bars stay about level instead of one block wearing out first.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Why an SSD is so much faster</h2>
+<p>A hard disk spends almost all of its access time moving the arm and waiting for the platter. An SSD only has to send the address to the right chip, so a random read takes about a tenth of a millisecond.</p>
+<div class="bars" id="acc"></div>
+<p class="note">Typical figures for one random 4 KB read: HDD from note 15's example (5 ms seek + 4.17 ms latency + transfer); SSD about 0.1 ms. Real drives vary.</p>
+<h3>How the SSD connects</h3>
+<div class="bars" id="bus"></div>
+<p class="note">About figures for sequential reads. SATA is the same connection hard disks use, limited to about 600 MB/s. NVMe puts the SSD straight on the PCIe bus, with up to 64K queues of up to 64K commands each, instead of SATA's one queue of 32.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>One flash cell, one to four bits</h2>
+<p>A flash cell stores bits as an amount of electric charge trapped in it. Reading the cell means measuring that charge. If the cell only needs to tell 2 levels apart, it holds 1 bit. If it can tell 16 levels apart, it holds 4 bits. More levels pack in more data and cost less per GB, but the levels sit closer together, so the cell is slower and wears out sooner.</p>
+<div class="cells" id="cells"></div>
+<p class="note">Endurance is about how many times each cell can be erased and rewritten; real figures vary by maker.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>SSD, USB flash drive and hard disk</h2>
+<p>A USB pen drive and a memory card use the same NAND flash and follow the same rules as an SSD: pages, blocks, no overwrite, an FTL. The difference is the controller. A pen drive has a small, cheap controller with little spare space and simple wear leveling, and it's connected over USB, so it's much slower and wears out sooner under heavy writing.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Hard disk (HDD)</th><th>SSD</th><th>USB flash drive</th></tr></thead>
+<tbody>
+<tr><td>Stores data in</td><td>Magnetic coating on spinning platters</td><td>NAND flash chips</td><td>NAND flash chips</td></tr>
+<tr><td>Moving parts</td><td>Yes: platters and arm</td><td>None</td><td>None</td></tr>
+<tr><td>Random read</td><td>About 9 ms (seek + rotational latency)</td><td>About 0.1 ms</td><td>About 1 ms</td></tr>
+<tr><td>Connection</td><td>SATA</td><td>SATA or NVMe (PCIe)</td><td>USB</td></tr>
+<tr><td>Controller features</td><td>Bad sector remapping</td><td>FTL, wear leveling, garbage collection, TRIM, about 7 to 28% spare space</td><td>FTL and basic wear leveling; little spare space; usually no TRIM</td></tr>
+<tr><td>Disk scheduling matters</td><td>Yes, a lot</td><td>Hardly: no head to move</td><td>Hardly</td></tr>
+<tr><td>Wears out from</td><td>Mechanical parts, head crash</td><td>Erase cycles (P/E)</td><td>Erase cycles (P/E)</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NB=5, NP=8, NL=32;
+let S;
+function fresh(){
+  S={blk:Array.from({length:NB},()=>({pg:Array.from({length:NP},()=>({s:'e',l:-1})),er:0})),
+     ftl:Array(NL).fill(null), fs:Array(NL).fill('n'), // n never written, u in use, f deleted by OS
+     act:0, next:0, host:0, flash:0, erases:0, trim:true, mode:'w', hot:null, newp:null, victim:-1};
+}
+fresh();
+
+const freeBlocks=()=>S.blk.map((b,i)=>i).filter(i=>i!==S.act&&S.blk[i].pg.every(p=>p.s==='e'));
+const pickFree=()=>freeBlocks().sort((a,b)=>S.blk[a].er-S.blk[b].er)[0];
+
+function program(lba){
+  // put lba into next free page of the active block, opening a new block if needed
+  if(S.next>=NP){
+    const fb=freeBlocks();
+    if(fb.length<=1){ const r=gc(); if(r) return r+' '+program(lba); }
+    S.act=pickFree(); S.next=0;
+  }
+  const b=S.act,p=S.next++;
+  S.blk[b].pg[p]={s:'v',l:lba}; S.ftl[lba]=[b,p]; S.flash++; S.newp=[b,p];
+  return '';
+}
+function gc(){
+  // greedy: the full block with the most invalid pages
+  let best=-1,bi=-1;
+  S.blk.forEach((b,i)=>{ if(i===S.act&&S.next<NP)return; const inv=b.pg.filter(p=>p.s==='i').length; if(inv>bi){bi=inv;best=i;} });
+  if(best<0||bi<=0) return '';
+  const target=pickFree();
+  if(target===undefined) return '';
+  S.victim=best;
+  const moved=S.blk[best].pg.filter(p=>p.s==='v');
+  S.act=target; S.next=0;
+  moved.forEach(p=>{ S.blk[target].pg[S.next]={s:'v',l:p.l}; S.ftl[p.l]=[target,S.next]; S.next++; S.flash++; });
+  S.blk[best].pg=S.blk[best].pg.map(()=>({s:'e',l:-1})); S.blk[best].er++; S.erases++;
+  return `No empty page was left, so garbage collection ran: block ${best} had ${bi} invalid page${bi===1?'':'s'}. Its ${moved.length} valid page${moved.length===1?' was':'s were'} copied to block ${target}, then block ${best} was erased (${moved.length} extra write${moved.length===1?'':'s'} the OS never asked for).`;
+}
+function write(lba){
+  S.host++; S.victim=-1;
+  let m='';
+  const old=S.ftl[lba];
+  if(old){ S.blk[old[0]].pg[old[1]].s='i'; m=`LBA ${lba} was already in block ${old[0]}, page ${old[1]}. Flash can't overwrite a page, so that page is now marked invalid. `; }
+  const g=program(lba);
+  const [b,p]=S.ftl[lba];
+  m+=(g?g+' ':'')+`The new data for LBA ${lba} went into block ${b}, page ${p}, and the FTL now points LBA ${lba} there.`;
+  S.fs[lba]='u'; S.hot=lba;
+  return m;
+}
+function del(lba){
+  S.victim=-1;S.newp=null;S.hot=lba;
+  if(S.fs[lba]!=='u') return `LBA ${lba} holds no file data, so there is nothing to delete.`;
+  S.fs[lba]='f';
+  if(S.trim){
+    const [b,p]=S.ftl[lba]; S.blk[b].pg[p].s='i'; S.ftl[lba]=null;
+    return `The OS deleted LBA ${lba} and sent TRIM, so the SSD marked block ${b}, page ${p} invalid at once. Garbage collection will never copy it.`;
+  }
+  const [b,p]=S.ftl[lba];
+  return `The OS marked LBA ${lba} free, but TRIM is off, so the SSD wasn't told. Block ${b}, page ${p} still counts as valid, and garbage collection will keep copying this deleted data.`;
+}
+
+function render(){
+  $('lbas').innerHTML=Array.from({length:NL},(_,i)=>{
+    const f=S.ftl[i], st=S.fs[i];
+    const cls=i===S.hot?'hot':st==='u'?'used':st==='f'?'stale':'';
+    const where=f?`block ${f[0]} page ${f[1]}`:st==='f'?'free (trimmed)':'not written';
+    return `<button class="lba ${cls}" data-l="${i}" aria-label="LBA ${i}, ${where}">LBA ${i}<small>${st==='f'&&f?'deleted, still in<br>':''}${f?`block ${f[0]}<br>page ${f[1]}`:st==='f'?'deleted':'empty'}</small></button>`;
+  }).join('');
+  const maxEr=Math.max(4,...S.blk.map(b=>b.er));
+  $('chip').innerHTML=S.blk.map((b,i)=>`<div class="blk ${i===S.victim?'victim':i===S.act?'active':''}"><h4>Block ${i}</h4>${b.pg.map((p,j)=>{const nw=S.newp&&S.newp[0]===i&&S.newp[1]===j;return `<div class="pg ${nw?'new':p.s==='v'?'v':p.s==='i'?'i':''}">${p.s==='e'?'':p.l}</div>`;}).join('')}<div class="wear">${b.er} erase${b.er===1?'':'s'}<span><i style="width:${b.er/maxEr*100}%"></i></span></div></div>`).join('');
+  $('sHost').textContent=S.host; $('sFlash').textContent=S.flash;
+  $('sWA').textContent=(S.host?S.flash/S.host:1).toFixed(2); $('sErase').textContent=S.erases;
+  [...$('mode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  [...$('trim').children].forEach(b=>b.setAttribute('aria-pressed',(b.dataset.t==='1')===S.trim));
+}
+const say=t=>{$('msg').textContent=t;};
+$('lbas').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=+b.dataset.l;say(S.mode==='w'?write(l):del(l));render();});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;render();});
+$('trim').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.trim=b.dataset.t==='1';render();});
+$('fill').addEventListener('click',()=>{let gcs=0;for(let i=0;i<NL;i++){const m=write(i);if(m.includes('garbage'))gcs++;}S.hot=null;say(`All 32 logical blocks were written${gcs?`, and garbage collection ran ${gcs} time${gcs===1?'':'s'} on the way`:''}. Now try "10 random writes" to overwrite some of them.`);render();});
+$('rnd').addEventListener('click',()=>{let gcs=0,last='';for(let k=0;k<10;k++){const m=write(Math.floor(Math.random()*NL));if(m.includes('garbage'))gcs++;last=m;}say(`10 random logical blocks were rewritten. Garbage collection ran ${gcs} time${gcs===1?'':'s'}. Last write: ${last}`);render();});
+$('reset').addEventListener('click',()=>{const t=S.trim;fresh();S.trim=t;say('The drive is empty. Click any logical block to write it.');render();});
+render();
+
+/* static comparisons */
+const bars=(el,rows,max,unit)=>{$(el).innerHTML=rows.map(([n,v,lab,hi])=>`<div class="${hi?'hi':''}"><span>${n}</span><span class="b" style="width:${Math.max(.6,v/max*100)}%"></span><span class="num">${lab}</span></div>`).join('');};
+bars('acc',[['HDD',9.21,'about 9.21 ms',0],['SSD (NVMe)',0.1,'about 0.1 ms',1]],9.21);
+bars('bus',[['SATA SSD',550,'about 550 MB/s',0],['NVMe (PCIe 3.0)',3500,'about 3,500 MB/s',0],['NVMe (PCIe 4.0)',7000,'about 7,000 MB/s',1]],7000);
+const C=[['SLC',1,'about 100,000 cycles','fastest, most durable, costly; used for caches'],['MLC',2,'about 3,000 to 10,000','older SSDs'],['TLC',3,'about 1,000 to 3,000','most SSDs today'],['QLC',4,'about 1,000','cheap, large drives']];
+$('cells').innerHTML=C.map(([n,b,e,u])=>{const lv=2**b;return `<div class="cell"><h4>${n}</h4><div><b>${b} bit${b>1?'s':''}</b> per cell, ${lv} charge levels</div><div class="lev">${Array.from({length:lv},(_,i)=>`<i class="${i===lv-1?'on':''}" style="height:${(i+1)/lv*100}%"></i>`).join('')}</div><div class="note">${e}<br>${u}</div></div>`;}).join('');
+}
+</script>
+</body>
+</html>
