@@ -15,3 +15,7 @@ To pick up where the last session stopped, read `chat-summaries/README.md` (fold
 ## Study time
 
 A SessionStart hook (`.claude/settings.json`) runs `tools/study_time.py`, which estimates study time from chat message times and rewrites `Study-Plan/05-Study-Time-Log.md` and `Study-Plan/study-time-data.json`. If those two files show as changed at the start of a session, commit and push them ("Update study time log"). Rough estimate only.
+
+## MCQ quiz page
+
+`content/04-Operating-System-Linux/interactive/mcq-quiz.html` is generated from that folder's `mcq-*.md` files by `python3 tools/build_quiz.py content/04-Operating-System-Linux` (template: `tools/quiz_template.html`). After editing an OS mcq file, rerun it and commit the page with the change.
