@@ -4,199 +4,493 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Operating System &amp; Linux MCQ practice</title>
-<meta name="claude:search" content="An interactive multiple-choice practice page. Pick a question set, choose an answer for each question, submit, and see the total score, negative-marking score and, for every question, the correct answer and explanation. Scores and unfinished answers are remembered in the browser.">
+<meta name="claude:search" content="An interactive multiple-choice practice page. Pick a question set and answer one question at a time or all on one page; every answer is checked the moment it is picked, showing the correct option and its explanation. A live score with 0.25 negative marking, a question map, retry of missed questions, shuffle and keyboard shortcuts. Progress and past scores are remembered in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--grey:light-dark(#757575,#8a8a8a);--soft:light-dark(#f2f2f2,#1b1b1b);--line:light-dark(#d9d9d9,#333);--red:#e4002b;--ok:light-dark(#0b7a3b,#3fbf6f);--okbg:light-dark(#e6f4ec,#10301d);--badbg:light-dark(#fde6ea,#3a0f17)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--on-ink:light-dark(#fff,#0e0e0e);--grey:light-dark(#6b6b6b,#9a9a9a);--soft:light-dark(#f2f2f2,#1a1a1a);--softer:light-dark(#f8f8f8,#141414);--line:light-dark(#d6d6d6,#333);--red:#e4002b;--ok:light-dark(#0b7a3b,#3fbf6f);--okbg:light-dark(#e7f5ec,#0f2a1a);--badbg:light-dark(#fde8ec,#341016);--skip:light-dark(#9a5b00,#e3a33f);--skipbg:light-dark(#fff3df,#2e220d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:calc(var(--bar-height,84px) + 16px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:900px;margin:0 auto}
-h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px}
-h2{font-stretch:112%;font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 4px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin-bottom:8px}
+h2{font-size:clamp(22px,2.8vw,30px);line-height:1.12}
 p{margin:0 0 10px}
-.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:14px}
-.set{font:inherit;text-align:left;padding:10px 12px;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0;display:grid;gap:2px}
-.set b{font-size:17px}
-.set span{font-size:13px;color:var(--grey);line-height:1.3}
-.set[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.set[aria-pressed=true] span{color:var(--bg);opacity:.8}
+.muted{color:var(--grey)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:6px solid var(--ink);padding:10px max(5vw,16px)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
-.prog{font-weight:700;font-variant-numeric:tabular-nums}
-.prog small{font-weight:400;color:var(--grey)}
-button.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;border-radius:0}
-button.alt{background:var(--bg);color:var(--ink)}
-button.btn:disabled{opacity:.4;cursor:default}
-.nav{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 0}
-.nav a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.nav a.done{background:var(--soft);border-color:var(--ink)}
-.nav a.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.nav a.bad{background:var(--red);border-color:var(--red);color:#fff}
-.nav a.blank{border:2px dashed var(--grey)}
-.q{border-top:2px solid var(--ink);padding:18px 0 22px}
-.q.hide{display:none}
-.qh{display:flex;gap:12px;align-items:baseline}
-.qn{font-stretch:112%;font-weight:800;font-size:22px;min-width:2.2em}
-.qt p{margin:0 0 8px}
-.qt pre{background:var(--soft);padding:10px 12px;overflow-x:auto;font-size:14px;margin:6px 0 10px}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
-.scroll{overflow-x:auto;margin:6px 0 10px}
-table{border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.top{padding-top:clamp(24px,3.5vw,48px);padding-bottom:clamp(20px,2.6vw,30px)}
+.lead{max-width:72ch;color:var(--grey);margin:0}
+.lead b{color:var(--ink)}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:18px}
+@media(max-width:600px){.sets{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(190px,62%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.set{scroll-snap-align:start}}
+.set{font:inherit;color:var(--ink);background:var(--bg);text-align:left;display:flex;flex-direction:column;gap:6px;padding:12px 14px 12px;border:2px solid var(--line);border-radius:0;cursor:pointer}
+.set:hover{border-color:var(--ink)}
+.set[aria-pressed=true]{border-color:var(--ink);background:var(--soft);box-shadow:inset 0 5px 0 var(--red)}
+.set-num{font-stretch:112%;font-weight:800;font-size:18px;line-height:1.1;padding-top:2px}
+.set-title{font-size:13px;line-height:1.35;color:var(--grey);flex:1}
+.set-meta{font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
+.meter{display:flex;height:6px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%}
+.meter .ok{background:var(--ok)}.meter .bad{background:var(--red)}.meter .skip{background:var(--skip)}
+
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:6px solid var(--ink);border-bottom:1px solid var(--line)}
+.bar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:10px 0 8px}
+.bar-set{font-stretch:112%;font-weight:800;font-size:18px;white-space:nowrap}
+.bar-set small{font-stretch:100%;font-weight:400;font-size:14px;color:var(--grey);margin-left:8px}
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:15px;font-variant-numeric:tabular-nums}
+.stats b{font-weight:800}
+.stat-ok{color:var(--ok)}.stat-bad{color:var(--red)}.stat-skip{color:var(--skip)}
+.score-chip{font-weight:800;border:2px solid var(--ink);padding:1px 9px;white-space:nowrap}
+.track{display:flex;gap:2px;height:7px;margin-bottom:10px}
+.track i{flex:1;background:var(--line)}
+.track .ok{background:var(--ok)}.track .bad{background:var(--red)}.track .skip{background:var(--skip)}
+.track .current{box-shadow:0 0 0 2px var(--ink);position:relative}
+
+.play{padding-top:24px;padding-bottom:64px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:clamp(24px,3.4vw,48px);align-items:start}
+@media(max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}}
+.main-head{display:grid;gap:12px;margin-bottom:20px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex}.seg .tool+.tool{border-left:0}
+.tool{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:6px 13px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+.tool:hover:not(:disabled){background:var(--soft)}
+.tool[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+.tool:disabled{opacity:.35;cursor:default}
+.tool.armed,.btn.armed{background:var(--red);border-color:var(--red);color:#fff}
+.notice{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 14px;margin-bottom:18px;background:var(--soft);border-left:6px solid var(--red)}
+.notice[hidden]{display:none}
+.link{font:inherit;font-weight:700;background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.card{border-top:6px solid var(--ink);padding-top:18px}
+.card:focus{outline:none}
+.list .card{margin-bottom:40px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.qnum{font-size:clamp(22px,2.6vw,28px);line-height:1.1}
+.qpos{font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qt{font-size:clamp(17px,1.9vw,19px);line-height:1.5}
+.qt p{margin:0 0 10px}
+.qt pre{background:var(--soft);padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.45;margin:6px 0 12px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+:not(pre)>code{background:var(--soft);padding:1px 4px}
+.scroll{overflow-x:auto;margin:6px 0 12px}
+table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 th{background:var(--soft)}
-.opts{display:grid;gap:6px;margin-top:10px}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);cursor:pointer;min-height:44px}
-.opt:hover{border-color:var(--ink)}
-.opt input{position:absolute;opacity:0;pointer-events:none}
-.opt .l{flex:none;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;line-height:1}
-.opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
-.opt:has(input:checked) .l{background:var(--ink);color:var(--bg)}
-.opt:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
-.done .opt{cursor:default}
-.done .opt:hover{border-color:var(--line)}
+
+.opts{display:grid;gap:8px;margin-top:16px}
+.opt{font:inherit;color:var(--ink);background:var(--bg);text-align:left;display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:11px 14px;border:2px solid var(--line);border-radius:0;cursor:pointer;transition:border-color .12s,background-color .12s,opacity .12s}
+.opt:hover:not(:disabled){border-color:var(--ink);background:var(--softer)}
+.opt:disabled{cursor:default}
+.letter{flex:none;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;line-height:1}
+.opt-text{flex:1}
+.tag{flex:none;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding-left:8px}
 .opt.right{border-color:var(--ok);background:var(--okbg)}
-.opt.right .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.right .letter{background:var(--ok);border-color:var(--ok);color:var(--on-ink)}
+.opt.right .tag{color:var(--ok)}
 .opt.wrong{border-color:var(--red);background:var(--badbg)}
-.opt.wrong .l{background:var(--red);border-color:var(--red);color:#fff}
-.tag{font-size:13px;font-weight:700;margin-left:auto;white-space:nowrap;padding-left:8px}
-.right .tag{color:var(--ok)}.wrong .tag{color:var(--red)}
-.why{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ink);background:var(--soft);font-size:15px}
-.verdict{font-weight:800;margin-right:6px}
-.v-ok{color:var(--ok)}.v-bad{color:var(--red)}.v-blank{color:var(--grey)}
-.res{display:none;border:2px solid var(--ink);padding:18px;margin-top:18px}
-.res.show{display:block}
-.score{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:end;margin:6px 0 12px}
-.big{font-stretch:112%;font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1;font-variant-numeric:tabular-nums}
-.stat b{display:block;font-size:26px;font-stretch:112%;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{font-size:14px;color:var(--grey)}
-.split{display:flex;height:14px;margin:6px 0 14px;background:var(--soft)}
-.split i{display:block;height:100%}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.filters button{font:inherit;font-weight:700;min-height:40px;padding:6px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.hist{font-size:14px;color:var(--grey);margin-top:10px}
-.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:18px 0 40px;border-top:2px solid var(--ink)}
+.opt.wrong .letter{background:var(--red);border-color:var(--red);color:#fff}
+.opt.wrong .tag{color:var(--red)}
+.opt.dim{opacity:.5}
+.feedback{margin-top:14px;padding:14px 16px;background:var(--soft);border-left:6px solid var(--ink);animation:rise .18s ease-out}
+.feedback.ok{border-color:var(--ok)}.feedback.bad{border-color:var(--red)}.feedback.skip{border-color:var(--skip)}
+.verdict{font-weight:800;font-size:17px;margin:0 0 4px}
+.feedback.ok .verdict{color:var(--ok)}.feedback.bad .verdict{color:var(--red)}.feedback.skip .verdict{color:var(--skip)}
+.why{font-size:15.5px}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}}
+.card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.card-foot .spacer{flex:1}
+@media(max-width:600px){.card-foot .spacer{display:none}.card-foot [data-reveal]{order:-1;flex-basis:100%}.card-foot [data-step]{flex:1}}
+.btn{font:inherit;font-weight:700;min-height:46px;padding:8px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer;border-radius:0}
+.btn.alt{background:var(--bg);color:var(--ink)}
+.btn.alt:hover:not(:disabled){background:var(--soft)}
+.btn.quiet{background:none;border-color:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding-left:10px;padding-right:10px}
+.btn:disabled{opacity:.35;cursor:default}
+
+.summary .big{font-stretch:112%;font-weight:800;font-size:clamp(52px,8vw,84px);line-height:1;font-variant-numeric:tabular-nums}
+.summary .big small{font-size:.45em;color:var(--grey)}
+.figures{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 32px;margin:14px 0 16px}
+.figure b{display:block;font-stretch:112%;font-weight:800;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.figure span{font-size:14px;color:var(--grey)}
+.summary .meter{height:12px;margin-bottom:14px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.list-end{padding:16px 0;border-top:6px solid var(--ink)}
+
+.side{position:sticky;top:calc(var(--bar-height,84px) + 20px);display:grid;gap:18px}
+@media(max-width:920px){.side{position:static}}
+.side-title{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin:0 0 8px}
+.navigator{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.cell{font:inherit;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;height:38px;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer}
+.cell:hover{border-color:var(--ink)}
+.cell.ok{background:var(--ok);border-color:var(--ok);color:var(--on-ink)}
+.cell.bad{background:var(--red);border-color:var(--red);color:#fff}
+.cell.skip{background:var(--skip);border-color:var(--skip);color:var(--on-ink)}
+.cell.current{outline:3px solid var(--ink);outline-offset:2px;position:relative;z-index:1}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13px;color:var(--grey)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
+.legend .ok{background:var(--ok);border-color:var(--ok)}.legend .bad{background:var(--red);border-color:var(--red)}.legend .skip{background:var(--skip);border-color:var(--skip)}
+.keys{font-size:13px;line-height:1.9;color:var(--grey);margin:0}
+.keys[hidden]{display:none}
+@media(hover:none){.keys{display:none}}
+kbd{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;padding:1px 5px}
+@media(prefers-reduced-motion:reduce){.feedback{animation:none}.opt{transition:none}}
 </style>
 </head>
 <body>
 
-<section class="band">
+<header class="band top">
 <div class="wrap">
 <h1>Operating System &amp; Linux MCQ practice</h1>
-<p>Choose a set, answer the questions, then press <b>Submit</b> to see your score and the correct answer with its explanation for every question. Your answers are kept if you close the page, until you submit or start again.</p>
+<p class="lead">Pick an answer and it is checked at once, with the reason. The score takes off <b>0.25 per wrong answer</b>, as in the exam; use <b>Show answer</b> for a question you would leave blank. Progress is saved in this browser.</p>
 <div class="sets" id="sets"></div>
 </div>
-</section>
+</header>
 
-<div class="bar">
+<div class="bar band" id="bar">
 <div class="wrap">
-  <div class="prog" id="prog"></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn alt" id="restart">Start again</button>
-    <button class="btn" id="submit">Submit</button>
+  <div class="bar-row">
+    <div class="bar-set" id="bar-set"></div>
+    <div class="stats" id="bar-stats"></div>
   </div>
+  <div class="track" id="track" aria-hidden="true"></div>
 </div>
 </div>
 
-<section class="band" style="padding-top:18px">
-<div class="wrap">
-  <h2 id="stitle"></h2>
-  <div class="res" id="res" aria-live="polite"></div>
-  <nav class="nav" id="nav" aria-label="Jump to question"></nav>
-  <div id="qs"></div>
-  <div class="foot"><button class="btn alt" id="restart2">Start again</button><button class="btn" id="submit2">Submit</button></div>
+<main class="band play">
+<div class="wrap layout">
+  <div>
+    <div class="main-head">
+      <h2 id="set-heading"></h2>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="View"><button class="tool" data-view="focus">One by one</button><button class="tool" data-view="list">All questions</button></div>
+        <button class="tool" data-action="shuffle" id="shuffle">Shuffle</button>
+        <button class="tool" data-action="retry" id="retry">Retry missed</button>
+        <button class="tool" data-action="restart">Start again</button>
+      </div>
+    </div>
+    <div class="notice" id="notice" hidden></div>
+    <div id="stage"></div>
+  </div>
+  <aside class="side" aria-label="Question map">
+    <div>
+      <p class="side-title">Questions</p>
+      <nav class="navigator" id="navigator" aria-label="Jump to question"></nav>
+      <div class="legend"><span><i class="ok"></i>correct</span><span><i class="bad"></i>wrong</span><span><i class="skip"></i>answer shown</span><span><i></i>not answered</span></div>
+    </div>
+    <p class="keys" id="keys">Keys: <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>S</kbd> show answer · <kbd>←</kbd> <kbd>→</kbd> move</p>
+  </aside>
 </div>
-</section>
+</main>
+<div class="sr" id="announce" aria-live="polite"></div>
 
 <script id="data" type="application/json">[{"id": "mcq-01", "title": "OS fundamentals, kernels, boot, processes & threads", "qs": [{"n": 1, "q": "<p>Which part of the operating system stays resident in memory and directly manages the CPU, memory and devices?<\/p>", "o": ["Shell", "Kernel", "Compiler", "Bootloader"], "a": 1, "w": "The kernel is the always-resident core; the shell is only the command interpreter"}, {"n": 2, "q": "<p>The Linux kernel is classified as a:<\/p>", "o": ["Microkernel", "Hybrid kernel", "Exokernel", "Monolithic kernel (with loadable modules)"], "a": 3, "w": "Linux is monolithic (drivers, FS, networking in kernel space) but modular via loadable kernel modules. Windows NT/macOS are hybrid"}, {"n": 3, "q": "<p>In a pure microkernel design, which service normally stays inside the kernel?<\/p>", "o": ["File system", "Device drivers", "Inter-process communication (IPC)", "TCP/IP protocol stack"], "a": 2, "w": "A microkernel keeps only IPC, basic scheduling and low-level memory management; FS, drivers and networking run as user-space servers"}, {"n": 4, "q": "<p>The main disadvantage of a microkernel compared with a monolithic kernel is:<\/p>", "o": ["Performance overhead from message passing between user-space services", "The kernel image is very large", "One faulty driver crashes the whole system", "It cannot be ported to other hardware"], "a": 0, "w": "Services talk via IPC messages, adding overhead. Option c describes a monolithic-kernel weakness"}, {"n": 5, "q": "<p>The BIOS/UEFI firmware of a PC is stored in:<\/p>", "o": ["RAM", "The boot sector of the hard disk", "CPU cache", "A ROM/flash chip on the motherboard"], "a": 3, "w": "Firmware sits in non-volatile ROM/EEPROM/flash on the motherboard; settings are in battery-backed CMOS/NVRAM"}, {"n": 6, "q": "<p>The first check that firmware performs on the hardware after power-on is called:<\/p>", "o": ["PXE", "POST", "GRUB", "CHKDSK"], "a": 1, "w": "POST = Power-On Self-Test, run before the boot device is searched"}, {"n": 7, "q": "<p>A technician wants a branch PC to boot from a USB installer even though Windows is already installed on its SSD. What should be changed?<\/p>", "o": ["Increase the page-file size", "Edit <code>/etc/fstab<\/code>", "The boot order (boot priority) in BIOS/UEFI setup", "Replace the CMOS battery"], "a": 2, "w": "The firmware boots the first bootable device in its boot order, so USB must come before the SSD (or use the one-time boot menu)"}, {"n": 8, "q": "<p>PXE (Preboot eXecution Environment) lets a computer:<\/p>", "o": ["Boot into safe mode", "Encrypt the boot disk", "Test RAM before the OS loads", "Boot from an image on a network server using its NIC"], "a": 3, "w": "PXE = network boot through the NIC"}, {"n": 9, "q": "<p>During a PXE boot, after the client gets an IP address from DHCP, it downloads its boot file using:<\/p>", "o": ["TFTP", "SMTP", "SNMP", "Telnet"], "a": 0, "w": "PXE: DHCP for address and boot-server info, then TFTP to fetch the network boot program"}, {"n": 10, "q": "<p>In an MBR-partitioned disk, the partition table is 64 bytes and each entry is 16 bytes. How many primary partitions can the disk have?<\/p>", "o": ["2", "4", "8", "128"], "a": 1, "w": "64 / 16 = 4 primary partitions (extended partition is the workaround)"}, {"n": 11, "q": "<p>Compared with MBR, a GPT disk used with UEFI:<\/p>", "o": ["Is limited to 4 primary partitions", "Has a maximum disk size of 2 TB", "Supports disks larger than 2 TB and many more partitions", "Can be booted only by legacy BIOS"], "a": 2, "w": "GPT removes MBR's 2 TB and 4-partition limits (Windows allows 128 GPT partitions)"}, {"n": 12, "q": "<p>On a modern Linux distribution, which program runs as PID 1, the first user-space process started by the kernel?<\/p>", "o": ["kthreadd", "bash", "systemd (init)", "GRUB"], "a": 2, "w": "systemd (or classic init) is PID 1; kthreadd is PID 2 and is a kernel thread"}, {"n": 13, "q": "<p>A running process issues a request to read a file from disk. It moves to which state?<\/p>", "o": ["Waiting (blocked)", "Ready", "Terminated", "New"], "a": 0, "w": "Any I/O request or event wait moves Running → Waiting/Blocked"}, {"n": 14, "q": "<p>Under round-robin scheduling, a running process's time quantum expires before it finishes. It moves to:<\/p>", "o": ["Waiting", "Ready", "Terminated", "Suspended-blocked"], "a": 1, "w": "Timer interrupt/preemption moves Running → Ready (it still wants the CPU)"}, {"n": 15, "q": "<p>Which state transition is NOT possible in the five-state process model?<\/p>", "o": ["Waiting → Ready", "Ready → Running", "Running → Terminated", "Waiting → Running"], "a": 3, "w": "A blocked process must first go to Ready; only the dispatcher moves Ready → Running"}, {"n": 16, "q": "<p>Which of the following is NOT kept in a Process Control Block (PCB)?<\/p>", "o": ["Program counter", "The program's source code", "List of open files", "CPU-scheduling priority"], "a": 1, "w": "PCB holds PID, state, PC, registers, scheduling, memory and I/O info — not source code"}, {"n": 17, "q": "<p>Context switching means:<\/p>", "o": ["Saving the state of the current process in its PCB and loading the saved state of the next process", "Switching from user mode to kernel mode for a system call", "Moving a page from disk into memory", "Changing the priority of a process"], "a": 0, "w": "Context switch = save old PCB, load new PCB. A mode switch (b) does not change the running process"}, {"n": 18, "q": "<p>Which of these is NOT a function of an operating system?<\/p>", "o": ["Process management", "Memory management", "Translating high-level source code into machine code", "File-system management"], "a": 2, "w": "Translation is done by compilers/interpreters, which are application programs"}, {"n": 19, "q": "<p>A round-robin system uses a 10 ms time quantum and each context switch costs 2 ms. If every process uses its full quantum, what percentage of CPU time does useful work?<\/p>", "o": ["80%", "90%", "83.3%", "16.7%"], "a": 2, "w": "Useful = 10 / (10 + 2) = 0.833 = 83.3%"}, {"n": 20, "q": "<p>How many processes exist in total (including the original) after this program runs?<\/p><pre><code>int main() {\n    fork();\n    fork();\n    fork();\n    return 0;\n}<\/code><\/pre>", "o": ["3", "6", "7", "8"], "a": 3, "w": "Each fork doubles the processes: 2³ = 8 total (7 newly created children — trap option c)"}, {"n": 21, "q": "<p>What does <code>fork()<\/code> return in the child process?<\/p>", "o": ["0", "The PID of the child", "−1", "The PID of the parent"], "a": 0, "w": "Child gets 0; parent gets the child's PID; −1 means fork failed"}, {"n": 22, "q": "<p>A child process has finished execution, but its parent has not yet called <code>wait()<\/code>. The child is a(n):<\/p>", "o": ["Orphan process", "Daemon", "Zombie process", "Thread"], "a": 2, "w": "Zombie = terminated but still in the process table until the parent collects the exit status. Orphan = parent died first"}, {"n": 23, "q": "<p>Which of the following is private to each thread of a multithreaded process?<\/p>", "o": ["Heap", "Global variables", "Open files", "Stack and register set"], "a": 3, "w": "Each thread has its own stack, registers and program counter"}, {"n": 24, "q": "<p>Which of the following is shared by all threads of the same process?<\/p>", "o": ["Code section and heap", "Program counter", "Stack", "Register set"], "a": 0, "w": "Threads share code, data (globals), heap and open files"}, {"n": 25, "q": "<p>Intel's Hyper-Threading technology is an implementation of:<\/p>", "o": ["Symmetric multiprocessing with separate CPU chips", "Simultaneous multithreading (SMT)", "Demand paging", "Branch prediction"], "a": 1, "w": "Hyper-Threading = Intel SMT: one physical core runs two hardware threads"}, {"n": 26, "q": "<p>A server has one quad-core processor with Hyper-Threading enabled. How many logical processors does the OS see?<\/p>", "o": ["4", "2", "8", "16"], "a": 2, "w": "4 physical cores × 2 hardware threads = 8 logical processors"}, {"n": 27, "q": "<p>Which scheduler controls the degree of multiprogramming by deciding which jobs are admitted into memory?<\/p>", "o": ["Short-term scheduler", "Medium-term scheduler", "Dispatcher", "Long-term scheduler"], "a": 3, "w": "Long-term (job) scheduler admits jobs → controls degree of multiprogramming; medium-term swaps them out"}, {"n": 28, "q": "<p>An OS for an aircraft flight-control computer, where missing a deadline counts as a system failure, is a:<\/p>", "o": ["Hard real-time OS", "Soft real-time OS", "Batch OS", "Time-sharing OS"], "a": 0, "w": "Hard real-time: deadline miss is a failure. Soft real-time tolerates occasional misses"}, {"n": 29, "q": "<p>The main goal of multiprogramming is to:<\/p>", "o": ["Give each interactive user a fast response", "Keep the CPU busy by keeping several jobs in memory", "Provide file-level security", "Reduce the size of each program"], "a": 1, "w": "Multiprogramming maximises CPU utilisation; fast interactive response is the goal of time-sharing (a)"}, {"n": 30, "q": "<p>In the many-to-one threading model (user-level threads mapped to one kernel thread), one thread makes a blocking system call. What happens?<\/p>", "o": ["The entire process blocks", "Only that thread blocks; the others keep running", "The kernel automatically creates a new kernel thread", "The process is terminated"], "a": 0, "w": "The kernel sees only one thread, so a blocking call blocks the whole process — the main drawback of many-to-one"}]}, {"id": "mcq-02", "title": "CPU scheduling, synchronization & deadlock", "qs": [{"n": 1, "q": "<p>For a set of processes that are all available at time 0, which algorithm gives the minimum average waiting time?<\/p>", "o": ["FCFS", "Round robin", "SJF", "Priority"], "a": 2, "w": "SJF is provably optimal for average waiting time (preemptive form: SRTF)"}, {"n": 2, "q": "<p>Three processes arrive at time 0 in the order P1, P2, P3 with CPU bursts 10, 4 and 2 ms. What is the average waiting time under FCFS?<\/p>", "o": ["2.67 ms", "8 ms", "13.33 ms", "10 ms"], "a": 1, "w": "Gantt P1 0–10, P2 10–14, P3 14–16. WT = 0 + 10 + 14 = 24 → 24/3 = 8. (13.33 is the average turnaround)"}, {"n": 3, "q": "<p>The same three processes (P1 = 10, P2 = 4, P3 = 2 ms, all arriving at time 0) are scheduled with non-preemptive SJF. What is the average waiting time?<\/p>", "o": ["2.67 ms", "8 ms", "4.67 ms", "5.33 ms"], "a": 0, "w": "Order P3 0–2, P2 2–6, P1 6–16. WT = 0 + 2 + 6 = 8 → 8/3 = 2.67. (8 is the average turnaround)"}, {"n": 4, "q": "<p>In priority scheduling, a low-priority process may wait indefinitely because higher-priority processes keep arriving. This problem and its usual solution are:<\/p>", "o": ["Deadlock; Banker's algorithm", "Starvation; aging", "Thrashing; working-set model", "Convoy effect; round robin"], "a": 1, "w": "Indefinite blocking = starvation; aging gradually raises the priority of waiting processes"}, {"n": 5, "q": "<p>Which scheduling algorithm is always non-preemptive?<\/p>", "o": ["Round robin", "SRTF", "FCFS", "Preemptive priority"], "a": 2, "w": "FCFS never takes the CPU away from a running process. RR, SRTF, preemptive priority all preempt"}, {"n": 6, "q": "<p>Using SRTF (preemptive SJF), what is the average waiting time for these processes?<\/p><div class='scroll'><table><thead><tr><th>Process<\/th><th>Arrival (ms)<\/th><th>Burst (ms)<\/th><\/tr><\/thead><tbody><tr><td>P1<\/td><td>0<\/td><td>6<\/td><\/tr><tr><td>P2<\/td><td>1<\/td><td>3<\/td><\/tr><tr><td>P3<\/td><td>2<\/td><td>1<\/td><\/tr><tr><td>P4<\/td><td>4<\/td><td>2<\/td><\/tr><\/tbody><\/table><\/div>", "o": ["3.75 ms", "4.5 ms", "5 ms", "2 ms"], "a": 3, "w": "P1 0–1, P2 1–2, P3 2–3, P2 3–5, P4 5–7, P1 7–12. WT = CT − AT − BT: P1 12−0−6 = 6, P2 5−1−3 = 1, P3 3−2−1 = 0, P4 7−4−2 = 1 → 8/4 = 2. (3.75 = non-preemptive SJF, 4.5 = FCFS, 5 = SRTF average turnaround)"}, {"n": 7, "q": "<p>If the time quantum in round robin is made larger than every process's burst, RR behaves like:<\/p>", "o": ["SJF", "FCFS", "Priority", "SRTF"], "a": 1, "w": "With a huge quantum each process runs to completion in arrival order = FCFS"}, {"n": 8, "q": "<p>The \"convoy effect\", where short processes wait behind one long CPU-bound process, is associated with:<\/p>", "o": ["FCFS", "Round robin", "SRTF", "Multilevel feedback queue"], "a": 0, "w": "Convoy effect is the classic FCFS weakness"}, {"n": 9, "q": "<p>Processes P1 (burst 6), P2 (burst 3) and P3 (burst 1) all arrive at time 0 in that order. Round robin with quantum 2 ms is used. What is the average waiting time?<\/p>", "o": ["5.00 ms", "7.67 ms", "4.33 ms", "3.33 ms"], "a": 2, "w": "P1 0–2, P2 2–4, P3 4–5 (done), P1 5–7, P2 7–8 (done), P1 8–10 (done). WT: P1 10−6 = 4, P2 8−3 = 5, P3 5−1 = 4 → 13/3 = 4.33. (5.00 = FCFS, 7.67 = RR average turnaround)"}, {"n": 10, "q": "<p>Non-preemptive priority scheduling is used, and a lower number means higher priority. All processes arrive at time 0. What is the average waiting time?<\/p><div class='scroll'><table><thead><tr><th>Process<\/th><th>Burst (ms)<\/th><th>Priority<\/th><\/tr><\/thead><tbody><tr><td>P1<\/td><td>4<\/td><td>3<\/td><\/tr><tr><td>P2<\/td><td>2<\/td><td>1<\/td><\/tr><tr><td>P3<\/td><td>6<\/td><td>4<\/td><\/tr><tr><td>P4<\/td><td>3<\/td><td>2<\/td><\/tr><\/tbody><\/table><\/div>", "o": ["7.75 ms", "7.25 ms", "5.5 ms", "4 ms"], "a": 3, "w": "Order P2 0–2, P4 2–5, P1 5–9, P3 9–15. WT = 0 + 2 + 5 + 9 = 16 → 16/4 = 4. (7.75 = average turnaround; 7.25 = if higher number meant higher priority; 5.5 = FCFS)"}, {"n": 11, "q": "<p>Which scheduling algorithm can never cause starvation?<\/p>", "o": ["SJF", "SRTF", "Priority", "Round robin"], "a": 3, "w": "RR gives every ready process a turn within (n − 1) quanta. SJF, SRTF and priority can starve"}, {"n": 12, "q": "<p>In CPU scheduling, the \"response time\" of a process is:<\/p>", "o": ["The total time from arrival to completion", "The total time spent waiting in the ready queue", "The time from arrival until the process first gets the CPU", "The number of processes completed per unit time"], "a": 2, "w": "Response time = first run − arrival. a = turnaround, b = waiting, d = throughput"}, {"n": 13, "q": "<p>Several processes access and update shared data concurrently, and the final result depends on the order in which they run. This is called a:<\/p>", "o": ["Deadlock", "Race condition", "Starvation", "Thrashing"], "a": 1, "w": "Definition of a race condition; fixed by making the shared access a critical section"}, {"n": 14, "q": "<p>Which is NOT a requirement for a correct solution to the critical-section problem?<\/p>", "o": ["Mutual exclusion", "Progress", "Bounded waiting", "Processes must execute at known relative speeds"], "a": 3, "w": "Silberschatz: the three requirements are mutual exclusion, progress, bounded waiting, with <b>no<\/b> assumption about relative speeds"}, {"n": 15, "q": "<p>A counting semaphore is initialised to 10. Then 6 <code>wait()<\/code> (P) operations and 4 <code>signal()<\/code> (V) operations are performed. What is its final value?<\/p>", "o": ["8", "12", "0", "4"], "a": 0, "w": "10 − 6 + 4 = 8"}, {"n": 16, "q": "<p>In the bounded-buffer producer–consumer solution with a buffer of N slots, the semaphores are initialised as:<\/p>", "o": ["mutex = 0, empty = 0, full = N", "mutex = 1, empty = N, full = 0", "mutex = 1, empty = 0, full = N", "mutex = N, empty = 1, full = 0"], "a": 1, "w": "mutex = 1 (buffer free), empty = N (all slots empty), full = 0 (no items yet)"}, {"n": 17, "q": "<p>The key difference between a mutex and a binary semaphore is:<\/p>", "o": ["A mutex has ownership: only the thread that locked it should unlock it", "A mutex can hold any non-negative integer value", "A binary semaphore can be used by only one process in its lifetime", "A mutex never makes a thread wait"], "a": 0, "w": "Mutex is owned by the locking thread; a semaphore can be signalled by any thread"}, {"n": 18, "q": "<p>A lock in which a waiting thread loops continuously, checking whether the lock has become free, is a:<\/p>", "o": ["Monitor", "Spinlock", "Condition variable", "Barrier"], "a": 1, "w": "Spinlock = busy waiting; useful only for very short waits on multiprocessors"}, {"n": 19, "q": "<p>Dijkstra's P and V operations on a semaphore correspond to:<\/p>", "o": ["<code>signal()<\/code> and <code>wait()<\/code>", "<code>fork()<\/code> and <code>join()<\/code>", "<code>wait()<\/code> and <code>signal()<\/code>", "<code>read()<\/code> and <code>write()<\/code>"], "a": 2, "w": "P (proberen, test) = wait/down; V (verhogen, increment) = signal/up"}, {"n": 20, "q": "<p>Peterson's solution is a software solution to the critical-section problem for:<\/p>", "o": ["Any number of processes", "Exactly two processes", "Kernel threads only", "Single-CPU systems only"], "a": 1, "w": "Peterson's algorithm (flag[2] + turn) handles exactly two processes"}, {"n": 21, "q": "<p>Which is NOT one of the four necessary conditions for deadlock?<\/p>", "o": ["Mutual exclusion", "Hold and wait", "Preemption", "Circular wait"], "a": 2, "w": "The condition is <b>no<\/b> preemption. The four: mutual exclusion, hold and wait, no preemption, circular wait"}, {"n": 22, "q": "<p>A system requires every process to request all the resources it will ever need before it starts executing. Which deadlock condition does this break?<\/p>", "o": ["Mutual exclusion", "Circular wait", "No preemption", "Hold and wait"], "a": 3, "w": "A process never holds some resources while waiting for others → hold and wait is broken"}, {"n": 23, "q": "<p>Resource types are numbered, and every process must request resources only in increasing order of number. This prevents:<\/p>", "o": ["Circular wait", "Hold and wait", "Mutual exclusion", "No preemption"], "a": 0, "w": "Total ordering of resource types makes a circular chain impossible"}, {"n": 24, "q": "<p>The Banker's algorithm is a technique for deadlock:<\/p>", "o": ["Prevention", "Avoidance", "Detection", "Recovery"], "a": 1, "w": "Banker's grants a request only if the system stays in a safe state = avoidance"}, {"n": 25, "q": "<p>Four processes share identical resource units. Each process may need up to 3 units. What is the minimum number of units that guarantees deadlock can never occur?<\/p>", "o": ["12", "8", "9", "7"], "a": 2, "w": "n(k − 1) + 1 = 4 × 2 + 1 = 9. With 8, each could hold 2 and all wait forever"}, {"n": 26, "q": "<p>A system has 6 tape drives. Each process needs at most 3 drives. What is the maximum number of processes that can run concurrently with deadlock guaranteed impossible?<\/p>", "o": ["2", "3", "1", "6"], "a": 0, "w": "Need 6 ≥ n(3 − 1) + 1 → 2n ≤ 5 → n = 2. With 3 processes each could hold 2 drives (all 6) and deadlock"}, {"n": 27, "q": "<p>A system has 10 instances of one resource type. Using the Banker's algorithm, which statement is correct?<\/p><div class='scroll'><table><thead><tr><th>Process<\/th><th>Max<\/th><th>Allocated<\/th><\/tr><\/thead><tbody><tr><td>P0<\/td><td>7<\/td><td>3<\/td><\/tr><tr><td>P1<\/td><td>4<\/td><td>2<\/td><\/tr><tr><td>P2<\/td><td>6<\/td><td>3<\/td><\/tr><\/tbody><\/table><\/div>", "o": ["The state is unsafe", "The state is safe, and P0 must run first", "The state is safe, and P2 must run first", "The state is safe, and P1 must run first"], "a": 3, "w": "Available = 10 − (3 + 2 + 3) = 2. Need: P0 = 4, P1 = 2, P2 = 3. Only P1 fits (2 ≤ 2) → then available 4 → P0 or P2 → all finish. Safe, and every safe sequence starts with P1"}, {"n": 28, "q": "<p>In a resource-allocation graph where every resource type has exactly one instance, a cycle means:<\/p>", "o": ["A deadlock exists", "A deadlock may or may not exist", "There is no deadlock", "The system is in a safe state"], "a": 0, "w": "Single instance per type: cycle ⇔ deadlock. With multiple instances a cycle only means deadlock is possible"}, {"n": 29, "q": "<p>If a system is in an unsafe state (in the Banker's sense), then:<\/p>", "o": ["It is already deadlocked", "Deadlock will certainly occur", "No deadlock can occur", "Deadlock may occur but is not certain"], "a": 3, "w": "Unsafe means the OS can no longer guarantee avoidance; deadlock is possible, not certain"}, {"n": 30, "q": "<p>Ignoring deadlocks because they are rare — the approach taken by most general-purpose OSes such as Linux and Windows — is called the:<\/p>", "o": ["Ostrich algorithm", "Banker's algorithm", "Wait-for graph method", "Wound–wait scheme"], "a": 0, "w": "Ostrich algorithm = pretend the problem does not exist; cost of prevention outweighs rare deadlocks"}]}, {"id": "mcq-03", "title": "Memory management, virtual memory, I/O & system calls", "qs": [{"n": 1, "q": "<p>The Translation Look-aside Buffer (TLB) is:<\/p>", "o": ["A small, fast cache of recent page-table entries (virtual-to-physical translations)", "The disk area used for swapping", "A register that holds the base address of the page table", "The queue of processes waiting for the CPU"], "a": 0, "w": "TLB caches recent translations so most accesses skip the page-table lookup in memory. c describes the PTBR"}, {"n": 2, "q": "<p>A system uses 32-bit virtual addresses and 4 KB pages. How many bits are used for the page offset and the page number, respectively?<\/p>", "o": ["10 and 22", "12 and 20", "20 and 12", "16 and 16"], "a": 1, "w": "Offset = log₂(4096) = 12 bits; page number = 32 − 12 = 20 bits"}, {"n": 3, "q": "<p>For the same system (32-bit virtual address, 4 KB pages) with a single-level page table and 4-byte page-table entries, what is the size of one process's page table?<\/p>", "o": ["1 MB", "4 KB", "16 MB", "4 MB"], "a": 3, "w": "2²⁰ entries × 4 bytes = 4 × 2²⁰ = 4 MB"}, {"n": 4, "q": "<p>A computer has 64 MB of physical memory divided into 4 KB frames. How many frames are there?<\/p>", "o": ["16,384", "65,536", "4,096", "1,024"], "a": 0, "w": "64 MB / 4 KB = 2²⁶ / 2¹² = 2¹⁴ = 16,384"}, {"n": 5, "q": "<p>Page size is 1 KB (1024 bytes). The page table of a process is shown below. What physical address does logical address 2500 (decimal) map to?<\/p><pre><code>Page  Frame\n 0      3\n 1      7\n 2      5\n 3      1<\/code><\/pre>", "o": ["2500", "5120", "7620", "5572"], "a": 3, "w": "Page = ⌊2500 / 1024⌋ = 2, offset = 2500 − 2048 = 452. Page 2 → frame 5 → 5 × 1024 + 452 = 5572"}, {"n": 6, "q": "<p>A TLB lookup takes 10 ns and a main-memory access takes 100 ns. The TLB hit ratio is 90%, and a single-level page table is used. What is the effective memory access time?<\/p>", "o": ["110 ns", "120 ns", "100 ns", "210 ns"], "a": 1, "w": "EAT = 0.9 × (10 + 100) + 0.1 × (10 + 100 + 100) = 99 + 21 = 120 ns. (110 = formula that ignores TLB time)"}, {"n": 7, "q": "<p>Using FIFO page replacement with 3 frames (initially empty), how many page faults occur for the reference string below?<\/p><pre><code>1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3<\/code><\/pre>", "o": ["8", "9", "10", "12"], "a": 2, "w": "Frames (oldest first): 1,2,3 (3 faults) → 4 replaces 1 → 2 hit → 1 replaces 2 → 5 replaces 3 → 6 replaces 4 → 2 replaces 1 → 1 replaces 5 → 2 hit → 3 replaces 6. Faults = 12 − 2 hits = 10"}, {"n": 8, "q": "<p>Using LRU page replacement with 3 frames (initially empty), how many page faults occur for this reference string?<\/p><pre><code>1, 2, 3, 1, 4, 1, 5, 2, 1, 3<\/code><\/pre>", "o": ["6", "8", "9", "7"], "a": 3, "w": "1,2,3 faults; 1 hit; 4 replaces LRU 2; 1 hit; 5 replaces 3; 2 replaces 4; 1 hit; 3 replaces 5. Faults = 10 − 3 hits = 7 (FIFO would give 8, Optimal 6)"}, {"n": 9, "q": "<p>Belady's anomaly — more frames giving more page faults — can occur with which algorithm?<\/p>", "o": ["LRU", "Optimal", "FIFO", "Both LRU and Optimal"], "a": 2, "w": "FIFO is the classic case. LRU and Optimal are stack algorithms and never show the anomaly"}, {"n": 10, "q": "<p>The Optimal page-replacement algorithm is not used in real operating systems because:<\/p>", "o": ["It has the highest page-fault rate", "It needs to know future page references", "It suffers from Belady's anomaly", "It needs a dirty bit in every page-table entry"], "a": 1, "w": "Optimal replaces the page not used for the longest time in the future — impossible to know, so it is only a benchmark"}, {"n": 11, "q": "<p>Memory access time is 100 ns, servicing a page fault takes 10 ms, and the page-fault rate is 0.0001 (1 in 10,000 accesses). What is the effective access time, approximately?<\/p>", "o": ["≈ 1.1 µs", "100 ns", "≈ 10 µs", "≈ 10 ms"], "a": 0, "w": "EAT = 0.9999 × 100 + 0.0001 × 10,000,000 ns = 99.99 + 1000 ≈ 1100 ns ≈ 1.1 µs. Even 1 fault in 10,000 makes memory ~11× slower"}, {"n": 12, "q": "<p>With 4 KB (4096-byte) pages, a process needs 10,300 bytes. How much internal fragmentation occurs?<\/p>", "o": ["2108 bytes", "0 bytes", "1988 bytes", "4096 bytes"], "a": 2, "w": "Pages = ⌈10300 / 4096⌉ = 3 → 12,288 bytes. Waste = 12,288 − 10,300 = 1988. (2108 is the part of the last page actually used)"}, {"n": 13, "q": "<p>Thrashing is most likely to occur when:<\/p>", "o": ["The degree of multiprogramming is too high and processes do not have enough frames", "The TLB hit ratio is 99%", "Round-robin CPU scheduling is used", "The swap area is on an SSD"], "a": 0, "w": "Too many processes for available frames → constant page faults → CPU utilisation collapses"}, {"n": 14, "q": "<p>A page fault occurs when:<\/p>", "o": ["The required page is found in the TLB", "The referenced page is not currently in physical memory", "A page has been modified", "A process terminates"], "a": 1, "w": "Page fault = valid-invalid bit says the page is not in RAM → trap to OS → load from disk"}, {"n": 15, "q": "<p>Paging eliminates which type of fragmentation?<\/p>", "o": ["Internal fragmentation", "Both internal and external fragmentation", "Neither", "External fragmentation"], "a": 3, "w": "Any free frame fits any page, so no external fragmentation; the last page of a process still wastes space (internal)"}, {"n": 16, "q": "<p>Which memory-management scheme divides a program into logical units of varying size such as code, data and stack, matching the programmer's view?<\/p>", "o": ["Paging", "Overlays", "Segmentation", "Swapping"], "a": 2, "w": "Segmentation matches the logical view (variable-size segments, segment table of base + limit)"}, {"n": 17, "q": "<p>Compaction (shuffling memory contents to place all free memory in one block) is a remedy for:<\/p>", "o": ["External fragmentation", "Internal fragmentation", "Thrashing", "Belady's anomaly"], "a": 0, "w": "Compaction merges scattered holes; it is needed for variable partitions/segmentation"}, {"n": 18, "q": "<p>The dirty (modify) bit in a page-table entry indicates that:<\/p>", "o": ["The page is invalid", "The page has been modified and must be written back to disk before its frame is reused", "The page is shared between processes", "The page is currently in the TLB"], "a": 1, "w": "Clean pages can simply be discarded; dirty pages must be written out first"}, {"n": 19, "q": "<p>The main benefit of virtual memory is that:<\/p>", "o": ["Programs larger than physical memory can run", "Memory access becomes faster than RAM speed", "Secondary storage is no longer needed", "Page faults are eliminated"], "a": 0, "w": "Only the needed pages stay in RAM, so a program's address space can exceed physical memory"}, {"n": 20, "q": "<p>On Linux, the disk area that holds pages moved out of RAM is the swap partition or swap file. The Windows equivalent is:<\/p>", "o": ["hiberfil.sys", "NTUSER.DAT", "bootmgr", "pagefile.sys"], "a": 3, "w": "pagefile.sys is the Windows paging file; hiberfil.sys stores RAM contents for hibernation"}, {"n": 21, "q": "<p>DMA (Direct Memory Access) improves performance because:<\/p>", "o": ["The CPU copies each byte faster", "A controller transfers a whole block directly between the device and memory, interrupting the CPU only when the transfer finishes", "It removes the need for interrupts entirely", "It increases the size of the CPU cache"], "a": 1, "w": "DMA controller handles the block transfer (cycle stealing); CPU gets one interrupt at the end"}, {"n": 22, "q": "<p>The main drawback of polling (programmed I/O) compared with interrupt-driven I/O is that:<\/p>", "o": ["The device cannot signal completion", "It requires a DMA controller", "The CPU wastes cycles repeatedly checking the device status", "It cannot be used with keyboards"], "a": 2, "w": "Polling = busy waiting: CPU loops reading the status register"}, {"n": 23, "q": "<p>When an interrupt occurs, the CPU finds the address of the correct interrupt service routine using the:<\/p>", "o": ["Page table", "Process Control Block", "TLB", "Interrupt vector table"], "a": 3, "w": "The interrupt number indexes the interrupt vector table, which holds ISR addresses"}, {"n": 24, "q": "<p>A system call is:<\/p>", "o": ["The mechanism a user program uses to request a service from the kernel, switching the CPU to kernel mode", "A call from one function to another inside a user program", "A command typed at the shell prompt", "A hardware signal sent by an I/O device"], "a": 0, "w": "System call = controlled entry into the kernel (trap) to request OS services"}, {"n": 25, "q": "<p>A program copies the contents of one file into another. Which order of system calls is correct?<\/p>", "o": ["read → open → write → close", "open → read → write → close", "open → write → read → close", "close → open → read → write"], "a": 1, "w": "open (source and destination) → read from source → write to destination → close. You must open before reading"}, {"n": 26, "q": "<p>Which of the following is a C library function rather than a system call?<\/p>", "o": ["<code>write()<\/code>", "<code>open()<\/code>", "<code>fork()<\/code>", "<code>printf()<\/code>"], "a": 3, "w": "<code>printf()<\/code> is a stdio library function that eventually calls the <code>write()<\/code> system call"}, {"n": 27, "q": "<p>In dual-mode operation, which instruction must be privileged (allowed only in kernel mode)?<\/p>", "o": ["Add two registers", "Read the time of day", "Disable interrupts", "Execute a trap instruction to make a system call"], "a": 2, "w": "Disabling interrupts, setting the timer, I/O and MMU changes are privileged. Reading the clock and issuing a trap are allowed in user mode"}, {"n": 28, "q": "<p>In a tightly coupled multiprocessor system, the processors:<\/p>", "o": ["Share a common main memory and run under one operating system", "Each have private memory and communicate only over a network", "Never share I/O devices", "Must be located in different buildings"], "a": 0, "w": "Tightly coupled = shared memory, common bus/clock, single OS (SMP, multicore)"}, {"n": 29, "q": "<p>A group of independent servers, each with its own memory and operating system, cooperating by passing messages over a LAN, forms a:<\/p>", "o": ["Tightly coupled system", "Symmetric multiprocessor", "Loosely coupled (distributed) system", "Multicore processor"], "a": 2, "w": "Own memory + message passing over a network = loosely coupled (distributed systems, clusters)"}, {"n": 30, "q": "<p>Spooling, where output is queued on disk until a slow device is ready, is most commonly used for:<\/p>", "o": ["Keyboard input", "Printer output", "The CPU cache", "The page table"], "a": 1, "w": "Print jobs are spooled to disk and fed to the printer one by one"}]}, {"id": "mcq-04", "title": "Linux & Windows commands, permissions & admin files", "qs": [{"n": 1, "q": "<p>After <code>chmod 755 deploy.sh<\/code>, what does <code>ls -l<\/code> show as the permission string of deploy.sh?<\/p>", "o": ["<code>-rwxr-xr-x<\/code>", "<code>-rwxrwxr-x<\/code>", "<code>-rw-r--r--<\/code>", "<code>-rwxr--r--<\/code>"], "a": 0, "w": "7 = rwx (owner), 5 = r-x (group), 5 = r-x (others)"}, {"n": 2, "q": "<p>A file shows <code>-rw-r-----<\/code> in <code>ls -l<\/code>. What is its octal permission?<\/p>", "o": ["644", "604", "640", "740"], "a": 2, "w": "rw- = 4+2 = 6, r-- = 4, --- = 0 → 640"}, {"n": 3, "q": "<p>Consider this <code>ls -l<\/code> line:<\/p><pre><code>drwxr-x--- 2 rahim accounts 4096 Dec  1 10:15 reports<\/code><\/pre><p>User karim is a member of group <code>accounts<\/code> but is not the owner. What can karim do with the <code>reports<\/code> directory?<\/p>", "o": ["List its contents and <code>cd<\/code> into it, but not create or delete files in it", "Create and delete files in it", "Nothing at all", "Only delete the directory itself"], "a": 0, "w": "Group bits are <code>r-x<\/code>: r = list names, x = enter/access; no w, so no creating, deleting or renaming entries"}, {"n": 4, "q": "<p>In <code>ls -l<\/code> output, a line beginning with <code>l<\/code> (for example <code>lrwxrwxrwx<\/code>) indicates:<\/p>", "o": ["A hard link", "A symbolic link", "A log file", "A locked file"], "a": 1, "w": "<code>l<\/code> = symbolic link. A hard link looks like a normal file (<code>-<\/code>) with link count &gt; 1"}, {"n": 5, "q": "<p>Which command makes user <code>rahim<\/code> the owner and <code>audit<\/code> the group of <code>ledger.csv<\/code>?<\/p>", "o": ["<code>chmod rahim:audit ledger.csv<\/code>", "<code>chgrp rahim audit ledger.csv<\/code>", "<code>chown rahim:audit ledger.csv<\/code>", "<code>usermod -g audit rahim ledger.csv<\/code>"], "a": 2, "w": "<code>chown user:group file<\/code>. chmod changes permissions; chgrp changes only the group"}, {"n": 6, "q": "<p>Which command finds every line containing \"error\" in <code>app.log<\/code>, whether written as error, Error or ERROR?<\/p>", "o": ["<code>grep -i error app.log<\/code>", "<code>grep -v error app.log<\/code>", "<code>grep -l error app.log<\/code>", "<code>grep -w ERROR app.log<\/code>"], "a": 0, "w": "<code>-i<\/code> ignores case. <code>-v<\/code> inverts, <code>-l<\/code> lists file names, <code>-w<\/code> matches whole words (still case-sensitive)"}, {"n": 7, "q": "<p>What does <code>grep -c \"FAILED\" auth.log<\/code> print?<\/p>", "o": ["Matching lines with their line numbers", "The names of files that contain FAILED", "The number of lines that contain FAILED", "The lines that do not contain FAILED"], "a": 2, "w": "<code>-c<\/code> prints the count of matching lines, not the lines themselves"}, {"n": 8, "q": "<p>Which command lists files under <code>/var<\/code> whose names end in <code>.log<\/code> and that are larger than 100 MB?<\/p>", "o": ["<code>find /var -name \"*.log\" -size +100M<\/code>", "<code>grep -r \"*.log\" /var<\/code>", "<code>ls -R /var | grep \"*.log\"<\/code>", "<code>df -h /var/*.log<\/code>"], "a": 0, "w": "<code>find<\/code> searches by name, size (<code>+100M<\/code> = more than 100 MiB), type, time. grep searches file contents, not names/sizes"}, {"n": 9, "q": "<p>Which command shows a one-time snapshot of all processes running on the system?<\/p>", "o": ["<code>top<\/code>", "<code>ps aux<\/code>", "<code>jobs<\/code>", "<code>df<\/code>"], "a": 1, "w": "<code>ps aux<\/code> (or <code>ps -ef<\/code>) is a snapshot; <code>top<\/code> is a continuously refreshing live view; <code>jobs<\/code> lists only the current shell's jobs"}, {"n": 10, "q": "<p><code>kill -9 2345<\/code> sends which signal to process 2345?<\/p>", "o": ["SIGTERM", "SIGHUP", "SIGINT", "SIGKILL"], "a": 3, "w": "Signal 9 = SIGKILL, cannot be caught or ignored. Plain <code>kill<\/code> sends SIGTERM (15)"}, {"n": 11, "q": "<p>A monitoring alert says a server's disk is almost full. Which command shows used and free space for every mounted filesystem in human-readable units?<\/p>", "o": ["<code>du -sh /<\/code>", "<code>free -h<\/code>", "<code>df -h<\/code>", "<code>lsblk<\/code>"], "a": 2, "w": "<code>df<\/code> = disk free per filesystem; <code>-h<\/code> = human-readable (G, M). <code>free<\/code> is RAM"}, {"n": 12, "q": "<p>Which command shows the total space used by the directory <code>/home/rahim<\/code>?<\/p>", "o": ["<code>df -h /home/rahim<\/code>", "<code>free -h /home/rahim<\/code>", "<code>ls -s /home<\/code>", "<code>du -sh /home/rahim<\/code>"], "a": 3, "w": "<code>du -sh<\/code> = summarised disk usage of a directory. <code>df<\/code> would show the whole filesystem containing it"}, {"n": 13, "q": "<p>Which command extracts the gzip-compressed archive <code>backup.tar.gz<\/code>?<\/p>", "o": ["<code>tar -xzvf backup.tar.gz<\/code>", "<code>tar -czvf backup.tar.gz<\/code>", "<code>tar -tvf backup.tar.gz<\/code>", "<code>gzip backup.tar.gz<\/code>"], "a": 0, "w": "<code>-x<\/code> extract, <code>-z<\/code> gzip, <code>-v<\/code> verbose, <code>-f<\/code> file. <code>-c<\/code> creates, <code>-t<\/code> lists contents"}, {"n": 14, "q": "<p>You need to copy <code>report.pdf<\/code> securely from your Linux PC to <code>/tmp<\/code> on server 10.0.0.5, logging in as <code>admin<\/code>. Which command does this?<\/p>", "o": ["<code>ssh report.pdf admin@10.0.0.5:/tmp<\/code>", "<code>cp report.pdf admin@10.0.0.5:/tmp<\/code>", "<code>ftp report.pdf 10.0.0.5<\/code>", "<code>scp report.pdf admin@10.0.0.5:/tmp/<\/code>"], "a": 3, "w": "<code>scp<\/code> copies over SSH (port 22): <code>scp file user@host:/path<\/code>. <code>cp<\/code> is local only; FTP is unencrypted"}, {"n": 15, "q": "<p>Which command lists all TCP and UDP ports a Linux server is listening on, showing numeric addresses?<\/p>", "o": ["<code>ss -tuln<\/code>", "<code>ping -a<\/code>", "<code>traceroute -n<\/code>", "<code>ip route<\/code>"], "a": 0, "w": "<code>-t<\/code> TCP, <code>-u<\/code> UDP, <code>-l<\/code> listening, <code>-n<\/code> numeric. <code>netstat -tuln<\/code> is the older equivalent"}, {"n": 16, "q": "<p>An admin wants the name <code>cbs.local<\/code> to resolve to 10.10.1.20 on one Linux server only, without changing the DNS server. Which file should be edited?<\/p>", "o": ["<code>/etc/resolv.conf<\/code>", "<code>/etc/hosts<\/code>", "<code>/etc/fstab<\/code>", "<code>/etc/passwd<\/code>"], "a": 1, "w": "<code>/etc/hosts<\/code> holds static name → IP entries consulted before DNS by default. <code>/etc/resolv.conf<\/code> only lists DNS servers"}, {"n": 17, "q": "<p>On a modern Linux system, where are users' password hashes stored?<\/p>", "o": ["<code>/etc/passwd<\/code>", "<code>/etc/group<\/code>", "<code>/etc/shadow<\/code>", "<code>/etc/login.defs<\/code>"], "a": 2, "w": "<code>/etc/shadow<\/code> (root-only). The <code>x<\/code> in <code>/etc/passwd<\/code> means \"password is in shadow\""}, {"n": 18, "q": "<p>Consider this line from <code>/etc/passwd<\/code>:<\/p><pre><code>rahim:x:1001:1002:Rahim:/home/rahim:/bin/bash<\/code><\/pre><p>What do the third field (<code>1001<\/code>) and the last field (<code>/bin/bash<\/code>) represent?<\/p>", "o": ["GID and home directory", "UID and login shell", "Password hash and login shell", "UID and home directory"], "a": 1, "w": "Fields: name : password placeholder : <b>UID<\/b> : GID : comment : home : <b>login shell<\/b>"}, {"n": 19, "q": "<p>Which file defines which users may run commands with <code>sudo<\/code>, and should be edited only with <code>visudo<\/code>?<\/p>", "o": ["<code>/etc/shadow<\/code>", "<code>/etc/hosts<\/code>", "<code>/etc/group<\/code>", "<code>/etc/sudoers<\/code>"], "a": 3, "w": "<code>/etc/sudoers<\/code> (and <code>/etc/sudoers.d/<\/code>); <code>visudo<\/code> locks the file and checks syntax before saving"}, {"n": 20, "q": "<p>What does <code>./backup.sh &gt; run.log 2&gt;&amp;1<\/code> do?<\/p>", "o": ["Sends only error messages to run.log", "Sends both normal output and error messages to run.log, overwriting it", "Appends output to run.log", "Reads input from run.log"], "a": 1, "w": "<code>&gt;<\/code> redirects stdout (overwrite); <code>2&gt;&amp;1<\/code> sends stderr to wherever stdout goes. <code>&gt;&gt;<\/code> would append"}, {"n": 21, "q": "<p>What does this pipeline print?<\/p><pre><code>grep \"404\" access.log | wc -l<\/code><\/pre>", "o": ["All lines containing 404", "The number of words in access.log", "The number of lines in access.log that contain 404", "The lines that do not contain 404"], "a": 2, "w": "grep outputs matching lines; <code>wc -l<\/code> counts them"}, {"n": 22, "q": "<p>With <code>umask 022<\/code>, what are the permissions of a newly created regular file?<\/p>", "o": ["644", "755", "600", "022"], "a": 0, "w": "The umask bits are cleared from the default (666 AND NOT 022) → 644 (rw-r--r--); directories: 777 → 755. Plain subtraction only happens to work here — umask 027 gives 640, not 637"}, {"n": 23, "q": "<p>In which directory does Linux keep most system log files (syslog, auth.log, etc.)?<\/p>", "o": ["<code>/etc/log<\/code>", "<code>/usr/log<\/code>", "<code>/var/log<\/code>", "<code>/tmp/log<\/code>"], "a": 2, "w": "<code>/var/log<\/code> (e.g. <code>/var/log/syslog<\/code>, <code>/var/log/auth.log<\/code>); <code>/etc<\/code> is configuration"}, {"n": 24, "q": "<p>A DNS record was changed, but a Windows PC still connects to the old IP address. Which command clears the PC's local DNS resolver cache?<\/p>", "o": ["<code>ipconfig /release<\/code>", "<code>nbtstat -R<\/code>", "<code>tracert -d<\/code>", "<code>ipconfig /flushdns<\/code>"], "a": 3, "w": "<code>/flushdns<\/code> empties the DNS resolver cache. <code>nbtstat -R<\/code> purges the NetBIOS name cache instead; <code>/release<\/code> drops the DHCP lease"}, {"n": 25, "q": "<p>Which Windows command shows each router hop on the path to a destination host?<\/p>", "o": ["<code>tracert<\/code>", "<code>ping<\/code>", "<code>nbtstat<\/code>", "<code>netstat<\/code>"], "a": 0, "w": "<code>tracert<\/code> (Linux: <code>traceroute<\/code>) lists each hop using increasing TTL values"}, {"n": 26, "q": "<p>On a Windows server, how can you find which program is listening on TCP port 8080?<\/p>", "o": ["<code>ipconfig /all<\/code>, then <code>getmac<\/code>", "<code>nbtstat -n<\/code>, then <code>chkdsk<\/code>", "<code>netstat -ano<\/code> to find the PID, then <code>tasklist<\/code> to match the PID to a program", "<code>tracert<\/code>, then <code>ping<\/code>"], "a": 2, "w": "<code>netstat -ano<\/code>: all connections, numeric, with owning PID; <code>tasklist<\/code> (or Task Manager) maps PID to program"}, {"n": 27, "q": "<p>On Windows, <code>nbtstat -A 192.168.1.25<\/code> displays:<\/p>", "o": ["The route to 192.168.1.25", "The NetBIOS name table of the remote computer 192.168.1.25", "The DNS cache entries for 192.168.1.25", "The ARP table of the local computer"], "a": 1, "w": "nbtstat = NetBIOS over TCP/IP statistics. <code>-A<\/code> takes an IP address, <code>-a<\/code> takes a computer name"}, {"n": 28, "q": "<p>Which Windows command checks a disk volume and fixes file-system errors?<\/p>", "o": ["<code>sfc /scannow<\/code>", "<code>diskpart<\/code>", "<code>defrag C:<\/code>", "<code>chkdsk C: /f<\/code>"], "a": 3, "w": "<code>chkdsk /f<\/code> fixes file-system errors (<code>/r<\/code> also locates bad sectors). <code>sfc /scannow<\/code> repairs Windows system files, not the file system"}, {"n": 29, "q": "<p>In Windows, pressing Win + P:<\/p>", "o": ["Opens the Print dialog", "Lets you choose the display mode for a projector or second screen (duplicate, extend, etc.)", "Pins the current app to the taskbar", "Opens PowerShell"], "a": 1, "w": "Win + P = Project menu: PC screen only, Duplicate, Extend, Second screen only"}, {"n": 30, "q": "<p>In Windows File Explorer, pressing Ctrl + Shift + N:<\/p>", "o": ["Opens a new Explorer window", "Renames the selected item", "Opens the Properties dialog", "Creates a new folder"], "a": 3, "w": "Ctrl + Shift + N = new folder in Explorer. Ctrl + N opens a new window (trap). In Chrome/Edge, Ctrl + Shift + N opens a private window"}]}, {"id": "mcq-05", "title": "in-depth topics (scheduling, sync, memory, storage, I/O, protection)", "qs": [{"n": 1, "q": "<p>Using <b>preemptive<\/b> priority scheduling (lower number = higher priority; ties broken by arrival), what is the average waiting time?<\/p><div class='scroll'><table><thead><tr><th>Process<\/th><th>Arrival<\/th><th>Burst<\/th><th>Priority<\/th><\/tr><\/thead><tbody><tr><td>P1<\/td><td>0<\/td><td>5<\/td><td>2<\/td><\/tr><tr><td>P2<\/td><td>1<\/td><td>3<\/td><td>1<\/td><\/tr><tr><td>P3<\/td><td>2<\/td><td>4<\/td><td>3<\/td><\/tr><tr><td>P4<\/td><td>3<\/td><td>2<\/td><td>1<\/td><\/tr><\/tbody><\/table><\/div>", "o": ["3.0 ms", "4.25 ms", "3.5 ms", "2.75 ms"], "a": 2, "w": "P1 0–1, P2 1–4 (P4 arrives at 3 with equal priority; P2 arrived first, so it continues), P4 4–6, P1 6–10, P3 10–14. WT = CT − AT − BT: P1 10−0−5 = 5, P2 4−1−3 = 0, P3 14−2−4 = 8, P4 6−3−2 = 1 → 14/4 = 3.5. (4.25 = non-preemptive: P1 0–5, P2 5–8, P4 8–10, P3 10–14)"}, {"n": 2, "q": "<p>The CPU becomes free under HRRN. Waiting times and bursts are: A (waited 6, burst 3), B (waited 9, burst 9), C (waited 3, burst 1), D (waited 10, burst 4). Which process runs next?<\/p>", "o": ["A", "B", "D", "C"], "a": 3, "w": "Ratio = (W + S)/S: A 9/3 = 3, B 18/9 = 2, C 4/1 = <b>4<\/b>, D 14/4 = 3.5 → C"}, {"n": 3, "q": "<p>An MLFQ has Q0 (RR, q = 8 ms), Q1 (RR, q = 16 ms) and Q2 (FCFS). A single CPU-bound process needing 40 ms enters an otherwise empty system. Where does it finish?<\/p>", "o": ["In Q1, after 32 ms there", "In Q2, after 16 ms there", "In Q0, after 40 ms there", "In Q2, after 24 ms there"], "a": 1, "w": "8 ms in Q0 (demoted), 16 ms in Q1 (demoted), remaining 40 − 24 = 16 ms in Q2 (FCFS)"}, {"n": 4, "q": "<p>A high-priority task waits for a mutex held by a low-priority task, while a medium-priority task keeps running. The standard fix is:<\/p>", "o": ["Aging", "Priority inheritance", "Increasing the time quantum", "Banker's algorithm"], "a": 1, "w": "Priority inversion is fixed by priority inheritance (or priority ceiling). Aging fixes starvation"}, {"n": 5, "q": "<p>Which scheduling algorithm can <b>never<\/b> cause starvation?<\/p>", "o": ["HRRN", "SJF", "Preemptive priority", "Multilevel queue with fixed priority"], "a": 0, "w": "HRRN's ratio grows with waiting time, so every process eventually wins. The others can starve"}, {"n": 6, "q": "<p>Two periodic real-time tasks: T1 needs 25 ms every 50 ms, T2 needs 30 ms every 75 ms. Which statement is correct?<\/p>", "o": ["Neither RM nor EDF can schedule them, since utilization exceeds 100%", "RM's utilization bound guarantees them, so EDF is unnecessary", "Utilization is 0.9: above RM's bound for 2 tasks (≈ 0.83), so RM isn't guaranteed, but EDF can schedule them", "Utilization is 0.75, so both RM and EDF work"], "a": 2, "w": "U = 25/50 + 30/75 = 0.5 + 0.4 = 0.9. RM bound for 2 tasks = 2(√2 − 1) ≈ 0.828, so RM isn't guaranteed; EDF works up to 1.0"}, {"n": 7, "q": "<p>In a multilevel <b>queue<\/b> (not feedback) scheduler:<\/p>", "o": ["Processes move down when they use a whole quantum", "Aging promotes long-waiting processes", "Every queue must use Round Robin", "Each process is permanently assigned to one queue"], "a": 3, "w": "MLQ: fixed queue assignment. Moving between queues and aging are MLFQ features; each queue can use any algorithm"}, {"n": 8, "q": "<p>A program is 20% serial. By Amdahl's law, what speedup does it get on 4 cores?<\/p>", "o": ["2.5×", "4×", "3.2×", "5×"], "a": 0, "w": "1 / (0.2 + 0.8/4) = 1 / 0.4 = 2.5×. (5× = the maximum with infinite cores, 1/0.2)"}, {"n": 9, "q": "<p>Exponential averaging with α = 0.5 and initial prediction τ₀ = 12. The next two actual bursts are 8 and 6. What is the prediction τ₂?<\/p>", "o": ["7", "10", "8", "9"], "a": 2, "w": "τ₁ = 0.5·8 + 0.5·12 = 10; τ₂ = 0.5·6 + 0.5·10 = 8"}, {"n": 10, "q": "<p>Which thread-cancellation type lets the target thread stop only at safe points?<\/p>", "o": ["Asynchronous cancellation", "Deferred cancellation", "Cascading termination", "Signal-and-continue"], "a": 1, "w": "Deferred cancellation: the target checks at cancellation points. Asynchronous kills immediately"}, {"n": 11, "q": "<p>In the blocking semaphore implementation, a semaphore's value is −4. This means:<\/p>", "o": ["The semaphore is corrupted", "4 resources are free", "4 processes are blocked on it", "4 signal() calls are pending"], "a": 2, "w": "Negative value: |value| = number of processes waiting"}, {"n": 12, "q": "<p>In the <b>first<\/b> readers–writers problem, who can starve?<\/p>", "o": ["Readers", "Writers", "Both equally", "Neither"], "a": 1, "w": "Readers have priority: as long as readers keep coming, read_count never reaches 0, so writers wait forever"}, {"n": 13, "q": "<p>A simple spinlock built with <code>test_and_set<\/code> guarantees mutual exclusion but <b>not<\/b>:<\/p>", "o": ["Atomicity", "Progress", "Bounded waiting", "Mutual exclusion on multiprocessors"], "a": 2, "w": "A process can lose the test_and_set race again and again, so there's no bound on its wait"}, {"n": 14, "q": "<p>A monitor's condition variable <code>x.signal()<\/code> is called when no process is waiting on <code>x<\/code>. What happens?<\/p>", "o": ["Nothing; the signal is lost", "A counter is incremented, as with a semaphore", "The calling process blocks", "A deadlock occurs"], "a": 0, "w": "A condition-variable signal with no waiter has no effect. A semaphore signal would increment the value"}, {"n": 15, "q": "<p>In Banker's algorithm, P2 has Need = (2, 1, 1) and Available = (1, 2, 2). P2 requests (2, 0, 0). The OS:<\/p>", "o": ["Grants it, since Request ≤ Need", "Raises an error, since Request &gt; Need", "Grants it if the resulting state is safe", "Makes P2 wait, since Request &gt; Available"], "a": 3, "w": "Step 1: (2,0,0) ≤ Need (2,1,1) ✓. Step 2: (2,0,0) ≤ Available (1,2,2)? No (2 &gt; 1) → wait"}, {"n": 16, "q": "<p>Available = (3, 2). Allocation / Need: P0 (1,1) / (4,2), P1 (2,0) / (1,2), P2 (1,1) / (3,1). Which is a safe sequence?<\/p>", "o": ["P0, P1, P2", "P0, P2, P1", "P1, P0, P2", "No safe sequence exists"], "a": 2, "w": "Work (3,2): P1 (1,2) ✓ → (5,2); P0 (4,2) ✓ → (6,3); P2 (3,1) ✓ → (7,4). Options a and b fail at once: P0 needs 4 of A, only 3 available. (P2, P1, P0 would also be safe)"}, {"n": 17, "q": "<p>How does the deadlock <b>detection<\/b> algorithm differ from Banker's safety algorithm?<\/p>", "o": ["It uses the Max matrix instead of Allocation", "It uses the current Request matrix instead of Need", "It works only for single-instance resources", "It never marks any process as finished at the start"], "a": 1, "w": "Detection uses Request (current demands), needs no Max, and starts processes holding nothing as finished"}, {"n": 18, "q": "<p>During deadlock recovery by resource preemption, the same process keeps being chosen as the victim. The fix is:<\/p>", "o": ["Include the number of rollbacks in the cost factor", "Abort all deadlocked processes", "Use a wait-for graph", "Increase the degree of multiprogramming"], "a": 0, "w": "Counting rollbacks in the cost stops one process being the victim forever"}, {"n": 19, "q": "<p>Relocation register = 12000, limit register = 3000. A process generates logical address 2500. The physical address is:<\/p>", "o": ["9500", "2500", "Trap: addressing error", "14500"], "a": 3, "w": "2500 &lt; limit 3000 → physical = 12000 + 2500 = 14500"}, {"n": 20, "q": "<p>Using the buddy system on a free 1 MB block, a 100 KB request is made. What block size is allocated, and how much internal fragmentation results?<\/p>", "o": ["128 KB, 28 KB", "100 KB, 0 KB", "256 KB, 156 KB", "64 KB, none"], "a": 0, "w": "Rounded up to the next power of 2: 128 KB (1 MB → 512 → 256 → 128). Waste = 128 − 100 = 28 KB"}, {"n": 21, "q": "<p>Which kernel memory allocator keeps per-object-type caches of pre-created objects and has no fragmentation?<\/p>", "o": ["Buddy system", "Best fit", "Slab allocation", "Next fit"], "a": 2, "w": "Slab allocation: caches of exactly sized objects, no fragmentation (Linux SLAB/SLUB)"}, {"n": 22, "q": "<p>Two-level paging with 32-bit logical addresses and 4 KB pages, where the outer page table index uses 10 bits. How is the address split (outer | inner | offset)?<\/p>", "o": ["12 | 10 | 10", "10 | 10 | 12", "10 | 12 | 10", "8 | 12 | 12"], "a": 1, "w": "Offset = log₂ 4096 = 12 bits; 32 − 12 = 20 page bits = 10 outer + 10 inner"}, {"n": 23, "q": "<p>Segment 1 has base 2000 and limit 600. What is the physical address for logical address (1, 450)?<\/p>", "o": ["2600", "1550", "Trap", "2450"], "a": 3, "w": "450 &lt; 600 → 2000 + 450 = 2450"}, {"n": 24, "q": "<p>An inverted page table has:<\/p>", "o": ["One entry per virtual page of each process", "One entry per physical frame, for the whole system", "One entry per segment", "One entry per TLB slot"], "a": 1, "w": "One system-wide table with one entry &lt;pid, page&gt; per physical frame"}, {"n": 25, "q": "<p>A TLB has 128 entries and the page size is 4 KB. What is the TLB reach?<\/p>", "o": ["512 KB", "128 KB", "4 MB", "32 KB"], "a": 0, "w": "128 × 4 KB = 512 KB"}, {"n": 26, "q": "<p>Memory access time = 100 ns, page-fault service time = 10 ms, page-fault rate p = 0.0001. The effective access time is about:<\/p>", "o": ["100 ns", "1.1 µs", "10 µs", "200 ns"], "a": 1, "w": "0.9999 × 100 + 0.0001 × 10,000,000 = 99.99 + 1,000 ≈ 1,100 ns ≈ 1.1 µs"}, {"n": 27, "q": "<p>60 frames are shared by proportional allocation between P1 (20 pages) and P2 (100 pages). How many frames does P1 get?<\/p>", "o": ["30", "20", "12", "10"], "a": 3, "w": "20 / 120 × 60 = 10 (P2 gets 50)"}, {"n": 28, "q": "<p>Reference string 1 2 3 4 3 4 5 5 3 6, working-set window Δ = 8. What is the working-set size at the end?<\/p>", "o": ["3", "4", "5", "6"], "a": 1, "w": "Last 8 references: 3 4 3 4 5 5 3 6 → {3, 4, 5, 6} → WSS = 4"}, {"n": 29, "q": "<p>In the clock algorithm, the pointer is at page A (reference bit 1), followed by B (bit 0) and C (bit 1). A page fault occurs. Which page is replaced?<\/p>", "o": ["A", "C", "B", "None; all bits are cleared and the fault waits"], "a": 2, "w": "A has bit 1 → second chance (bit cleared to 0), move on; B has bit 0 → replaced"}, {"n": 30, "q": "<p>In the enhanced second-chance algorithm, which (reference, modify) class is the best victim?<\/p>", "o": ["(1, 1)", "(0, 1)", "(1, 0)", "(0, 0)"], "a": 3, "w": "(0, 0): not recently used and clean, so no write-back is needed"}, {"n": 31, "q": "<p>Which pair of algorithms are stack algorithms and so never suffer Belady's anomaly?<\/p>", "o": ["FIFO and LRU", "LRU and Optimal", "FIFO and clock", "Clock and MFU"], "a": 1, "w": "LRU and Optimal are stack algorithms. FIFO (and clock, which can degrade to FIFO) can show Belady's anomaly"}, {"n": 32, "q": "<p>A 6,000 RPM disk has an average seek time of 4 ms. Reading the data takes 5 ms of transfer time. What is the average access time?<\/p>", "o": ["14 ms", "19 ms", "9 ms", "10 ms"], "a": 0, "w": "One rotation = 60/6000 s = 10 ms → average latency 5 ms. 4 + 5 + 5 = 14 ms"}, {"n": 33, "q": "<p>A RAID 5 array uses 5 disks of 4 TB each. What is the usable capacity?<\/p>", "o": ["20 TB", "12 TB", "16 TB", "10 TB"], "a": 2, "w": "RAID 5: (n − 1) × C = 4 × 4 = 16 TB (one disk's worth of space holds parity)"}, {"n": 34, "q": "<p>Which RAID level survives <b>two<\/b> simultaneous disk failures?<\/p>", "o": ["RAID 6", "RAID 5", "RAID 0", "RAID 4"], "a": 0, "w": "RAID 6 has two independent parity blocks. RAID 4/5 survive one failure; RAID 0 none"}, {"n": 35, "q": "<p>Which statement about SAN and NAS is correct?<\/p>", "o": ["NAS gives block-level access over a dedicated Fibre Channel network", "SAN gives block-level access over a dedicated network; NAS shares files over a LAN using NFS/SMB", "Both give only file-level access", "SAN is a type of RAID controller"], "a": 1, "w": "SAN = block-level, dedicated network (Fibre Channel, iSCSI). NAS = file-level over a LAN (NFS, SMB)"}, {"n": 36, "q": "<p>An inode has 10 direct pointers and 1 single-indirect pointer. Block size = 2 KB, pointer size = 4 bytes. What is the maximum file size?<\/p>", "o": ["532 KB", "1024 KB", "1044 KB", "2068 KB"], "a": 2, "w": "Pointers per block = 2048 / 4 = 512. (10 + 512) × 2 KB = 1044 KB"}, {"n": 37, "q": "<p>Blocks 0–7 of a disk; blocks 1, 2 and 5 are free. Using the convention 1 = free, the bit vector is:<\/p>", "o": ["10011011", "01100100", "01100010", "00100110"], "a": 1, "w": "Positions 0–7: 0 1 1 0 0 1 0 0"}, {"n": 38, "q": "<p>Which directory structure allows shared subdirectories and files but no cycles?<\/p>", "o": ["Two-level directory", "Single-level directory", "General graph directory", "Acyclic-graph directory"], "a": 3, "w": "Acyclic graph allows sharing (links) without cycles. General graph allows cycles"}, {"n": 39, "q": "<p>How does asynchronous I/O differ from non-blocking I/O?<\/p>", "o": ["Asynchronous I/O suspends the process until the transfer finishes", "Non-blocking returns what's available now; asynchronous starts the full transfer and notifies the process when it's done", "They are the same thing", "Non-blocking I/O always uses DMA; asynchronous never does"], "a": 1, "w": "Non-blocking = return immediately with what's there; asynchronous = whole transfer in the background, then notify"}, {"n": 40, "q": "<p>Storing the access matrix <b>by rows<\/b>, so each domain keeps a list of &lt;object, rights&gt;, is called a:<\/p>", "o": ["Capability list", "Access-control list", "Global table", "Lock–key scheme"], "a": 0, "w": "Rows = per-domain capability lists. Columns = per-object ACLs"}]}]</script>
 <script>
 {
 const SETS=JSON.parse(document.getElementById('data').textContent);
-const $=id=>document.getElementById(id);
-const KEY='quiz:'+document.title;
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+':'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}};
-let cur=store.get('cur',SETS[0].id);
-if(!SETS.some(s=>s.id===cur))cur=SETS[0].id;
-let S, ans, done=false, filter='all';
-const L='abcde';
+const byId=id=>document.getElementById(id);
+// WARNING: saved progress and score history are keyed by the page title; changing <title> orphans them
+const STORAGE_PREFIX='quiz:'+document.title;
+const storage={
+  read(key,fallback){try{return JSON.parse(localStorage.getItem(STORAGE_PREFIX+':'+key))??fallback}catch(error){return fallback}},
+  write(key,value){try{localStorage.setItem(STORAGE_PREFIX+':'+key,JSON.stringify(value))}catch(error){}}
+};
+const LETTERS='abcde';
+const UNANSWERED=-1, REVEALED=-2, NEGATIVE_MARK=0.25;
+const OUTCOME_LABEL={ok:'correct',bad:'wrong',skip:'answer shown',open:'not answered'};
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const scrollBehavior=()=>reducedMotion.matches?'auto':'smooth';
 
-function hist(id){return store.get('hist:'+id,[]);}
+let activeSet, state, restartTimer;
+let view=storage.read('view','focus')==='list'?'list':'focus';
+
+const setNumber=set=>set.id.replace(/\D/g,'');
+const naturalOrder=length=>Array.from({length},(_,index)=>index);
+function shuffle(list){
+  const copy=list.slice();
+  for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+  return copy;
+}
+function outcomeOf(set,answers,questionIndex){
+  const answer=answers[questionIndex];
+  if(answer===UNANSWERED)return 'open';
+  if(answer===REVEALED)return 'skip';
+  return answer===set.qs[questionIndex].a?'ok':'bad';
+}
+const outcome=questionIndex=>outcomeOf(activeSet,state.answers,questionIndex);
+function tally(set,answers,indices){
+  const counts={ok:0,bad:0,skip:0,open:0};
+  indices.forEach(questionIndex=>counts[outcomeOf(set,answers,questionIndex)]++);
+  return counts;
+}
+const roundTally=()=>tally(activeSet,state.answers,state.order);
+const missedQuestions=()=>naturalOrder(activeSet.qs.length).filter(questionIndex=>['bad','skip'].includes(outcome(questionIndex)));
+const negativeScore=counts=>counts.ok-NEGATIVE_MARK*counts.bad;
+const formatScore=value=>Number.isInteger(value)?String(value):value.toFixed(2);
+const firstOpenPosition=()=>{const position=state.order.findIndex(questionIndex=>outcome(questionIndex)==='open');return position>=0?position:state.order.length;};
+const freshOrder=members=>state.shuffled?shuffle(members):members;
+
+function readState(set){
+  const total=set.qs.length;
+  const isQuestionIndex=index=>Number.isInteger(index)&&index>=0&&index<total;
+  const saved=storage.read('state:'+set.id,null);
+  if(saved&&Array.isArray(saved.answers)&&saved.answers.length===total&&Array.isArray(saved.order)&&saved.order.length&&saved.order.every(isQuestionIndex))
+    return {answers:saved.answers,order:saved.order,round:saved.round==='missed'?'missed':'all',shuffled:!!saved.shuffled,position:Math.min(Math.max(saved.position|0,0),saved.order.length)};
+  // NOTE: 'ans:<set>' holds unsubmitted answers from the older submit-to-score version of this page
+  const legacyAnswers=storage.read('ans:'+set.id,null);
+  return {answers:Array.isArray(legacyAnswers)&&legacyAnswers.length===total?legacyAnswers:Array(total).fill(UNANSWERED),order:naturalOrder(total),round:'all',shuffled:false,position:0};
+}
+const saveState=()=>storage.write('state:'+activeSet.id,state);
+const readHistory=set=>storage.read('hist:'+set.id,[]);
+function recordFinishedRun(){
+  const counts=roundTally(), history=readHistory(activeSet);
+  history.push({c:counts.ok,w:counts.bad,b:counts.skip,t:Date.now()});
+  storage.write('hist:'+activeSet.id,history.slice(-20));
+}
+
+const meterHtml=(counts,total)=>['ok','bad','skip'].map(kind=>`<i class="${kind}" style="width:${counts[kind]/total*100}%"></i>`).join('');
+
 function drawSets(){
-  $('sets').innerHTML=SETS.map(s=>{
-    const h=hist(s.id), best=h.length?Math.max(...h.map(x=>x.c)):null, last=h[h.length-1];
-    const num=s.id.replace(/\D/g,'');
-    return `<button class="set" data-id="${s.id}" aria-pressed="${s.id===cur}"><b>Set ${num}</b><span>${s.title}</span><span>${s.qs.length} questions</span><span>${h.length?`best ${best}/${s.qs.length} · last ${last.c}/${s.qs.length}`:'not tried yet'}</span></button>`;
+  byId('sets').innerHTML=SETS.map(set=>{
+    const total=set.qs.length;
+    const answers=set===activeSet?state.answers:readState(set).answers;
+    const counts=tally(set,answers,naturalOrder(total)), done=total-counts.open;
+    const history=readHistory(set), best=history.length?Math.max(...history.map(run=>run.c)):null;
+    const meta=[done?`${done} of ${total} done`:`${total} questions`,best===null?'':`best ${best}/${total}`].filter(Boolean).join(' · ');
+    return `<button class="set" data-set="${set.id}" aria-pressed="${set===activeSet}"><span class="set-num">Set ${setNumber(set)}</span><span class="set-title">${set.title}</span><span class="meter" aria-hidden="true">${meterHtml(counts,total)}</span><span class="set-meta">${meta}</span></button>`;
   }).join('');
 }
-function load(id){
-  cur=id; store.set('cur',id);
-  S=SETS.find(s=>s.id===id);
-  const saved=store.get('ans:'+id,null);
-  ans=saved&&saved.length===S.qs.length?saved:Array(S.qs.length).fill(-1);
-  done=false; filter='all';
-  $('stitle').textContent=`Set ${id.replace(/\D/g,'')}: ${S.title}`;
-  $('res').className='res';$('res').innerHTML='';
-  $('qs').innerHTML=S.qs.map((q,i)=>`<div class="q" id="q${i+1}">
-    <div class="qh"><span class="qn">${q.n}.</span><div class="qt">${q.q}</div></div>
-    <div class="opts" role="radiogroup" aria-label="Question ${q.n}">${q.o.map((o,j)=>`<label class="opt" id="o${i}-${j}"><input type="radio" name="q${i}" value="${j}" ${ans[i]===j?'checked':''}><span class="l">${L[j]}</span><span>${o}</span><span class="tag"></span></label>`).join('')}</div>
-    <div class="whybox"></div></div>`).join('');
-  drawSets();update();
+
+function drawBar(){
+  const counts=roundTally(), total=state.order.length;
+  byId('bar-set').innerHTML=`Set ${setNumber(activeSet)}<small>${state.round==='missed'?`retrying ${total} missed`:`${total} questions`}</small>`;
+  byId('bar-stats').innerHTML=`<span><b class="stat-ok">${counts.ok}</b> correct</span><span><b class="stat-bad">${counts.bad}</b> wrong</span>${counts.skip?`<span><b class="stat-skip">${counts.skip}</b> shown</span>`:''}<span class="muted">${counts.open} left</span><span class="score-chip" title="1 mark per correct answer, minus ${NEGATIVE_MARK} per wrong answer">Score ${formatScore(negativeScore(counts))}</span>`;
+  byId('track').innerHTML=state.order.map((questionIndex,position)=>`<i class="${outcome(questionIndex)}${view==='focus'&&position===state.position?' current':''}"></i>`).join('');
 }
-function update(){
-  const n=ans.filter(a=>a>=0).length;
-  $('prog').innerHTML=done?`Submitted <small>· ${n} of ${S.qs.length} answered</small>`:`${n} of ${S.qs.length} answered <small>· ${S.qs.length-n} left</small>`;
-  $('nav').innerHTML=S.qs.map((q,i)=>{let c=ans[i]>=0?'done':'';if(done)c=ans[i]<0?'blank':ans[i]===q.a?'ok':'bad';return `<a href="#q${i+1}" class="${c}">${q.n}</a>`;}).join('');
-  ['submit','submit2'].forEach(b=>$(b).disabled=done);
+
+function drawNavigator(){
+  byId('navigator').innerHTML=state.order.map((questionIndex,position)=>{
+    const number=activeSet.qs[questionIndex].n, result=outcome(questionIndex), isCurrent=view==='focus'&&position===state.position;
+    return `<button class="cell ${result}${isCurrent?' current':''}" data-position="${position}" aria-label="Question ${number}, ${OUTCOME_LABEL[result]}"${isCurrent?' aria-current="step"':''}>${number}</button>`;
+  }).join('');
 }
-$('qs').addEventListener('change',e=>{
-  if(done||e.target.type!=='radio')return;
-  const i=+e.target.name.slice(1);ans[i]=+e.target.value;store.set('ans:'+cur,ans);update();
+
+function drawTools(){
+  byId('set-heading').textContent=`Set ${setNumber(activeSet)}: ${activeSet.title}`;
+  document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.view===view));
+  byId('shuffle').setAttribute('aria-pressed',state.shuffled);
+  const missedCount=missedQuestions().length;
+  byId('retry').disabled=!missedCount;
+  byId('retry').textContent=missedCount?`Retry ${missedCount} missed`:'Retry missed';
+  byId('notice').hidden=state.round!=='missed';
+  byId('notice').innerHTML=state.round==='missed'?`<span>Retrying the questions you missed.</span><button class="link" data-action="whole">Back to the whole set</button>`:'';
+  byId('keys').hidden=view!=='focus';
+}
+
+function nextPosition(){
+  if(state.position<state.order.length-1)return state.position+1;
+  const otherOpen=state.order.findIndex((questionIndex,position)=>position!==state.position&&outcome(questionIndex)==='open');
+  return otherOpen>=0?otherOpen:state.order.length;
+}
+function nextLabel(){
+  if(state.position<state.order.length-1)return 'Next';
+  return nextPosition()<state.order.length?'Next unanswered':'See result';
+}
+
+function questionHtml(questionIndex,position){
+  const question=activeSet.qs[questionIndex], answer=state.answers[questionIndex], result=outcome(questionIndex), answered=result!=='open';
+  const options=question.o.map((text,optionIndex)=>{
+    let kind='', tag='';
+    if(answered){
+      if(optionIndex===question.a){kind='right';tag=optionIndex===answer?'Your answer':'Answer';}
+      else if(optionIndex===answer){kind='wrong';tag='Your answer';}
+      else kind='dim';
+    }
+    return `<button class="opt ${kind}" data-question="${questionIndex}" data-option="${optionIndex}"${answered?' disabled':''}><span class="letter">${LETTERS[optionIndex]}</span><span class="opt-text">${text}</span>${tag?`<span class="tag">${tag}</span>`:''}</button>`;
+  }).join('');
+  const correctLetter=LETTERS[question.a];
+  const verdict={ok:'Correct.',bad:`Wrong. The answer is <b>${correctLetter}</b>.`,skip:`The answer is <b>${correctLetter}</b>. Counted as left blank.`}[result];
+  const feedback=answered?`<div class="feedback ${result}"><p class="verdict">${verdict}</p><div class="why">${question.w}</div></div>`:'';
+  const revealButton=answered?'':`<button class="btn quiet" data-reveal="${questionIndex}">Show answer</button>`;
+  const foot=view==='focus'
+    ?`<div class="card-foot"><button class="btn alt" data-step="-1"${position===0?' disabled':''}>← Previous</button><span class="spacer"></span>${revealButton}<button class="btn${answered?'':' alt'}" data-step="1" id="next">${nextLabel()} →</button></div>`
+    :(revealButton?`<div class="card-foot">${revealButton}</div>`:'');
+  return `<article class="card" id="card-${questionIndex}" tabindex="-1" aria-labelledby="title-${questionIndex}">
+<div class="card-head"><h3 class="qnum" id="title-${questionIndex}">Question ${question.n}</h3><span class="qpos">${position+1} / ${state.order.length}</span></div>
+<div class="qt">${question.q}</div><div class="opts">${options}</div>${feedback}${foot}</article>`;
+}
+
+function summaryHtml(){
+  const counts=roundTally(), total=state.order.length, complete=!counts.open;
+  const missedCount=missedQuestions().length, nextSet=SETS[SETS.indexOf(activeSet)+1];
+  let note='';
+  if(state.round==='missed')note=`You got ${counts.ok} of the ${total} you had missed right this time.`;
+  else if(complete){
+    const history=readHistory(activeSet);
+    if(history.length){
+      const best=Math.max(...history.map(run=>run.c)), previous=history[history.length-2];
+      note=`Tries on this set: ${history.length} · best ${best}/${total}${previous?` · last time ${previous.c}/${total}`:''}.`;
+    }
+  }
+  const heading=!complete?'Result so far':state.round==='missed'?'Retry done':'Set complete';
+  return `<article class="card summary" id="summary" tabindex="-1" aria-labelledby="summary-title">
+<h3 class="qnum" id="summary-title">${heading}</h3>
+<div class="figures">
+  <div><div class="big">${counts.ok}<small> / ${total}</small></div><span class="muted">${Math.round(counts.ok/total*100)}% correct</span></div>
+  <div class="figure"><b class="stat-ok">${counts.ok}</b><span>correct</span></div>
+  <div class="figure"><b class="stat-bad">${counts.bad}</b><span>wrong</span></div>
+  <div class="figure"><b class="stat-skip">${counts.skip}</b><span>answer shown</span></div>
+  ${counts.open?`<div class="figure"><b>${counts.open}</b><span>not answered</span></div>`:''}
+  <div class="figure"><b>${formatScore(negativeScore(counts))}</b><span>score, −${NEGATIVE_MARK} per wrong</span></div>
+</div>
+<div class="meter" aria-hidden="true">${meterHtml(counts,total)}</div>
+${note?`<p class="muted">${note}</p>`:''}
+<div class="actions">
+  ${missedCount?`<button class="btn" data-action="retry">Retry ${missedCount} missed</button>`:''}
+  ${!complete&&view==='focus'?`<button class="btn${missedCount?' alt':''}" data-action="first-open">Answer the rest</button>`:''}
+  <button class="btn alt" data-action="restart">Start the set again</button>
+  ${nextSet?`<button class="btn alt" data-set="${nextSet.id}" data-scroll>Set ${setNumber(nextSet)} →</button>`:''}
+</div></article>`;
+}
+
+const listEndHtml=()=>{const open=roundTally().open;return open?`<p class="list-end muted">${open} still to answer. Your result appears here when they are done.</p>`:summaryHtml();};
+
+function drawStage(){
+  const stage=byId('stage');
+  stage.className=view;
+  if(view==='focus')stage.innerHTML=state.position>=state.order.length?summaryHtml():questionHtml(state.order[state.position],state.position);
+  else stage.innerHTML=state.order.map(questionHtml).join('')+`<div id="list-end">${listEndHtml()}</div>`;
+}
+function drawChrome(){drawSets();drawBar();drawNavigator();drawTools();}
+function drawAll(){drawChrome();drawStage();}
+
+function scrollToStageTop(){
+  if(byId('stage').getBoundingClientRect().top<byId('bar').offsetHeight)byId('set-heading').scrollIntoView({block:'start',behavior:scrollBehavior()});
+}
+const announce=message=>{byId('announce').textContent=message;};
+
+function answer(questionIndex,choice){
+  if(state.answers[questionIndex]!==UNANSWERED)return;
+  state.answers[questionIndex]=choice;
+  if(state.round==='all'&&!roundTally().open)recordFinishedRun();
+  saveState();
+  const result=outcome(questionIndex), correctLetter=LETTERS[activeSet.qs[questionIndex].a];
+  announce(result==='ok'?'Correct.':result==='bad'?`Wrong. The answer is ${correctLetter}.`:`The answer is ${correctLetter}.`);
+  drawChrome();
+  if(view==='focus'){
+    drawStage();
+    const next=byId('next');
+    next.focus({preventScroll:true});
+    next.scrollIntoView({block:'nearest',behavior:scrollBehavior()});
+  }else{
+    byId('card-'+questionIndex).outerHTML=questionHtml(questionIndex,state.order.indexOf(questionIndex));
+    byId('list-end').innerHTML=listEndHtml();
+    byId('card-'+questionIndex).focus({preventScroll:true});
+  }
+}
+
+function go(position){
+  state.position=Math.min(Math.max(position,0),state.order.length);
+  saveState();
+  drawBar();drawNavigator();drawStage();
+  byId('stage').firstElementChild.focus({preventScroll:true});
+  scrollToStageTop();
+}
+
+function loadSet(id){
+  activeSet=SETS.find(set=>set.id===id)||SETS[0];
+  storage.write('cur',activeSet.id);
+  state=readState(activeSet);
+  drawAll();
+}
+
+function setView(nextView){
+  if(view===nextView)return;
+  view=nextView;
+  storage.write('view',view);
+  drawAll();
+  if(view==='list'&&state.position<state.order.length)byId('card-'+state.order[state.position]).scrollIntoView({block:'start'});
+  else scrollToStageTop();
+}
+
+function restart(button){
+  const hasUnfinishedWork=roundTally().open>0&&state.answers.some(answer=>answer!==UNANSWERED);
+  if(hasUnfinishedWork&&!button.classList.contains('armed')){
+    button.dataset.label=button.textContent;
+    button.textContent='Click again to clear';
+    button.classList.add('armed');
+    clearTimeout(restartTimer);
+    restartTimer=setTimeout(()=>{button.classList.remove('armed');button.textContent=button.dataset.label;},3000);
+    return;
+  }
+  clearTimeout(restartTimer);
+  button.classList.remove('armed');
+  if(button.dataset.label)button.textContent=button.dataset.label;
+  const total=activeSet.qs.length;
+  state={answers:Array(total).fill(UNANSWERED),order:[],round:'all',shuffled:state.shuffled,position:0};
+  state.order=freshOrder(naturalOrder(total));
+  saveState();drawAll();scrollToStageTop();
+}
+
+function retryMissed(){
+  const missed=missedQuestions();
+  if(!missed.length)return;
+  missed.forEach(questionIndex=>{state.answers[questionIndex]=UNANSWERED;});
+  Object.assign(state,{round:'missed',order:freshOrder(missed),position:0});
+  saveState();drawAll();scrollToStageTop();
+}
+
+function backToWholeSet(){
+  Object.assign(state,{round:'all',order:freshOrder(naturalOrder(activeSet.qs.length))});
+  state.position=firstOpenPosition();
+  saveState();drawAll();scrollToStageTop();
+}
+
+function toggleShuffle(){
+  state.shuffled=!state.shuffled;
+  state.order=freshOrder(state.order.slice().sort((first,second)=>first-second));
+  state.position=firstOpenPosition();
+  saveState();drawAll();
+}
+
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button||button.disabled)return;
+  const data=button.dataset;
+  if(button.classList.contains('opt'))answer(+data.question,+data.option);
+  else if(data.reveal!==undefined)answer(+data.reveal,REVEALED);
+  else if(data.step)go(+data.step>0?nextPosition():state.position-1);
+  else if(data.position!==undefined){
+    if(view==='focus')go(+data.position);
+    else{const card=byId('card-'+state.order[+data.position]);card.scrollIntoView({block:'start',behavior:scrollBehavior()});card.focus({preventScroll:true});}
+  }
+  else if(data.set){loadSet(data.set);if(data.scroll!==undefined)scrollToStageTop();}
+  else if(data.view)setView(data.view);
+  else if(data.action==='shuffle')toggleShuffle();
+  else if(data.action==='retry')retryMissed();
+  else if(data.action==='restart')restart(button);
+  else if(data.action==='whole')backToWholeSet();
+  else if(data.action==='first-open')go(firstOpenPosition());
 });
-function submit(){
-  if(done)return;
-  const blank=ans.filter(a=>a<0).length;
-  done=true;
-  let c=0,w=0;
-  S.qs.forEach((q,i)=>{
-    const box=$('q'+(i+1));box.classList.add('done');
-    box.querySelectorAll('input').forEach(x=>x.disabled=true);
-    const r=$(`o${i}-${q.a}`);r.classList.add('right');r.querySelector('.tag').textContent='correct answer';
-    let v;
-    if(ans[i]<0)v='<span class="verdict v-blank">Not answered.</span>';
-    else if(ans[i]===q.a){c++;v='<span class="verdict v-ok">Correct.</span>';r.querySelector('.tag').textContent='your answer, correct';}
-    else{w++;const x=$(`o${i}-${ans[i]}`);x.classList.add('wrong');x.querySelector('.tag').textContent='your answer';v=`<span class="verdict v-bad">Wrong.</span> The answer is <b>${L[q.a]}</b>.`;}
-    box.dataset.r=ans[i]<0?'blank':ans[i]===q.a?'ok':'bad';
-    box.querySelector('.whybox').innerHTML=`<div class="why">${v} ${q.w}</div>`;
-  });
-  const n=S.qs.length, b=n-c-w, neg=c-0.25*w;
-  const h=hist(cur);h.push({c,w,b,t:Date.now()});store.set('hist:'+cur,h.slice(-20));
-  store.set('ans:'+cur,null);
-  const prev=h.length>1?h[h.length-2]:null;
-  $('res').innerHTML=`<h2>Your result</h2>
-   <div class="score"><div><div class="big">${c} / ${n}</div><span class="note">${Math.round(c/n*100)}% correct</span></div>
-   <div class="stat"><b class="v-ok">${c}</b><span>correct</span></div>
-   <div class="stat"><b class="v-bad">${w}</b><span>wrong</span></div>
-   <div class="stat"><b>${b}</b><span>not answered</span></div>
-   <div class="stat"><b>${neg.toFixed(2)}</b><span>with −0.25 per wrong answer</span></div></div>
-   <div class="split" aria-hidden="true"><i style="width:${c/n*100}%;background:var(--ok)"></i><i style="width:${w/n*100}%;background:var(--red)"></i></div>
-   <div class="filters" id="filters">${[['all','All '+n],['bad','Wrong '+w],['blank','Not answered '+b],['ok','Correct '+c]].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k==='all'}">${t}</button>`).join('')}</div>
-   <p class="hist">${prev?`Last time on this set: ${prev.c}/${n}. Tries so far: ${h.length}.`:'First try on this set.'}${blank?` You left ${blank} blank.`:''}</p>`;
-  $('res').className='res show';
-  drawSets();update();
-  $('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-}
-function applyFilter(){document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',filter!=='all'&&q.dataset.r!==filter));document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));}
-$('res').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;applyFilter();});
-function restart(){store.set('ans:'+cur,null);load(cur);scrollTo({top:$('stitle').offsetTop-90});}
-['submit','submit2'].forEach(b=>$(b).addEventListener('click',submit));
-['restart','restart2'].forEach(b=>$(b).addEventListener('click',restart));
-$('sets').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)load(b.dataset.id);});
-load(cur);
+
+document.addEventListener('keydown',event=>{
+  if(view!=='focus'||event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input,textarea,select,[contenteditable]'))return;
+  const key=event.key.toLowerCase(), onQuestion=state.position<state.order.length;
+  const questionIndex=state.order[state.position];
+  if(onQuestion&&outcome(questionIndex)==='open'){
+    const optionIndex=Math.max(LETTERS.indexOf(key),'12345'.indexOf(key));
+    if(key.length===1&&optionIndex>=0&&optionIndex<activeSet.qs[questionIndex].o.length){event.preventDefault();answer(questionIndex,optionIndex);return;}
+    if(key==='s'){event.preventDefault();answer(questionIndex,REVEALED);return;}
+  }
+  if((key==='arrowright'||key==='n')&&onQuestion){event.preventDefault();go(nextPosition());}
+  else if((key==='arrowleft'||key==='p')&&state.position>0){event.preventDefault();go(state.position-1);}
+});
+
+new ResizeObserver(()=>document.documentElement.style.setProperty('--bar-height',byId('bar').offsetHeight+'px')).observe(byId('bar'));
+loadSet(storage.read('cur',SETS[0].id));
 }
 </script>
 </body>
