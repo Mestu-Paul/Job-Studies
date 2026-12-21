@@ -31,26 +31,26 @@
 **4.** A high-priority task waits for a mutex held by a low-priority task, while a medium-priority task keeps running. The standard fix is:
 - a) Aging
 - b) Priority inheritance
-- c) Increasing the time quantum
+- c) Preemptive SJF
 - d) Banker's algorithm
 
 **5.** Which scheduling algorithm can **never** cause starvation?
 - a) HRRN
 - b) SJF
 - c) Preemptive priority
-- d) Multilevel queue with fixed priority
+- d) Fixed-priority MLQ
 
 **6.** Two periodic real-time tasks: T1 needs 25 ms every 50 ms, T2 needs 30 ms every 75 ms. Which statement is correct?
-- a) Neither RM nor EDF can schedule them, since utilization exceeds 100%
-- b) RM's utilization bound guarantees them, so EDF is unnecessary
-- c) Utilization is 0.9: above RM's bound for 2 tasks (≈ 0.83), so RM isn't guaranteed, but EDF can schedule them
-- d) Utilization is 0.75, so both RM and EDF work
+- a) Neither works: U > 100%
+- b) RM guaranteed: U ≤ bound
+- c) RM not guaranteed; EDF works
+- d) Both work: U = 0.75
 
 **7.** In a multilevel **queue** (not feedback) scheduler:
-- a) Processes move down when they use a whole quantum
-- b) Aging promotes long-waiting processes
-- c) Every queue must use Round Robin
-- d) Each process is permanently assigned to one queue
+- a) Demoted after a full quantum
+- b) Aging promotes waiters
+- c) All queues use RR
+- d) Fixed queue per process
 
 **8.** A program is 20% serial. By Amdahl's law, what speedup does it get on 4 cores?
 - a) 2.5×
@@ -65,10 +65,10 @@
 - d) 9
 
 **10.** Which thread-cancellation type lets the target thread stop only at safe points?
-- a) Asynchronous cancellation
-- b) Deferred cancellation
-- c) Cascading termination
-- d) Signal-and-continue
+- a) Asynchronous
+- b) Deferred
+- c) Cascading
+- d) Synchronous
 
 **11.** In the blocking semaphore implementation, a semaphore's value is −4. This means:
 - a) The semaphore is corrupted
@@ -86,19 +86,19 @@
 - a) Atomicity
 - b) Progress
 - c) Bounded waiting
-- d) Mutual exclusion on multiprocessors
+- d) Multiprocessor safety
 
 **14.** A monitor's condition variable `x.signal()` is called when no process is waiting on `x`. What happens?
-- a) Nothing; the signal is lost
-- b) A counter is incremented, as with a semaphore
-- c) The calling process blocks
+- a) Nothing; signal is lost
+- b) A counter is incremented
+- c) The caller blocks
 - d) A deadlock occurs
 
 **15.** In Banker's algorithm, P2 has Need = (2, 1, 1) and Available = (1, 2, 2). P2 requests (2, 0, 0). The OS:
-- a) Grants it, since Request ≤ Need
-- b) Raises an error, since Request > Need
-- c) Grants it if the resulting state is safe
-- d) Makes P2 wait, since Request > Available
+- a) Grant: Request ≤ Need
+- b) Error: Request > Need
+- c) Grant if state is safe
+- d) Wait: Request > Available
 
 **16.** Available = (3, 2). Allocation / Need: P0 (1,1) / (4,2), P1 (2,0) / (1,2), P2 (1,1) / (3,1). Which is a safe sequence?
 - a) P0, P1, P2
@@ -107,16 +107,16 @@
 - d) No safe sequence exists
 
 **17.** How does the deadlock **detection** algorithm differ from Banker's safety algorithm?
-- a) It uses the Max matrix instead of Allocation
-- b) It uses the current Request matrix instead of Need
-- c) It works only for single-instance resources
-- d) It never marks any process as finished at the start
+- a) Uses Max, not Allocation
+- b) Uses Request, not Need
+- c) Single-instance only
+- d) Never marks any finished
 
 **18.** During deadlock recovery by resource preemption, the same process keeps being chosen as the victim. The fix is:
-- a) Include the number of rollbacks in the cost factor
-- b) Abort all deadlocked processes
+- a) Count rollbacks in cost
+- b) Abort all deadlocked
 - c) Use a wait-for graph
-- d) Increase the degree of multiprogramming
+- d) Raise multiprogramming
 
 **19.** Relocation register = 12000, limit register = 3000. A process generates logical address 2500. The physical address is:
 - a) 9500
@@ -149,9 +149,9 @@
 - d) 2450
 
 **24.** An inverted page table has:
-- a) One entry per virtual page of each process
-- b) One entry per physical frame, for the whole system
-- c) One entry per segment
+- a) One entry per virtual page
+- b) One entry per physical frame
+- c) One entry per process
 - d) One entry per TLB slot
 
 **25.** A TLB has 128 entries and the page size is 4 KB. What is the TLB reach?
@@ -182,7 +182,7 @@
 - a) A
 - b) C
 - c) B
-- d) None; all bits are cleared and the fault waits
+- d) None; fault waits
 
 **30.** In the enhanced second-chance algorithm, which (reference, modify) class is the best victim?
 - a) (1, 1)
@@ -215,10 +215,10 @@
 - d) RAID 4
 
 **35.** Which statement about SAN and NAS is correct?
-- a) NAS gives block-level access over a dedicated Fibre Channel network
-- b) SAN gives block-level access over a dedicated network; NAS shares files over a LAN using NFS/SMB
-- c) Both give only file-level access
-- d) SAN is a type of RAID controller
+- a) SAN file-level, NAS block-level
+- b) SAN block-level, NAS file-level
+- c) Both file-level
+- d) Both block-level
 
 **36.** An inode has 10 direct pointers and 1 single-indirect pointer. Block size = 2 KB, pointer size = 4 bytes. What is the maximum file size?
 - a) 532 KB
@@ -233,16 +233,16 @@
 - d) 00100110
 
 **38.** Which directory structure allows shared subdirectories and files but no cycles?
-- a) Two-level directory
-- b) Single-level directory
-- c) General graph directory
-- d) Acyclic-graph directory
+- a) Two-level
+- b) Tree-structured
+- c) General graph
+- d) Acyclic graph
 
 **39.** How does asynchronous I/O differ from non-blocking I/O?
-- a) Asynchronous I/O suspends the process until the transfer finishes
-- b) Non-blocking returns what's available now; asynchronous starts the full transfer and notifies the process when it's done
-- c) They are the same thing
-- d) Non-blocking I/O always uses DMA; asynchronous never does
+- a) Async waits for the data
+- b) Async notifies when done
+- c) Non-blocking notifies when done
+- d) They are identical
 
 **40.** Storing the access matrix **by rows**, so each domain keeps a list of <object, rights>, is called a:
 - a) Capability list
@@ -272,12 +272,12 @@
 | 7 | d | MLQ: fixed queue assignment. Moving between queues and aging are MLFQ features; each queue can use any algorithm |
 | 8 | a | 1 / (0.2 + 0.8/4) = 1 / 0.4 = 2.5×. (5× = the maximum with infinite cores, 1/0.2) |
 | 9 | c | τ₁ = 0.5·8 + 0.5·12 = 10; τ₂ = 0.5·6 + 0.5·10 = 8 |
-| 10 | b | Deferred cancellation: the target checks at cancellation points. Asynchronous kills immediately |
+| 10 | b | Deferred cancellation: the target checks at cancellation points (safe points). Asynchronous cancellation kills it immediately |
 | 11 | c | Negative value: \|value\| = number of processes waiting |
 | 12 | b | Readers have priority: as long as readers keep coming, read_count never reaches 0, so writers wait forever |
 | 13 | c | A process can lose the test_and_set race again and again, so there's no bound on its wait |
 | 14 | a | A condition-variable signal with no waiter has no effect. A semaphore signal would increment the value |
-| 15 | d | Step 1: (2,0,0) ≤ Need (2,1,1) ✓. Step 2: (2,0,0) ≤ Available (1,2,2)? No (2 > 1) → wait |
+| 15 | d | Step 1: (2,0,0) ≤ Need (2,1,1) ✓. Step 2: (2,0,0) ≤ Available (1,2,2)? No (2 > 1) → P2 must wait. The safety check only runs after both steps pass |
 | 16 | c | Work (3,2): P1 (1,2) ✓ → (5,2); P0 (4,2) ✓ → (6,3); P2 (3,1) ✓ → (7,4). Options a and b fail at once: P0 needs 4 of A, only 3 available. (P2, P1, P0 would also be safe) |
 | 17 | b | Detection uses Request (current demands), needs no Max, and starts processes holding nothing as finished |
 | 18 | a | Counting rollbacks in the cost stops one process being the victim forever |
@@ -286,7 +286,7 @@
 | 21 | c | Slab allocation: caches of exactly sized objects, no fragmentation (Linux SLAB/SLUB) |
 | 22 | b | Offset = log₂ 4096 = 12 bits; 32 − 12 = 20 page bits = 10 outer + 10 inner |
 | 23 | d | 450 < 600 → 2000 + 450 = 2450 |
-| 24 | b | One system-wide table with one entry <pid, page> per physical frame |
+| 24 | b | One system-wide table with one entry <pid, page> per physical frame. A normal page table has one entry per virtual page of each process |
 | 25 | a | 128 × 4 KB = 512 KB |
 | 26 | b | 0.9999 × 100 + 0.0001 × 10,000,000 = 99.99 + 1,000 ≈ 1,100 ns ≈ 1.1 µs |
 | 27 | d | 20 / 120 × 60 = 10 (P2 gets 50) |
@@ -300,8 +300,8 @@
 | 35 | b | SAN = block-level, dedicated network (Fibre Channel, iSCSI). NAS = file-level over a LAN (NFS, SMB) |
 | 36 | c | Pointers per block = 2048 / 4 = 512. (10 + 512) × 2 KB = 1044 KB |
 | 37 | b | Positions 0–7: 0 1 1 0 0 1 0 0 |
-| 38 | d | Acyclic graph allows sharing (links) without cycles. General graph allows cycles |
-| 39 | b | Non-blocking = return immediately with what's there; asynchronous = whole transfer in the background, then notify |
+| 38 | d | Acyclic graph allows sharing (links) without cycles. A tree allows no sharing; a general graph allows cycles |
+| 39 | b | Non-blocking returns at once with whatever is ready; asynchronous starts the whole transfer in the background and notifies the process when it's done |
 | 40 | a | Rows = per-domain capability lists. Columns = per-object ACLs |
 
 </details>
