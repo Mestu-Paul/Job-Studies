@@ -3,10 +3,10 @@
 > 35 questions · ~20 minutes · write your answers on the line at the bottom, then open the key.
 
 **1.** A class is best described as:
-- a) An object stored on the heap
-- b) A blueprint that defines the data and behaviour of its objects
-- c) A block of memory reserved for one variable
-- d) A function that returns an object
+- a) An instance of an object
+- b) A blueprint for objects
+- c) An object on the heap
+- d) A function returning objects
 
 **2.** Which language is generally considered the **first** object-oriented language?
 - a) Smalltalk
@@ -15,10 +15,10 @@
 - d) Java
 
 **3.** Which statement is TRUE?
-- a) An object is an instance of a class and occupies memory for its fields
-- b) A class occupies memory for each field value even when no object exists
-- c) One class can be used to create only one object
-- d) In Java, an object can exist without any class
+- a) An object holds its field values
+- b) A class holds its field values
+- c) A class makes only one object
+- d) An object needs no class
 
 **4.** In a dynamically typed language such as Python, the type of a variable is determined:
 - a) At compile time
@@ -42,9 +42,9 @@ Account d;
 
 **6.** Java is not considered a **pure** object-oriented language mainly because:
 - a) It has no classes
-- b) It does not support inheritance
-- c) It is compiled to bytecode
-- d) It has primitive types such as `int` and `double`
+- b) It lacks inheritance
+- c) It compiles to bytecode
+- d) It has primitive types
 
 **7.** Which of the following is **NOT** a way to create an object in Java?
 - a) The `new` keyword
@@ -72,10 +72,10 @@ public class Test {
 }
 ```
 
-- a) It compiles; `l.amount` is 0
-- b) Compile error: no constructor `Loan()` exists
-- c) It compiles but throws an exception at run time
-- d) It compiles; `l.amount` holds a garbage value
+- a) Compiles; `l.amount` is 0
+- b) Compile error
+- c) Runtime exception
+- d) Compiles; garbage value
 
 **10.** What is the output?
 
@@ -103,16 +103,16 @@ public class Main {
 - d) 53214214
 
 **11.** Which is TRUE about `this(...)` and `super(...)` inside a Java constructor?
-- a) Both can be used in any order
-- b) Whichever is used must be the first statement, so a constructor cannot call both
-- c) `super(...)` must be the last statement
-- d) `this(...)` calls the parent class constructor
+- a) Both, in any order
+- b) Only one, as the first line
+- c) `super()` must be last
+- d) `this()` calls the parent
 
 **12.** Which statement about a C++ destructor is TRUE?
 - a) It can take parameters
 - b) It can be overloaded
-- c) A class has exactly one destructor, and it takes no arguments
-- d) Its return type is `int`
+- c) Exactly one per class
+- d) It returns `int`
 
 **13.** What is the output?
 
@@ -139,16 +139,16 @@ int main() {
 - d) BDdb
 
 **14.** A C++ class has a member `const int limit;`. Where must `limit` be given its value?
-- a) In the constructor's member initializer list
-- b) Inside the constructor body
-- c) In the destructor
-- d) In any member function
+- a) Initializer list
+- b) Constructor body
+- c) Destructor
+- d) Any member function
 
 **15.** Which statement about Java's `finalize()` is TRUE?
-- a) It is Java's destructor and is guaranteed to run when an object goes out of scope
-- b) It is deprecated (since Java 9); resources should be closed with `close()` / try-with-resources
-- c) It must be called by the programmer after using every object
-- d) It runs immediately when a reference is set to `null`
+- a) A guaranteed destructor
+- b) Deprecated since Java 9
+- c) Must be called manually
+- d) Runs on `= null`
 
 **16.** Which of the following is **NOT** one of the four pillars of OOP?
 - a) Abstraction
@@ -157,22 +157,22 @@ int main() {
 - d) Interpretation
 
 **17.** A `Loan` class keeps `interestRate` private and lets outside code change it only through `setInterestRate()`, which rejects negative values. This is an example of:
-- a) Encapsulation (data hiding)
+- a) Encapsulation
 - b) Inheritance
-- c) Run-time polymorphism
-- d) Multiple inheritance
+- c) Abstraction
+- d) Polymorphism
 
 **18.** Abstraction mainly means:
-- a) Showing how an operation is implemented step by step
-- b) Showing what an object does while hiding how it does it
-- c) Reusing the code of a parent class
-- d) One method name with many parameter lists
+- a) Showing the implementation
+- b) Hiding how, showing what
+- c) Reusing parent code
+- d) Same name, many signatures
 
 **19.** Which pairing is correct?
-- a) Abstraction: implementation level; encapsulation: design level
-- b) Abstraction: design level; encapsulation: implementation level
-- c) Both are achieved only by inheritance
-- d) Both are decided only at run time
+- a) Abstraction: implementation; encapsulation: design
+- b) Abstraction: design; encapsulation: implementation
+- c) Both come from inheritance
+- d) Both are decided at run time
 
 **20.** Code **reusability** is most closely associated with which OOP concept?
 - a) Encapsulation
@@ -199,10 +199,10 @@ int main() {
 - d) private
 
 **24.** In Java, a member declared with **no** access modifier is accessible from:
-- a) Every class in every package
+- a) Any class anywhere
 - b) Its own class only
-- c) Classes in the same package only
-- d) Subclasses in any package only
+- c) Same package only
+- d) Subclasses only
 
 **25.** Which Java modifier allows access from the same package **and** from subclasses in other packages, but not from unrelated classes in other packages?
 - a) protected
@@ -236,9 +236,9 @@ int main() {
 
 **30.** How can a Java class get behaviour from more than one type?
 - a) `class C extends A, B`
-- b) By implementing several interfaces
-- c) By virtual inheritance
-- d) By declaring a friend class
+- b) `class C implements A, B`
+- c) `class C : virtual A, B`
+- d) `friend class A, B`
 
 **31.** In C++, the diamond problem (two copies of a common base class) is solved by:
 - a) Pure virtual functions
@@ -307,12 +307,12 @@ class Student extends Savings {
 | 9 | b | Writing any constructor stops the compiler from adding the default one |
 | 10 | a | Static blocks once on load, parent first (3, 5). Each object: A's instance block (2), A's constructor (1), B's constructor (4) → 35 + 214 + 214 |
 | 11 | b | Both must be first, so only one is allowed; `this()` calls the same class, `super()` the parent |
-| 12 | c | No parameters and no return type, so it cannot be overloaded |
+| 12 | c | A destructor takes no parameters and has no return type, so it cannot be overloaded: exactly one per class (the compiler supplies one if you don't) |
 | 13 | d | Construction base → derived (B D); destruction reverse (d b) |
 | 14 | a | `const` and reference members can only be initialized in the initializer list |
 | 15 | b | No guarantee when or if finalize runs; deprecated since Java 9 |
 | 16 | d | The pillars are encapsulation, abstraction, inheritance, polymorphism |
-| 17 | a | Private data + controlled public methods = encapsulation / data hiding |
+| 17 | a | Private data + controlled public methods = encapsulation / data hiding. Abstraction is about hiding how an operation works, not guarding a field |
 | 18 | b | Abstraction: what, not how |
 | 19 | b | Abstraction is a design-level idea; encapsulation implements the hiding |
 | 20 | c | Inheritance reuses the parent's code |
@@ -325,7 +325,7 @@ class Student extends Savings {
 | 27 | c | Private inheritance turns public and protected base members into private |
 | 28 | c | A top-level class can only be public or default (final is allowed) |
 | 29 | a | Java has no multiple inheritance of classes |
-| 30 | b | `class C implements I1, I2`; `extends A, B` is a compile error |
+| 30 | b | `class C implements I1, I2` gets behaviour from several interfaces; `extends A, B` is a compile error. `virtual` and `friend` are C++ ideas |
 | 31 | d | `class B : virtual public A` gives one shared A |
 | 32 | c | Constructors are never inherited; each class's constructor calls `super()` |
 | 33 | a | Part dies with the whole = composition |
