@@ -23,10 +23,10 @@ System.out.println(a.id + " " + Counter.count);
 - d) 0 3
 
 **2.** Which statement about a Java `static` method is TRUE?
-- a) It cannot use `this` or `super`
-- b) It can be overridden by a subclass
-- c) It can only be called after creating an object
-- d) It can directly read any instance variable of the class
+- a) It can't use `this`
+- b) It can be overridden
+- c) It needs an object first
+- d) It reads instance fields directly
 
 **3.** What happens when this code is compiled?
 
@@ -39,10 +39,10 @@ public class Test {
 }
 ```
 
-- a) It prints 10
-- b) It prints 0
-- c) It compiles but throws an exception
-- d) Compile error: non-static variable `x` cannot be referenced from a static context
+- a) Prints 10
+- b) Prints 0
+- c) Runtime exception
+- d) Compile error
 
 **4.** What happens when this code is compiled?
 
@@ -53,9 +53,9 @@ public static void main(String[] args) {
 }
 ```
 
-- a) It prints 0
-- b) Compile error: variable `total` might not have been initialized
-- c) It prints a garbage value
+- a) Prints 0
+- b) Compile error
+- c) Garbage value
 - d) NullPointerException
 
 **5.** Which line causes a compile error?
@@ -72,22 +72,22 @@ names = new ArrayList<>();                      // line 3
 - d) No line; it compiles
 
 **6.** Which statement about `final` in Java is TRUE?
-- a) A final method cannot be overloaded
-- b) A final variable can only be initialized on the line where it is declared
-- c) A final class cannot be subclassed
-- d) `final` makes a method static
+- a) Final methods can't be overloaded
+- b) Finals must be set at declaration
+- c) Final classes can't be extended
+- d) Final methods become static
 
 **7.** Why is Java's `main` method declared `static`?
 - a) So it can be overridden
-- b) So the JVM can call it without creating an object
+- b) No object is needed to call it
 - c) So it runs faster
 - d) So it can return a value
 
 **8.** A method `Account deposit(double amt) { balance += amt; return this; }` returns `this`. This mainly allows:
-- a) Method chaining, such as `acc.deposit(100).deposit(50)`
+- a) Method chaining
 - b) Calling the parent constructor
-- c) Creating a copy of the object
-- d) Making the method static
+- c) Copying the object
+- d) Making it static
 
 **9.** What is the output?
 
@@ -104,14 +104,14 @@ System.out.println(new Savings().type());
 
 - a) Savings-Savings
 - b) Account
-- c) Compile error: `super` cannot call a method
+- c) Compile error
 - d) Savings-Account
 
 **10.** In C++, why must a copy constructor take its parameter by reference (`const X&`)?
-- a) Passing by value would call the copy constructor again, recursively, without end
-- b) References are faster for small objects only
-- c) The C++ standard forbids pointers in constructors
-- d) So that the original object is deleted
+- a) By-value would recurse forever
+- b) References suit small objects
+- c) Pointers are forbidden
+- d) To delete the original
 
 **11.** `a` and `b` are existing `Account` objects in C++. Which statement calls the **copy constructor**?
 - a) `b = a;`
@@ -148,16 +148,16 @@ int main() {
 - d) Compile error
 
 **14.** The C++ "rule of three" says that if a class needs one of these, it probably needs all three:
-- a) Constructor, destructor, friend function
-- b) Copy constructor, move constructor, virtual destructor
-- c) Default constructor, copy constructor, assignment operator
-- d) Destructor, copy constructor, copy assignment operator
+- a) Constructor, destructor, friend
+- b) Copy ctor, move ctor, virtual dtor
+- c) Default ctor, copy ctor, assignment
+- d) Destructor, copy ctor, copy assignment
 
 **15.** Which statement about a C++ friend function is TRUE?
-- a) It can access the private members of the class, though it is not a member function
-- b) It is a member function and receives `this`
-- c) It is inherited by derived classes
-- d) If class A declares B a friend, A automatically becomes B's friend
+- a) Reads privates; not a member
+- b) A member that gets `this`
+- c) Inherited by subclasses
+- d) Friendship is mutual
 
 **16.** Which of these C++ operators **can** be overloaded?
 - a) `::`
@@ -232,10 +232,10 @@ try {
 }
 ```
 
-- a) It prints E when the file is missing
-- b) It prints IO when the file is missing
-- c) Compile error: `IOException` has already been caught
-- d) It prints E and IO
+- a) Prints E if file missing
+- b) Prints IO if file missing
+- c) Compile error
+- d) Prints E and IO
 
 **23.** In which case does a Java `finally` block **not** run?
 - a) The try block executes `return`
@@ -268,22 +268,22 @@ try {
 - d) AutoCloseable
 
 **28.** C++ has no `finally` block. How are resources released when an exception is thrown?
-- a) The garbage collector frees them
-- b) Destructors of local objects run during stack unwinding (RAII)
-- c) They are never released
-- d) The compiler inserts `finalize()` calls
+- a) Garbage collection
+- b) Destructors (RAII)
+- c) They leak
+- d) Inserted `finalize()` calls
 
 **29.** What happens with `List<int> ids = new ArrayList<>();` in Java?
-- a) Compile error: type arguments must be reference types such as `Integer`
-- b) It works; `int` is boxed automatically
-- c) It compiles but throws at run time
-- d) It creates an array of int
+- a) Compile error
+- b) Works; autoboxed
+- c) Runtime exception
+- d) Makes an int array
 
 **30.** Java's **type erasure** means:
-- a) Generic types are kept and checked at run time
-- b) Unused classes are removed from the JAR
-- c) Generic type information is checked at compile time and removed from the compiled code
-- d) Variables lose their type after garbage collection
+- a) Kept in bytecode, checked at run time
+- b) Unused classes are removed
+- c) Checked at compile time, then removed
+- d) Lost after garbage collection
 
 **31.** What is the output?
 
@@ -299,10 +299,10 @@ System.out.println(a.getClass() == b.getClass());
 - d) true
 
 **32.** What happens with `List<Number> nums = new ArrayList<Integer>();`?
-- a) It compiles, because Integer is a subtype of Number
-- b) Compile error: incompatible types
-- c) It compiles with a warning only
-- d) ArrayStoreException at run time
+- a) Compiles (Integer is a Number)
+- b) Compile error
+- c) Warning only
+- d) ArrayStoreException
 
 **33.** A method must **read** numbers from a `List<Integer>`, a `List<Double>` or a `List<Number>`. Which parameter type fits?
 - a) `List<Number>`
@@ -311,10 +311,10 @@ System.out.println(a.getClass() == b.getClass());
 - d) `List<Object>`
 
 **34.** How are C++ templates turned into code?
-- a) One shared version handles all types through type erasure
-- b) The compiler generates a separate version for each type used, at compile time
-- c) The type is chosen at run time through the vtable
-- d) The linker converts them to macros
+- a) One shared version (erasure)
+- b) A copy per type, at compile time
+- c) Chosen at run time (vtable)
+- d) Turned into macros by the linker
 
 **35.** What happens?
 
@@ -324,9 +324,9 @@ arr[0] = 10;
 ```
 
 - a) Compile error
-- b) It works; `arr[0]` is 10
-- c) It compiles, but throws ArrayStoreException at run time
-- d) It compiles, but throws ClassCastException at run time
+- b) Works; `arr[0]` is 10
+- c) ArrayStoreException
+- d) ClassCastException
 
 ---
 
@@ -343,13 +343,13 @@ arr[0] = 10;
 |---|---|---|
 | 1 | c | `count` is shared and reaches 3; `a.id` was set to 1 when `a` was created |
 | 2 | a | No current object in a static method; static methods are hidden, not overridden |
-| 3 | d | `x` is an instance variable; `main` is static and has no object |
-| 4 | b | Local variables get no default value |
+| 3 | d | Compile error: `x` is an instance variable and `main` is static, so there is no object to read it from |
+| 4 | b | Compile error: local variables get no default value, so `total` might not have been initialized |
 | 5 | c | A final reference can't be re-pointed; the list itself can still change |
 | 6 | c | A final class (String, Integer) can't be extended. Final methods can be overloaded; a blank final can be set in a constructor |
 | 7 | b | The JVM calls `main` before any object exists |
 | 8 | a | Each call returns the same object, so the next call can follow |
-| 9 | d | `super.type()` calls the parent's version |
+| 9 | d | `super.type()` calls the parent's version, so it prints Savings-Account. `super` can call any inherited method |
 | 10 | a | A by-value parameter is itself a copy, which would need the copy constructor |
 | 11 | b | Creating `c` from `a` = copy constructor; `b = a` (existing object) = assignment operator |
 | 12 | c | The default copy is shallow: both pointers refer to the same int |
@@ -362,19 +362,19 @@ arr[0] = 10;
 | 19 | d | FileNotFoundException is an IOException (checked); the rest are RuntimeExceptions |
 | 20 | a | Index 3 is out of range, so "A" is skipped; catch → B, finally → C, then D |
 | 21 | b | A return in finally overrides the try's return |
-| 22 | c | A superclass catch before its subclass makes the subclass catch unreachable |
+| 22 | c | Compile error: a superclass catch (Exception) before its subclass (IOException) makes the second catch unreachable |
 | 23 | d | `System.exit()` stops the JVM; otherwise finally always runs |
 | 24 | a | `throws` declares; `throw` raises an object |
 | 25 | c | Floating-point division by zero gives Infinity; only integer ÷ 0 throws |
 | 26 | b | Each call adds a stack frame until the thread's stack is full |
 | 27 | d | AutoCloseable (Closeable extends it) |
-| 28 | b | RAII: the destructor releases the resource whenever the object goes out of scope |
-| 29 | a | Generics need reference types; use `List<Integer>` |
+| 28 | b | RAII: the destructors of local objects run during stack unwinding, releasing their resources. C++ has no garbage collector or finalize |
+| 29 | a | Compile error: generics need reference types; use `List<Integer>` |
 | 30 | c | Erasure: compile-time checks, then generic types are removed |
 | 31 | d | After erasure both are `ArrayList` |
-| 32 | b | Generics are invariant |
+| 32 | b | Compile error: generics are invariant, so `List<Integer>` is not a `List<Number>` even though Integer is a Number |
 | 33 | c | PECS: a producer you read from uses `? extends` |
 | 34 | b | Template instantiation per type (can cause code bloat) |
-| 35 | c | Arrays are covariant, so it compiles; the run-time check rejects an Integer in a String[] |
+| 35 | c | Arrays are covariant, so it compiles; the run-time check rejects an Integer in a String[] with ArrayStoreException |
 
 </details>
