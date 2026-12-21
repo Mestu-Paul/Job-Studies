@@ -31,7 +31,7 @@
 - [ ] Compiler, interpreter, assembler, linker, loader
 - [ ] Python basics: list, tuple, dict, set, slicing
 
-## 2. OOP (Java/C++) 📁 `07-Programming-OOP`
+## 2. OOP (Java/C++) 📁 `content/07-OOP`
 
 - [ ] ⭐ Class, object, constructor, destructor
 - [ ] ⭐ Encapsulation, abstraction, inheritance, polymorphism

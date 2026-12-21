@@ -18,4 +18,4 @@ A SessionStart hook (`.claude/settings.json`) runs `tools/study_time.py`, which 
 
 ## MCQ quiz page
 
-`content/04-Operating-System-Linux/interactive/mcq-quiz.html` is generated from that folder's `mcq-*.md` files by `python3 tools/build_quiz.py content/04-Operating-System-Linux` (template: `tools/quiz_template.html`). After editing an OS mcq file, rerun it and commit the page with the change.
+Each `content/<topic>/interactive/mcq-quiz.html` is generated from that folder's `mcq-*.md` files by `python tools/build_quiz.py content/<topic>` (template: `tools/quiz_template.html`; on this Windows PC the command is `python`, not `python3`). Topics with a quiz page: `04-Operating-System-Linux`, `07-OOP`. After editing an mcq file, rerun it for that folder and commit the page with the change. After changing the template, rerun it for every topic folder.

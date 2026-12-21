@@ -1,5 +1,7 @@
 # Programming & OOP — Notes
 
+> **OOP has moved** to [content/07-OOP](../../content/07-OOP/README.md): 20 notes, 5 MCQ sets, written practice. Sections 7, 8, 10, 11 and 12 below are the old short version. This file stays for C, Python and language-translation basics.
+
 ## What recent exams ask
 
 - C basics: valid identifiers, data types and their sizes, `%` operator rules, operator precedence, pre/post `++`/`--`, integer division, `;` terminator, `=` vs `==`, `printf` format specifiers.
