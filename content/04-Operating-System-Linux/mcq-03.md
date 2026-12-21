@@ -3,10 +3,10 @@
 > 30 questions · ~15 minutes · write your answers on the line at the bottom, then open the key.
 
 **1.** The Translation Look-aside Buffer (TLB) is:
-- a) A small, fast cache of recent page-table entries (virtual-to-physical translations)
-- b) The disk area used for swapping
-- c) A register that holds the base address of the page table
-- d) The queue of processes waiting for the CPU
+- a) Cache of page-table entries
+- b) Cache of recent data words
+- c) Page-table base register
+- d) Index of the swap area
 
 **2.** A system uses 32-bit virtual addresses and 4 KB pages. How many bits are used for the page offset and the page number, respectively?
 - a) 10 and 22
@@ -73,13 +73,13 @@ Page  Frame
 - a) LRU
 - b) Optimal
 - c) FIFO
-- d) Both LRU and Optimal
+- d) LRU and Optimal
 
 **10.** The Optimal page-replacement algorithm is not used in real operating systems because:
-- a) It has the highest page-fault rate
-- b) It needs to know future page references
-- c) It suffers from Belady's anomaly
-- d) It needs a dirty bit in every page-table entry
+- a) Highest fault rate
+- b) Needs future references
+- c) Shows Belady's anomaly
+- d) Needs a dirty bit
 
 **11.** Memory access time is 100 ns, servicing a page fault takes 10 ms, and the page-fault rate is 0.0001 (1 in 10,000 accesses). What is the effective access time, approximately?
 - a) ≈ 1.1 µs
@@ -94,16 +94,16 @@ Page  Frame
 - d) 4096 bytes
 
 **13.** Thrashing is most likely to occur when:
-- a) The degree of multiprogramming is too high and processes do not have enough frames
-- b) The TLB hit ratio is 99%
-- c) Round-robin CPU scheduling is used
-- d) The swap area is on an SSD
+- a) Too many processes in RAM
+- b) Too few processes in RAM
+- c) TLB hit ratio is 99%
+- d) Page size is too large
 
 **14.** A page fault occurs when:
-- a) The required page is found in the TLB
-- b) The referenced page is not currently in physical memory
-- c) A page has been modified
-- d) A process terminates
+- a) Page not in the TLB
+- b) Page not in RAM
+- c) Page was modified
+- d) Page is shared
 
 **15.** Paging eliminates which type of fragmentation?
 - a) Internal fragmentation
@@ -124,16 +124,16 @@ Page  Frame
 - d) Belady's anomaly
 
 **18.** The dirty (modify) bit in a page-table entry indicates that:
-- a) The page is invalid
-- b) The page has been modified and must be written back to disk before its frame is reused
-- c) The page is shared between processes
-- d) The page is currently in the TLB
+- a) Page is invalid
+- b) Page was modified
+- c) Page was referenced
+- d) Page is in the TLB
 
 **19.** The main benefit of virtual memory is that:
-- a) Programs larger than physical memory can run
-- b) Memory access becomes faster than RAM speed
-- c) Secondary storage is no longer needed
-- d) Page faults are eliminated
+- a) Run programs larger than RAM
+- b) Access faster than RAM
+- c) No disk needed
+- d) No page faults
 
 **20.** On Linux, the disk area that holds pages moved out of RAM is the swap partition or swap file. The Windows equivalent is:
 - a) hiberfil.sys
@@ -142,16 +142,16 @@ Page  Frame
 - d) pagefile.sys
 
 **21.** DMA (Direct Memory Access) improves performance because:
-- a) The CPU copies each byte faster
-- b) A controller transfers a whole block directly between the device and memory, interrupting the CPU only when the transfer finishes
-- c) It removes the need for interrupts entirely
-- d) It increases the size of the CPU cache
+- a) One interrupt per byte
+- b) One interrupt per block
+- c) No interrupts at all
+- d) CPU copies faster
 
 **22.** The main drawback of polling (programmed I/O) compared with interrupt-driven I/O is that:
-- a) The device cannot signal completion
-- b) It requires a DMA controller
-- c) The CPU wastes cycles repeatedly checking the device status
-- d) It cannot be used with keyboards
+- a) Device can't signal
+- b) Needs a DMA controller
+- c) CPU busy-waits
+- d) Fails with keyboards
 
 **23.** When an interrupt occurs, the CPU finds the address of the correct interrupt service routine using the:
 - a) Page table
@@ -160,10 +160,10 @@ Page  Frame
 - d) Interrupt vector table
 
 **24.** A system call is:
-- a) The mechanism a user program uses to request a service from the kernel, switching the CPU to kernel mode
-- b) A call from one function to another inside a user program
-- c) A command typed at the shell prompt
-- d) A hardware signal sent by an I/O device
+- a) Service request to the kernel
+- b) Call between user functions
+- c) Command typed in a shell
+- d) Signal from an I/O device
 
 **25.** A program copies the contents of one file into another. Which order of system calls is correct?
 - a) read → open → write → close
@@ -181,13 +181,13 @@ Page  Frame
 - a) Add two registers
 - b) Read the time of day
 - c) Disable interrupts
-- d) Execute a trap instruction to make a system call
+- d) Issue a trap (syscall)
 
 **28.** In a tightly coupled multiprocessor system, the processors:
-- a) Share a common main memory and run under one operating system
-- b) Each have private memory and communicate only over a network
-- c) Never share I/O devices
-- d) Must be located in different buildings
+- a) Shared memory, one OS
+- b) Private memory, one OS
+- c) Shared memory, separate OSes
+- d) Private memory, network links
 
 **29.** A group of independent servers, each with its own memory and operating system, cooperating by passing messages over a LAN, forms a:
 - a) Tightly coupled system
@@ -214,7 +214,7 @@ Page  Frame
 
 | Q | Ans | Why |
 |---|---|---|
-| 1 | a | TLB caches recent translations so most accesses skip the page-table lookup in memory. c describes the PTBR |
+| 1 | a | TLB caches recent page-table entries (translations) so most accesses skip the page-table lookup in memory. c is the PTBR; b is the ordinary data cache |
 | 2 | b | Offset = log₂(4096) = 12 bits; page number = 32 − 12 = 20 bits |
 | 3 | d | 2²⁰ entries × 4 bytes = 4 × 2²⁰ = 4 MB |
 | 4 | a | 64 MB / 4 KB = 2²⁶ / 2¹² = 2¹⁴ = 16,384 |
@@ -226,22 +226,22 @@ Page  Frame
 | 10 | b | Optimal replaces the page not used for the longest time in the future — impossible to know, so it is only a benchmark |
 | 11 | a | EAT = 0.9999 × 100 + 0.0001 × 10,000,000 ns = 99.99 + 1000 ≈ 1100 ns ≈ 1.1 µs. Even 1 fault in 10,000 makes memory ~11× slower |
 | 12 | c | Pages = ⌈10300 / 4096⌉ = 3 → 12,288 bytes. Waste = 12,288 − 10,300 = 1988. (2108 is the part of the last page actually used) |
-| 13 | a | Too many processes for available frames → constant page faults → CPU utilisation collapses |
-| 14 | b | Page fault = valid-invalid bit says the page is not in RAM → trap to OS → load from disk |
+| 13 | a | Too many processes for the available frames → constant page faults → CPU utilisation collapses. Too few processes gives low CPU use, not thrashing |
+| 14 | b | Page fault = valid-invalid bit says the page is not in RAM → trap to OS → load from disk. A TLB miss is not a fault: the page table is just read from memory |
 | 15 | d | Any free frame fits any page, so no external fragmentation; the last page of a process still wastes space (internal) |
 | 16 | c | Segmentation matches the logical view (variable-size segments, segment table of base + limit) |
 | 17 | a | Compaction merges scattered holes; it is needed for variable partitions/segmentation |
-| 18 | b | Clean pages can simply be discarded; dirty pages must be written out first |
+| 18 | b | Dirty = modified, so it must be written back to disk before the frame is reused; clean pages can just be discarded. Referenced is the separate reference (use) bit |
 | 19 | a | Only the needed pages stay in RAM, so a program's address space can exceed physical memory |
 | 20 | d | pagefile.sys is the Windows paging file; hiberfil.sys stores RAM contents for hibernation |
-| 21 | b | DMA controller handles the block transfer (cycle stealing); CPU gets one interrupt at the end |
+| 21 | b | The DMA controller moves the whole block between device and memory (cycle stealing) and interrupts the CPU once at the end. One interrupt per byte is plain interrupt-driven I/O |
 | 22 | c | Polling = busy waiting: CPU loops reading the status register |
 | 23 | d | The interrupt number indexes the interrupt vector table, which holds ISR addresses |
-| 24 | a | System call = controlled entry into the kernel (trap) to request OS services |
+| 24 | a | A system call is a controlled entry into the kernel (trap, user → kernel mode) to request an OS service. d describes a hardware interrupt |
 | 25 | b | open (source and destination) → read from source → write to destination → close. You must open before reading |
 | 26 | d | `printf()` is a stdio library function that eventually calls the `write()` system call |
 | 27 | c | Disabling interrupts, setting the timer, I/O and MMU changes are privileged. Reading the clock and issuing a trap are allowed in user mode |
-| 28 | a | Tightly coupled = shared memory, common bus/clock, single OS (SMP, multicore) |
+| 28 | a | Tightly coupled = shared memory, common bus/clock, single OS (SMP, multicore). Private memory + network = loosely coupled |
 | 29 | c | Own memory + message passing over a network = loosely coupled (distributed systems, clusters) |
 | 30 | b | Print jobs are spooled to disk and fed to the printer one by one |
 
