@@ -33,16 +33,16 @@
 - d) Open/Closed
 
 **6.** Which change best fixes the problem in the previous question?
-- a) Make `ReportService` extend `OracleConnection`
-- b) Make `OracleConnection` a Singleton
-- c) Make `ReportService` depend on a `DbConnection` interface received through its constructor
-- d) Copy the Oracle code into `ReportService`
+- a) Extend `OracleConnection`
+- b) Make Oracle a Singleton
+- c) Inject a `DbConnection` interface
+- d) Copy the Oracle code in
 
 **7.** The Open/Closed Principle says software entities should be:
-- a) Open for modification, closed for extension
-- b) Open for extension, closed for modification
-- c) Open to all packages, closed to subclasses
-- d) Public by default and private when finished
+- a) Open to modification, closed to extension
+- b) Open to extension, closed to modification
+- c) Open to packages, closed to subclasses
+- d) Public at first, private when done
 
 **8.** The Liskov Substitution Principle is named after:
 - a) Barbara Liskov
@@ -83,7 +83,7 @@
 **14.** In Spring, the framework creates objects and supplies their dependencies, instead of the classes creating them. This idea is called:
 - a) Inversion of Control
 - b) Open/Closed
-- c) Encapsulation
+- c) Dependency Inversion
 - d) Late binding
 
 **15.** How many design patterns are described in the Gang of Four (GoF) book?
@@ -108,7 +108,7 @@
 - a) Proxy
 - b) Template Method
 - c) Composite
-- d) Prototype
+- d) Abstract Factory
 
 **19.** What stops other classes from creating a Singleton object with `new`?
 - a) A `final` class
@@ -117,16 +117,16 @@
 - d) A private constructor
 
 **20.** In double-checked-locking Singleton code, why is the instance field declared `volatile`?
-- a) So that another thread never sees a partly constructed object through the field
-- b) So that the object is garbage collected sooner
-- c) To make the constructor private
-- d) So that the class cannot be subclassed
+- a) No half-built object is seen
+- b) Faster garbage collection
+- c) Makes the constructor private
+- d) Prevents subclassing
 
 **21.** Which Singleton implementation is safe against both reflection and serialization attacks?
-- a) Lazy initialization without synchronization
-- b) An `enum` with a single constant
-- c) Eager initialization in a static field
-- d) A synchronized `getInstance()` method
+- a) Unsynchronized lazy init
+- b) Single-constant `enum`
+- c) Eager static field
+- d) Synchronized `getInstance()`
 
 **22.** `new BufferedReader(new FileReader("ledger.txt"))` adds buffering by wrapping one reader in another. Which pattern is this?
 - a) Adapter
@@ -162,7 +162,7 @@
 - a) Builder
 - b) Prototype
 - c) Abstract Factory
-- d) Adapter
+- d) Factory Method
 
 **28.** An object stands in front of the real `AccountService`, checks the user's role, and only then forwards each call. Which pattern is this?
 - a) Decorator
@@ -230,7 +230,7 @@
 | 3 | c | A subclass must work wherever its parent is expected |
 | 4 | d | Clients shouldn't be forced to implement methods they don't use |
 | 5 | b | High-level `ReportService` depends directly on a low-level concrete class |
-| 6 | c | Depend on an abstraction and inject it (dependency injection) |
+| 6 | c | Depend on an abstraction (a `DbConnection` interface) and inject it through the constructor (dependency injection) |
 | 7 | b | Bertrand Meyer's wording |
 | 8 | a | Barbara Liskov, 1987. SOLID was collected by Robert C. Martin |
 | 9 | d | Related things together (cohesion), few dependencies between modules (coupling) |
@@ -238,11 +238,11 @@
 | 11 | a | Coincidental: parts grouped for no reason. Functional is the best |
 | 12 | b | Each piece of knowledge in one place |
 | 13 | c | Talk only to immediate friends; avoid long call chains |
-| 14 | a | IoC: the framework controls creation and calls your code |
+| 14 | a | IoC: the framework controls object creation and supplies dependencies (done through dependency injection). Dependency Inversion is the design principle of depending on abstractions, not the container doing the wiring |
 | 15 | d | 5 creational + 7 structural + 11 behavioural |
 | 16 | c | Creational: Singleton, Factory Method, Abstract Factory, Builder, Prototype |
 | 17 | a | Structural: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy |
-| 18 | b | Proxy and Composite are structural; Prototype is creational |
+| 18 | b | Template Method is behavioural. Proxy and Composite are structural; Abstract Factory is creational |
 | 19 | d | Private constructor + static instance + static `getInstance()` |
 | 20 | a | Without volatile, instruction reordering can publish the reference before the constructor finishes |
 | 21 | b | The JVM guarantees one instance per enum constant, even through reflection and deserialization |
@@ -251,7 +251,7 @@
 | 24 | b | One simple entry point to a complex subsystem |
 | 25 | d | One-to-many notification (publish–subscribe) |
 | 26 | a | Interchangeable algorithms chosen at run time |
-| 27 | c | A family of related products from one factory |
+| 27 | c | Abstract Factory creates a whole family of related products (button, text box, dialog per theme). Factory Method creates one product, with subclasses deciding which |
 | 28 | d | Controls access to the real object (protection proxy) |
 | 29 | b | Passed along a chain of handlers until one handles it |
 | 30 | a | A request as an object, which enables undo, queueing and logging |
