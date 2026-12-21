@@ -23,8 +23,8 @@
 **4.** In priority scheduling, a low-priority process may wait indefinitely because higher-priority processes keep arriving. This problem and its usual solution are:
 - a) Deadlock; Banker's algorithm
 - b) Starvation; aging
-- c) Thrashing; working-set model
-- d) Convoy effect; round robin
+- c) Starvation; priority inheritance
+- d) Priority inversion; aging
 
 **5.** Which scheduling algorithm is always non-preemptive?
 - a) Round robin
@@ -85,10 +85,10 @@
 - d) Round robin
 
 **12.** In CPU scheduling, the "response time" of a process is:
-- a) The total time from arrival to completion
-- b) The total time spent waiting in the ready queue
-- c) The time from arrival until the process first gets the CPU
-- d) The number of processes completed per unit time
+- a) Arrival to completion
+- b) Time in the ready queue
+- c) Arrival to first run
+- d) Completions per unit time
 
 **13.** Several processes access and update shared data concurrently, and the final result depends on the order in which they run. This is called a:
 - a) Deadlock
@@ -100,7 +100,7 @@
 - a) Mutual exclusion
 - b) Progress
 - c) Bounded waiting
-- d) Processes must execute at known relative speeds
+- d) Known process speeds
 
 **15.** A counting semaphore is initialised to 10. Then 6 `wait()` (P) operations and 4 `signal()` (V) operations are performed. What is its final value?
 - a) 8
@@ -115,10 +115,10 @@
 - d) mutex = N, empty = 1, full = 0
 
 **17.** The key difference between a mutex and a binary semaphore is:
-- a) A mutex has ownership: only the thread that locked it should unlock it
-- b) A mutex can hold any non-negative integer value
-- c) A binary semaphore can be used by only one process in its lifetime
-- d) A mutex never makes a thread wait
+- a) Mutex has an owner
+- b) Mutex counts above 1
+- c) Semaphore is single-use
+- d) Mutex never blocks
 
 **18.** A lock in which a waiting thread loops continuously, checking whether the lock has become free, is a:
 - a) Monitor
@@ -182,22 +182,22 @@
 | P1 | 4 | 2 |
 | P2 | 6 | 3 |
 
-- a) The state is unsafe
-- b) The state is safe, and P0 must run first
-- c) The state is safe, and P2 must run first
-- d) The state is safe, and P1 must run first
+- a) Unsafe
+- b) Safe; P0 runs first
+- c) Safe; P2 runs first
+- d) Safe; P1 runs first
 
 **28.** In a resource-allocation graph where every resource type has exactly one instance, a cycle means:
-- a) A deadlock exists
-- b) A deadlock may or may not exist
-- c) There is no deadlock
-- d) The system is in a safe state
+- a) Deadlock exists
+- b) Deadlock possible
+- c) No deadlock
+- d) Safe state
 
 **29.** If a system is in an unsafe state (in the Banker's sense), then:
-- a) It is already deadlocked
-- b) Deadlock will certainly occur
-- c) No deadlock can occur
-- d) Deadlock may occur but is not certain
+- a) Already deadlocked
+- b) Deadlock is certain
+- c) Deadlock is impossible
+- d) Deadlock is possible
 
 **30.** Ignoring deadlocks because they are rare — the approach taken by most general-purpose OSes such as Linux and Windows — is called the:
 - a) Ostrich algorithm
@@ -221,7 +221,7 @@
 | 1 | c | SJF is provably optimal for average waiting time (preemptive form: SRTF) |
 | 2 | b | Gantt P1 0–10, P2 10–14, P3 14–16. WT = 0 + 10 + 14 = 24 → 24/3 = 8. (13.33 is the average turnaround) |
 | 3 | a | Order P3 0–2, P2 2–6, P1 6–16. WT = 0 + 2 + 6 = 8 → 8/3 = 2.67. (8 is the average turnaround) |
-| 4 | b | Indefinite blocking = starvation; aging gradually raises the priority of waiting processes |
+| 4 | b | Indefinite blocking = starvation; aging gradually raises the priority of waiting processes. Priority inheritance is the fix for priority inversion, a different problem |
 | 5 | c | FCFS never takes the CPU away from a running process. RR, SRTF, preemptive priority all preempt |
 | 6 | d | P1 0–1, P2 1–2, P3 2–3, P2 3–5, P4 5–7, P1 7–12. WT = CT − AT − BT: P1 12−0−6 = 6, P2 5−1−3 = 1, P3 3−2−1 = 0, P4 7−4−2 = 1 → 8/4 = 2. (3.75 = non-preemptive SJF, 4.5 = FCFS, 5 = SRTF average turnaround) |
 | 7 | b | With a huge quantum each process runs to completion in arrival order = FCFS |
@@ -234,7 +234,7 @@
 | 14 | d | Silberschatz: the three requirements are mutual exclusion, progress, bounded waiting, with **no** assumption about relative speeds |
 | 15 | a | 10 − 6 + 4 = 8 |
 | 16 | b | mutex = 1 (buffer free), empty = N (all slots empty), full = 0 (no items yet) |
-| 17 | a | Mutex is owned by the locking thread; a semaphore can be signalled by any thread |
+| 17 | a | A mutex is owned by the thread that locked it, so only that thread should unlock it; a semaphore can be signalled by any thread. Both can block, and a mutex is only 0/1 |
 | 18 | b | Spinlock = busy waiting; useful only for very short waits on multiprocessors |
 | 19 | c | P (proberen, test) = wait/down; V (verhogen, increment) = signal/up |
 | 20 | b | Peterson's algorithm (flag[2] + turn) handles exactly two processes |
