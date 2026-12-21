@@ -225,7 +225,9 @@ function readState(set){
     return {answers:saved.answers,order:saved.order,round:saved.round==='missed'?'missed':'all',shuffled:!!saved.shuffled};
   // NOTE: 'ans:<set>' holds unsubmitted answers from the older submit-to-score version of this page
   const legacyAnswers=storage.read('ans:'+set.id,null);
-  return {answers:Array.isArray(legacyAnswers)&&legacyAnswers.length===total?legacyAnswers:Array(total).fill(UNANSWERED),order:naturalOrder(total),round:'all',shuffled:false};
+  // New sets start shuffled: the markdown files group questions by topic, so file order gives the topic away.
+  const legacy=Array.isArray(legacyAnswers)&&legacyAnswers.length===total;
+  return {answers:legacy?legacyAnswers:Array(total).fill(UNANSWERED),order:legacy?naturalOrder(total):shuffle(naturalOrder(total)),round:'all',shuffled:!legacy};
 }
 const saveState=()=>storage.write('state:'+activeSet.id,state);
 const readHistory=set=>storage.read('hist:'+set.id,[]);
