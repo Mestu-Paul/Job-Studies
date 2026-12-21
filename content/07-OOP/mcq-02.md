@@ -9,10 +9,10 @@
 - d) Link time
 
 **2.** Which pair of Java methods (in one class) is a **valid** overload?
-- a) `int get(int a)` and `double get(int b)`
+- a) `int get(int a)` and `double get(int a)`
 - b) `void f(int x)` and `void f(int y)`
 - c) `void pay(int a, String b)` and `void pay(String b, int a)`
-- d) `public void f()` and `private void f()`
+- d) `public void pay(int a, String b)` and `private void pay(int a, String b)`
 
 **3.** What is the output?
 
@@ -48,15 +48,15 @@ public static void main(String[] args) {
 
 **5.** Which is an example of **compile-time** polymorphism?
 - a) Method overriding
-- b) A virtual function called through a base pointer
+- b) Virtual function call
 - c) Operator overloading
-- d) Dynamic method dispatch
+- d) Dynamic dispatch
 
 **6.** Which statement about Java is TRUE?
-- a) Java supports user-defined operator overloading with `operator+`
-- b) Java supports operator overloading through annotations
-- c) Java has no user-defined operator overloading; `+` for String concatenation is built in
-- d) Java allows overloading only the `==` operator
+- a) User-defined `operator+`
+- b) Overloading via annotations
+- c) No user-defined overloading
+- d) Only `==` can be overloaded
 
 **7.** Generics in Java and templates in C++ are examples of which kind of polymorphism?
 - a) Ad hoc
@@ -65,10 +65,10 @@ public static void main(String[] args) {
 - d) Parametric
 
 **8.** Which call is bound at **compile time** in Java?
-- a) `acc.interest()`, where `interest()` is overridden in the object's class
-- b) A call to a `static` method
-- c) A call to an interface method through an interface reference
-- d) A call to a default method that the object's class overrides
+- a) An overridden instance method
+- b) A `static` method
+- c) An interface method
+- d) An overridden default method
 
 **9.** Method overriding is an example of:
 - a) Run-time polymorphism
@@ -99,7 +99,7 @@ System.out.println(b.rate());
 - a) `private Number amount() throws IOException`
 - b) `public Integer amount() throws FileNotFoundException`
 - c) `protected Number amount() throws Exception`
-- d) `protected Object amount() throws IOException`
+- d) `public Object amount() throws FileNotFoundException`
 
 **12.** What is the output?
 
@@ -147,9 +147,9 @@ Account a = new Savings();
 a.addInterest();
 ```
 
-- a) `addInterest()` runs normally
-- b) ClassCastException at run time
-- c) Compile error: `addInterest()` is not found in `Account`
+- a) Runs normally
+- b) ClassCastException
+- c) Compile error
 - d) NullPointerException
 
 **15.** What happens? (`Savings extends Account`)
@@ -160,9 +160,9 @@ Savings s = (Savings) a;
 ```
 
 - a) Compile error
-- b) It works; `s` refers to a `Savings` object
+- b) Works fine
 - c) NullPointerException
-- d) It compiles, but throws ClassCastException at run time
+- d) ClassCastException
 
 **16.** What is the output of `new Child();`?
 
@@ -189,16 +189,16 @@ class Child extends Parent {
 - d) A final method
 
 **18.** A covariant return type means:
-- a) The overriding method may return a subtype of the parent method's return type
-- b) The overloaded methods may differ only in return type
-- c) The method returns `void` in both classes
-- d) A method may return any type it likes
+- a) Override returns a subtype
+- b) Overloads differ by return only
+- c) Both return `void`
+- d) Any return type is allowed
 
 **19.** What is the main purpose of the `@Override` annotation?
-- a) It makes a method run faster
-- b) It makes the compiler report an error if the method does not actually override a parent method
-- c) It makes the method final
-- d) It is required, otherwise overriding does not happen
+- a) Faster method calls
+- b) Compile-time override check
+- c) Makes the method final
+- d) Required to override
 
 **20.** What is the output?
 
@@ -225,26 +225,26 @@ p->g();
 - d) Aa
 
 **21.** A C++ class becomes an abstract class when:
-- a) It has at least one pure virtual function
-- b) It has a private constructor
-- c) It has a virtual destructor
-- d) It is declared with the keyword `abstract`
+- a) One pure virtual function
+- b) A private constructor
+- c) A virtual destructor
+- d) The `abstract` keyword
 
 **22.** Which of these **cannot** be virtual in C++?
 - a) A destructor
-- b) A const member function
+- b) A const function
 - c) A constructor
-- d) A member function that returns `void`
+- d) A void function
 
 **23.** `Base* p = new Derived(); delete p;` where `Base` has a **non-virtual** destructor. What is the result?
-- a) Both destructors run, Derived first
+- a) Both run, Derived first
 - b) Compile error
-- c) Only Derived's destructor runs
-- d) Undefined behaviour; typically only Base's destructor runs and Derived's resources leak
+- c) Only Derived's runs
+- d) Undefined; Derived leaks
 
 **24.** In a typical C++ implementation, the hidden **vptr** is stored:
 - a) Once per class
-- b) Once per object of a class that has virtual functions
+- b) Once per object
 - c) Once per virtual function
 - d) Once per program
 
@@ -274,10 +274,10 @@ int main() {
 - d) ShapeCircle
 
 **26.** In C++, `dynamic_cast<Derived*>(basePtr)` fails because the object is not a `Derived`. What does it return?
-- a) It throws `std::bad_cast`
-- b) The original pointer, unchanged
+- a) Throws `std::bad_cast`
+- b) The original pointer
 - c) `nullptr`
-- d) It does not compile
+- d) Compile error
 
 **27.** Which C++11 specifier makes the compiler check that a member function really overrides a base-class virtual function?
 - a) `virtual`
@@ -286,10 +286,10 @@ int main() {
 - d) `override`
 
 **28.** Which statement about a Java abstract class is TRUE?
-- a) It cannot have a constructor
-- b) It can have a constructor, which subclasses call through `super(...)`
-- c) All of its methods must be abstract
-- d) It can be instantiated with `new` if it has no abstract methods
+- a) It can't have a constructor
+- b) It can have a constructor
+- c) All methods must be abstract
+- d) `new` works if none are abstract
 
 **29.** What happens when this code is compiled?
 
@@ -302,16 +302,16 @@ class Test implements Limits {
 }
 ```
 
-- a) It compiles; `MAX` becomes 200
-- b) It compiles, but throws an exception when `change()` runs
-- c) Compile error: cannot assign a value to final variable `MAX`
-- d) It compiles; only `Test`'s copy of `MAX` changes
+- a) Compiles; `MAX` becomes 200
+- b) Runtime exception
+- c) Compile error
+- d) Only `Test`'s copy changes
 
 **30.** Java 8 added which kinds of methods to interfaces?
-- a) `default` and `static` methods
-- b) `private` and `protected` methods
-- c) Constructors and instance fields
-- d) `final` and `synchronized` methods
+- a) `default` and `static`
+- b) `private` and `protected`
+- c) Constructors and fields
+- d) `final` and `synchronized`
 
 **31.** A Java class can extend ____ abstract class(es) and implement ____ interface(s).
 - a) many; one
@@ -345,10 +345,10 @@ interface B { default void hello() { System.out.println("B"); } }
 class C implements A, B { }
 ```
 
-- a) Compile error: `C` must override `hello()`
-- b) It compiles; `new C().hello()` prints A
-- c) It compiles; `new C().hello()` prints B
-- d) It compiles; `new C().hello()` prints AB
+- a) Compile error
+- b) Prints A
+- c) Prints B
+- d) Prints AB
 
 ---
 
@@ -373,11 +373,11 @@ class C implements A, B { }
 | 8 | b | Static, private and final methods (and fields) are bound at compile time |
 | 9 | a | Overriding is resolved by the object's type at run time |
 | 10 | b | Dynamic dispatch: the object is an SBank |
-| 11 | b | Wider access, covariant return (Integer is a Number), narrower checked exception. (a) narrows access, (c) broader exception, (d) Object is not a subtype of Number |
+| 11 | b | Wider access, covariant return (Integer is a Number), narrower checked exception. (a) narrows access, (c) throws a broader exception, (d) Object is not a subtype of Number |
 | 12 | d | Static method → reference type (P); instance method → object type (C) |
 | 13 | a | Fields use the reference type: P's v is 1; after the cast, C's v is 2 |
-| 14 | c | Only methods declared in the reference type can be called |
-| 15 | d | The cast compiles (Savings is a subtype), but the object is only an Account |
+| 14 | c | Only methods declared in the reference type (Account) can be called, so the compiler rejects `addInterest()` |
+| 15 | d | The cast compiles (Savings is a subtype), but the object is only an Account, so it throws ClassCastException at run time |
 | 16 | c | Parent's constructor calls Child's `show()` before Child's field initializer runs, so `name` is still null |
 | 17 | d | final methods cannot be overridden (static/private are hidden, not overridden) |
 | 18 | a | Java 5+: the override may return a subtype |
@@ -385,18 +385,18 @@ class C implements A, B { }
 | 20 | b | `f` is not virtual → pointer type (A); `g` is virtual → object type (b) |
 | 21 | a | C++ has no `abstract` keyword; one pure virtual function (`= 0`) is enough |
 | 22 | c | The vptr is set by the constructor, so a constructor can't be virtual |
-| 23 | d | Without a virtual destructor, deleting via a base pointer is undefined behaviour |
-| 24 | b | vtable is per class; vptr is per object |
+| 23 | d | Without a virtual destructor, deleting via a base pointer is undefined behaviour; typically only Base's destructor runs and Derived's resources leak |
+| 24 | b | The vtable is per class; the vptr is per object (of a class that has virtual functions) |
 | 25 | a | Pass-by-value copies only the Shape part (object slicing), so `Shape::draw` runs |
 | 26 | c | Pointer cast → nullptr; reference cast → throws `std::bad_cast` |
 | 27 | d | `override` checks; `final` stops further overriding |
 | 28 | b | Abstract classes have constructors; they run as part of building the subclass object |
-| 29 | c | Interface fields are `public static final` |
+| 29 | c | Interface fields are `public static final`, so assigning to `MAX` is a compile error |
 | 30 | a | Java 8: default and static; Java 9: private |
 | 31 | d | Single class inheritance, multiple interfaces |
 | 32 | b | final forbids subclassing, abstract needs it: contradictory |
 | 33 | c | `run()` is its only abstract method; the others are marker interfaces |
 | 34 | d | Marker (tagging) interface: Serializable, Cloneable, Remote |
-| 35 | a | Two unrelated defaults clash; C must override and may call `A.super.hello()` |
+| 35 | a | Two unrelated defaults clash, so it does not compile until C overrides `hello()` (it may call `A.super.hello()`) |
 
 </details>
