@@ -20,16 +20,19 @@ Claude Code-এর conversation-এর summary। অন্য PC থেকে �
 | Folder | কী আছে |
 |---|---|
 | `Study-Plan/` | Govt IT job-এর জন্য, কোনো একটা exam ধরে না: `01` exam pattern ও syllabus (application-এর তালিকা সহ), `02` 12 সপ্তাহের plan, `03` book list, `04` topic-wise syllabus |
-| `content/` | নতুন format-এর topic folder: `README.md` (progress checklist), `notes/NN-<topic>.md` (একটা note-এ একটাই topic), `mcq-NN.md`, `written-NN.md`। এখন পর্যন্ত শুধু `04-Operating-System-Linux` |
+| `content/` | নতুন format-এর topic folder: `README.md` (progress checklist), `notes/NN-<topic>.md` (একটা note-এ একটাই topic), `mcq-NN.md`, `written-NN.md`। Topics so far: `04-Operating-System-Linux`, `07-OOP` (each with `interactive/mcq-quiz.html`) |
 | `BB-AD-ICT-2026/` | পুরনো format-এর বাকি topic folder (`notes.md` + `mcq-NN.md`), `00-Plan-and-Exam-Pattern.md`, `98-Question-Bank/` (exam-এর প্রশ্ন, `raw/batch-NN.md` + `unique-questions.md`), `99-Mock-Tests/` (৪টা mock, `.md` + `.pdf`) |
 | `chat-summaries/` | এই file আর প্রতিটা session-এর summary |
 
 এখন পর্যন্ত শুধু OS topic-টা `content/`-এ সরানো হয়েছে (commit `d9ca02e`, 13 Dec 2026)। বাকি topic-গুলোও এভাবে সরানো হবে কিনা, সেটা ঠিক হয়নি, user-কে জিজ্ঞেস করুন। কোনো topic সরালে `BB-AD-ICT-2026/00-Plan-and-Exam-Pattern.md` আর `Study-Plan/04-Topic-Wise-Syllabus.md`-এর link-ও ঠিক করতে হবে।
 
+**Update 21 Dec 2026:** OOP is now in `content/07-OOP` (20 notes, 5 MCQ sets, written-01); C and Python basics stay in `BB-AD-ICT-2026/07-Programming-OOP/notes.md`. The user asked for OOP with less detail than OS, but every syllabus term kept.
+
 `d9ca02e` এই PC-র কোনো session-এ হয়নি, তাই তার summary এখানে নেই। সেই session-এর summary থাকলে এখানে যোগ করুন।
 
 ## Sessions
 
+- [2026-12-21 — OOP topic content](2026-12-21-oop-content.md)
 - [2026-12-16 — Completing the OS notes](2026-12-16-os-notes-completion.md)
 - [2026-12-12 — Exam question bank & mock overlap](2026-12-12-exam-question-bank.md)
 - [2026-12-09 — Mock test PDF](2026-12-09-mock-test-pdfs.md)
