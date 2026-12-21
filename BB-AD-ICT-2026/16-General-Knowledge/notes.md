@@ -1,6 +1,6 @@
 # General Knowledge — Notes
 
-Current affairs (2025–26) aren't covered here — revise them from a current source such as the site's Non-Technical section or a recent monthly digest.
+Current affairs (2025–26) aren't covered here. For trusted sources and the daily log, see [`current-affairs/`](current-affairs/README.md).
 
 ## What recent exams ask
 
