@@ -4,7 +4,7 @@
 
 **1.** The Java compiler `javac` translates `.java` source files into:
 - a) Native machine code
-- b) Bytecode (`.class` files)
+- b) Bytecode
 - c) Assembly language
 - d) C source code
 
@@ -15,22 +15,22 @@
 - d) A `.class` file
 
 **3.** Which statement is TRUE?
-- a) JRE = JDK + development tools
-- b) JVM = JRE + class libraries
+- a) JRE = JDK + tools
+- b) JVM = JRE + libraries
 - c) JDK = JVM only
-- d) JDK = JRE + development tools such as `javac`
+- d) JDK = JRE + tools
 
 **4.** What does the JIT compiler in the JVM do?
-- a) Compiles frequently executed bytecode into native machine code at run time
-- b) Converts `.java` files into `.class` files
-- c) Removes unused objects from the heap
-- d) Checks bytecode for security violations
+- a) Compiles hot bytecode to native
+- b) Compiles `.java` to `.class`
+- c) Collects unused objects
+- d) Verifies bytecode
 
 **5.** Inside a method, `Account a = new Account();` runs. Where are the reference `a` and the object stored?
 - a) Both on the heap
 - b) Both on the stack
-- c) `a` on the stack; the object on the heap
-- d) `a` in the method area; the object on the stack
+- c) `a` on stack, object on heap
+- d) `a` on heap, object on stack
 
 **6.** After these lines, how many objects are eligible for garbage collection?
 
@@ -48,10 +48,10 @@ b = c;
 - d) 3
 
 **7.** What does calling `System.gc()` do?
-- a) Immediately frees all unused objects
-- b) Deletes all objects, used or not
-- c) Throws an error if memory is low
-- d) Only requests garbage collection; the JVM may ignore it
+- a) Frees unused objects now
+- b) Deletes all objects
+- c) Errors if memory is low
+- d) Only a request
 
 **8.** Which garbage collector is the **default** since Java 9?
 - a) Serial
@@ -120,9 +120,9 @@ System.out.println((x == y) + " " + (p == q));
 
 **15.** A class overrides `equals()` but not `hashCode()`. Two objects are equal by `equals()`. What is the likely result when both are added to a `HashSet`?
 - a) Compile error
-- b) The set may keep both, because they land in different buckets
-- c) The second `add` throws an exception
-- d) The set always keeps exactly one
+- b) Both may be kept
+- c) Second `add` throws
+- d) Exactly one is kept
 
 **16.** What is the output?
 
@@ -144,8 +144,8 @@ System.out.println(data[0] + " " + num);
 - d) 1 99
 
 **17.** A class `Loan` does not override `toString()`. What does `System.out.println(new Loan());` print?
-- a) The values of all its fields
-- b) Something like `Loan@1b6d3586` (class name @ hash code in hex)
+- a) All field values
+- b) `Loan@1b6d3586`-style text
 - c) An empty line
 - d) Compile error
 
@@ -201,10 +201,10 @@ System.out.println(set.size());
 - d) Hashtable
 
 **24.** Which is TRUE about `HashMap`?
-- a) It allows no null keys and no null values
-- b) It is synchronized
-- c) It allows one null key and any number of null values
-- d) It keeps keys in insertion order
+- a) No null key, one null value
+- b) One null key, no null values
+- c) One null key, many null values
+- d) Many null keys and values
 
 **25.** What is the output?
 
@@ -249,16 +249,16 @@ System.out.println(pq.poll() + " " + pq.poll());
 - d) 20 10
 
 **29.** What happens when a program calls `t.run()` instead of `t.start()` on a `Thread` object?
-- a) A new thread is created and `run()` executes in it
+- a) Runs in a new thread
 - b) Compile error
 - c) IllegalThreadStateException
-- d) `run()` executes in the current thread; no new thread is created
+- d) Runs in the current thread
 
 **30.** Why is implementing `Runnable` usually preferred to extending `Thread`?
-- a) Runnable threads run faster
-- b) Java has single class inheritance, so the class can still extend another class
-- c) Only Runnable threads can be synchronized
-- d) Extending Thread is deprecated
+- a) Runnable threads are faster
+- b) The class can still extend another
+- c) Only Runnable can synchronize
+- d) Thread is deprecated
 
 **31.** `start()` is called twice on the same `Thread` object. What happens?
 - a) IllegalThreadStateException
@@ -267,10 +267,10 @@ System.out.println(pq.poll() + " " + pq.poll());
 - d) Compile error
 
 **32.** Which statement is TRUE?
-- a) `sleep()` releases the lock the thread holds
-- b) `wait()` is a method of the `Thread` class
-- c) `wait()` releases the lock and must be called inside a synchronized block or method
-- d) `sleep()` must be called inside a synchronized block
+- a) `sleep()` releases the lock
+- b) `wait()` belongs to Thread
+- c) `wait()` releases the lock
+- d) `sleep()` needs synchronized
 
 **33.** A thread is waiting to enter a `synchronized` method whose lock another thread holds. Its state is:
 - a) WAITING
@@ -279,16 +279,16 @@ System.out.println(pq.poll() + " " + pq.poll());
 - d) NEW
 
 **34.** Declaring a shared counter `volatile` guarantees:
-- a) That `count++` is atomic
-- b) That only one thread can access it
-- c) Nothing; volatile is ignored by the JVM
-- d) That a write by one thread is visible to other threads, but not that `count++` is atomic
+- a) `count++` becomes atomic
+- b) One thread at a time
+- c) Nothing; the JVM ignores it
+- d) Visibility, not atomicity
 
 **35.** How does `Callable` differ from `Runnable`?
-- a) `Callable` cannot be run in a thread pool
-- b) `Runnable.run()` returns a value
-- c) `Callable.call()` returns a value and can throw checked exceptions
-- d) There is no difference
+- a) Callable can't use a pool
+- b) `run()` returns a value
+- c) `call()` returns a value
+- d) No difference
 
 ---
 
@@ -317,16 +317,16 @@ System.out.println(pq.poll() + " " + pq.poll());
 | 12 | c | StringBuffer is synchronized; StringBuilder is not; String is immutable |
 | 13 | a | Integers −128 to 127 are cached; 200 creates two objects |
 | 14 | d | One pooled literal plus one heap object |
-| 15 | b | Equal objects must have equal hash codes; otherwise HashSet uses different buckets |
+| 15 | b | Equal objects must have equal hash codes; otherwise HashSet puts them in different buckets and may keep both |
 | 16 | c | The array is changed through the copied reference; the int copy doesn't affect `num` |
-| 17 | b | Default `toString()` = `getClass().getName() + "@" + Integer.toHexString(hashCode())` |
+| 17 | b | Default `toString()` = class name + "@" + hash code in hex, e.g. `Loan@1b6d3586` |
 | 18 | a | Unboxing null calls `amount.intValue()` on null |
 | 19 | d | `sleep()` is a static method of Thread |
 | 20 | c | Map is a separate hierarchy of key–value pairs |
 | 21 | a | Array-backed: O(1) get |
 | 22 | d | Sets ignore duplicates |
 | 23 | b | TreeMap is a red-black tree sorted by key |
-| 24 | c | Not synchronized, no order |
+| 24 | c | HashMap allows one null key and any number of null values; it is not synchronized and keeps no order. Hashtable allows no nulls |
 | 25 | d | A second `put` with the same key replaces the value |
 | 26 | a | Fail-fast iterators detect the change. (Removing the second-to-last element is a known exception: the loop ends first) |
 | 27 | c | Comparable gives one natural order via `compareTo` inside the class |
@@ -334,9 +334,9 @@ System.out.println(pq.poll() + " " + pq.poll());
 | 29 | d | `run()` is then an ordinary method call |
 | 30 | b | Extending Thread uses up the only parent class |
 | 31 | a | A thread can be started only once |
-| 32 | c | `wait` is in Object, releases the lock; `sleep` keeps it |
+| 32 | c | `wait()` is in Object, releases the lock and must be called inside synchronized code; `sleep()` is in Thread and keeps the lock |
 | 33 | b | BLOCKED = waiting for a monitor lock |
 | 34 | d | Visibility only; use AtomicInteger or synchronized for atomic updates |
-| 35 | c | `call()` returns V and declares `throws Exception` |
+| 35 | c | `Callable.call()` returns a value and can throw checked exceptions; `Runnable.run()` returns void |
 
 </details>
