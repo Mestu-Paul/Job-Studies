@@ -192,7 +192,7 @@ Page  Frame
 **29.** A group of independent servers, each with its own memory and operating system, cooperating by passing messages over a LAN, forms a:
 - a) Tightly coupled system
 - b) Symmetric multiprocessor
-- c) Loosely coupled (distributed) system
+- c) Loosely coupled system
 - d) Multicore processor
 
 **30.** Spooling, where output is queued on disk until a slow device is ready, is most commonly used for:
