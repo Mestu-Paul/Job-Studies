@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TOPIC__ MCQ practice</title>
-<meta name="claude:search" content="An interactive multiple-choice practice page. Pick a question set and answer one question at a time or all on one page; every answer is checked the moment it is picked, showing the correct option and its explanation. A live score with 0.25 negative marking, a question map, retry of missed questions, shuffle and keyboard shortcuts. Progress and past scores are remembered in the browser.">
+<meta name="claude:search" content="An interactive multiple-choice practice page. Pick a question set and scroll through its questions; every answer is checked the moment it is picked, showing the correct option and its explanation. A live score with 0.25 negative marking, a question map, retry of missed questions and shuffle. Progress and past scores are remembered in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -49,14 +49,12 @@ p{margin:0 0 10px}
 .track{display:flex;gap:2px;height:7px;margin-bottom:10px}
 .track i{flex:1;background:var(--line)}
 .track .ok{background:var(--ok)}.track .bad{background:var(--red)}.track .skip{background:var(--skip)}
-.track .current{box-shadow:0 0 0 2px var(--ink);position:relative}
 
 .play{padding-top:24px;padding-bottom:64px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:clamp(24px,3.4vw,48px);align-items:start}
 @media(max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}}
 .main-head{display:grid;gap:12px;margin-bottom:20px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg{display:inline-flex}.seg .tool+.tool{border-left:0}
 .tool{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:6px 13px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
 .tool:hover:not(:disabled){background:var(--soft)}
 .tool[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
@@ -66,9 +64,8 @@ p{margin:0 0 10px}
 .notice[hidden]{display:none}
 .link{font:inherit;font-weight:700;background:none;border:0;padding:4px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
-.card{border-top:6px solid var(--ink);padding-top:18px}
+.card{border-top:6px solid var(--ink);padding-top:18px;margin-bottom:40px}
 .card:focus{outline:none}
-.list .card{margin-bottom:40px}
 .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .qnum{font-size:clamp(22px,2.6vw,28px);line-height:1.1}
 .qpos{font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -102,14 +99,12 @@ th{background:var(--soft)}
 .feedback.ok .verdict{color:var(--ok)}.feedback.bad .verdict{color:var(--red)}.feedback.skip .verdict{color:var(--skip)}
 .why{font-size:15.5px}
 @keyframes rise{from{opacity:0;transform:translateY(4px)}}
-.card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
-.card-foot .spacer{flex:1}
-@media(max-width:600px){.card-foot .spacer{display:none}.card-foot [data-reveal]{order:-1;flex-basis:100%}.card-foot [data-step]{flex:1}}
+.card-foot{margin-top:8px}
 .btn{font:inherit;font-weight:700;min-height:46px;padding:8px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer;border-radius:0}
 .btn.alt{background:var(--bg);color:var(--ink)}
 .btn.alt:hover:not(:disabled){background:var(--soft)}
-.btn.quiet{background:none;border-color:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding-left:10px;padding-right:10px}
-.btn:disabled{opacity:.35;cursor:default}
+.btn.quiet{min-height:40px;background:none;border-color:transparent;color:var(--grey);text-decoration:underline;text-underline-offset:3px;padding-left:0;padding-right:10px}
+.btn.quiet:hover{color:var(--ink)}
 
 .summary .big{font-stretch:112%;font-weight:800;font-size:clamp(52px,8vw,84px);line-height:1;font-variant-numeric:tabular-nums}
 .summary .big small{font-size:.45em;color:var(--grey)}
@@ -120,7 +115,7 @@ th{background:var(--soft)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .list-end{padding:16px 0;border-top:6px solid var(--ink)}
 
-.side{position:sticky;top:calc(var(--bar-height,84px) + 20px);display:grid;gap:18px}
+.side{position:sticky;top:calc(var(--bar-height,84px) + 20px)}
 @media(max-width:920px){.side{position:static}}
 .side-title{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin:0 0 8px}
 .navigator{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
@@ -129,14 +124,9 @@ th{background:var(--soft)}
 .cell.ok{background:var(--ok);border-color:var(--ok);color:var(--on-ink)}
 .cell.bad{background:var(--red);border-color:var(--red);color:#fff}
 .cell.skip{background:var(--skip);border-color:var(--skip);color:var(--on-ink)}
-.cell.current{outline:3px solid var(--ink);outline-offset:2px;position:relative;z-index:1}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13px;color:var(--grey)}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
 .legend .ok{background:var(--ok);border-color:var(--ok)}.legend .bad{background:var(--red);border-color:var(--red)}.legend .skip{background:var(--skip);border-color:var(--skip)}
-.keys{font-size:13px;line-height:1.9;color:var(--grey);margin:0}
-.keys[hidden]{display:none}
-@media(hover:none){.keys{display:none}}
-kbd{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;padding:1px 5px}
 @media(prefers-reduced-motion:reduce){.feedback{animation:none}.opt{transition:none}}
 </style>
 </head>
@@ -145,7 +135,7 @@ kbd{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);backgro
 <header class="band top">
 <div class="wrap">
 <h1>__TOPIC__ MCQ practice</h1>
-<p class="lead">Pick an answer and it is checked at once, with the reason. The score takes off <b>0.25 per wrong answer</b>, as in the exam; use <b>Show answer</b> for a question you would leave blank. Progress is saved in this browser.</p>
+<p class="lead">Pick an answer and it is checked at once, with the reason. The score takes off <b>0.25 per wrong answer</b>, as in the exam; <b>Show answer</b> reveals a question you would leave blank. Progress is saved in this browser.</p>
 <div class="sets" id="sets"></div>
 </div>
 </header>
@@ -166,7 +156,6 @@ kbd{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);backgro
     <div class="main-head">
       <h2 id="set-heading"></h2>
       <div class="tools">
-        <div class="seg" role="group" aria-label="View"><button class="tool" data-view="focus">One by one</button><button class="tool" data-view="list">All questions</button></div>
         <button class="tool" data-action="shuffle" id="shuffle">Shuffle</button>
         <button class="tool" data-action="retry" id="retry">Retry missed</button>
         <button class="tool" data-action="restart">Start again</button>
@@ -176,12 +165,9 @@ kbd{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);backgro
     <div id="stage"></div>
   </div>
   <aside class="side" aria-label="Question map">
-    <div>
-      <p class="side-title">Questions</p>
-      <nav class="navigator" id="navigator" aria-label="Jump to question"></nav>
-      <div class="legend"><span><i class="ok"></i>correct</span><span><i class="bad"></i>wrong</span><span><i class="skip"></i>answer shown</span><span><i></i>not answered</span></div>
-    </div>
-    <p class="keys" id="keys">Keys: <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>S</kbd> show answer · <kbd>←</kbd> <kbd>→</kbd> move</p>
+    <p class="side-title">Questions</p>
+    <nav class="navigator" id="navigator" aria-label="Jump to question"></nav>
+    <div class="legend"><span><i class="ok"></i>correct</span><span><i class="bad"></i>wrong</span><span><i class="skip"></i>answer shown</span><span><i></i>not answered</span></div>
   </aside>
 </div>
 </main>
@@ -205,7 +191,6 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const scrollBehavior=()=>reducedMotion.matches?'auto':'smooth';
 
 let activeSet, state, restartTimer;
-let view=storage.read('view','focus')==='list'?'list':'focus';
 
 const setNumber=set=>set.id.replace(/\D/g,'');
 const naturalOrder=length=>Array.from({length},(_,index)=>index);
@@ -230,7 +215,6 @@ const roundTally=()=>tally(activeSet,state.answers,state.order);
 const missedQuestions=()=>naturalOrder(activeSet.qs.length).filter(questionIndex=>['bad','skip'].includes(outcome(questionIndex)));
 const negativeScore=counts=>counts.ok-NEGATIVE_MARK*counts.bad;
 const formatScore=value=>Number.isInteger(value)?String(value):value.toFixed(2);
-const firstOpenPosition=()=>{const position=state.order.findIndex(questionIndex=>outcome(questionIndex)==='open');return position>=0?position:state.order.length;};
 const freshOrder=members=>state.shuffled?shuffle(members):members;
 
 function readState(set){
@@ -238,10 +222,10 @@ function readState(set){
   const isQuestionIndex=index=>Number.isInteger(index)&&index>=0&&index<total;
   const saved=storage.read('state:'+set.id,null);
   if(saved&&Array.isArray(saved.answers)&&saved.answers.length===total&&Array.isArray(saved.order)&&saved.order.length&&saved.order.every(isQuestionIndex))
-    return {answers:saved.answers,order:saved.order,round:saved.round==='missed'?'missed':'all',shuffled:!!saved.shuffled,position:Math.min(Math.max(saved.position|0,0),saved.order.length)};
+    return {answers:saved.answers,order:saved.order,round:saved.round==='missed'?'missed':'all',shuffled:!!saved.shuffled};
   // NOTE: 'ans:<set>' holds unsubmitted answers from the older submit-to-score version of this page
   const legacyAnswers=storage.read('ans:'+set.id,null);
-  return {answers:Array.isArray(legacyAnswers)&&legacyAnswers.length===total?legacyAnswers:Array(total).fill(UNANSWERED),order:naturalOrder(total),round:'all',shuffled:false,position:0};
+  return {answers:Array.isArray(legacyAnswers)&&legacyAnswers.length===total?legacyAnswers:Array(total).fill(UNANSWERED),order:naturalOrder(total),round:'all',shuffled:false};
 }
 const saveState=()=>storage.write('state:'+activeSet.id,state);
 const readHistory=set=>storage.read('hist:'+set.id,[]);
@@ -267,37 +251,26 @@ function drawSets(){
 function drawBar(){
   const counts=roundTally(), total=state.order.length;
   byId('bar-set').innerHTML=`Set ${setNumber(activeSet)}<small>${state.round==='missed'?`retrying ${total} missed`:`${total} questions`}</small>`;
-  byId('bar-stats').innerHTML=`<span><b class="stat-ok">${counts.ok}</b> correct</span><span><b class="stat-bad">${counts.bad}</b> wrong</span>${counts.skip?`<span><b class="stat-skip">${counts.skip}</b> shown</span>`:''}<span class="muted">${counts.open} left</span><span class="score-chip" title="1 mark per correct answer, minus ${NEGATIVE_MARK} per wrong answer">Score ${formatScore(negativeScore(counts))}</span>`;
-  byId('track').innerHTML=state.order.map((questionIndex,position)=>`<i class="${outcome(questionIndex)}${view==='focus'&&position===state.position?' current':''}"></i>`).join('');
+  const remaining=counts.open?`<span class="muted">${counts.open} left</span>`:`<button class="link" data-action="result">See result ↓</button>`;
+  byId('bar-stats').innerHTML=`<span><b class="stat-ok">${counts.ok}</b> correct</span><span><b class="stat-bad">${counts.bad}</b> wrong</span>${counts.skip?`<span><b class="stat-skip">${counts.skip}</b> shown</span>`:''}${remaining}<span class="score-chip" title="1 mark per correct answer, minus ${NEGATIVE_MARK} per wrong answer">Score ${formatScore(negativeScore(counts))}</span>`;
+  byId('track').innerHTML=state.order.map(questionIndex=>`<i class="${outcome(questionIndex)}"></i>`).join('');
 }
 
 function drawNavigator(){
-  byId('navigator').innerHTML=state.order.map((questionIndex,position)=>{
-    const number=activeSet.qs[questionIndex].n, result=outcome(questionIndex), isCurrent=view==='focus'&&position===state.position;
-    return `<button class="cell ${result}${isCurrent?' current':''}" data-position="${position}" aria-label="Question ${number}, ${OUTCOME_LABEL[result]}"${isCurrent?' aria-current="step"':''}>${number}</button>`;
+  byId('navigator').innerHTML=state.order.map(questionIndex=>{
+    const number=activeSet.qs[questionIndex].n, result=outcome(questionIndex);
+    return `<button class="cell ${result}" data-jump="${questionIndex}" aria-label="Question ${number}, ${OUTCOME_LABEL[result]}">${number}</button>`;
   }).join('');
 }
 
 function drawTools(){
   byId('set-heading').textContent=`Set ${setNumber(activeSet)}: ${activeSet.title}`;
-  document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.view===view));
   byId('shuffle').setAttribute('aria-pressed',state.shuffled);
   const missedCount=missedQuestions().length;
   byId('retry').disabled=!missedCount;
   byId('retry').textContent=missedCount?`Retry ${missedCount} missed`:'Retry missed';
   byId('notice').hidden=state.round!=='missed';
   byId('notice').innerHTML=state.round==='missed'?`<span>Retrying the questions you missed.</span><button class="link" data-action="whole">Back to the whole set</button>`:'';
-  byId('keys').hidden=view!=='focus';
-}
-
-function nextPosition(){
-  if(state.position<state.order.length-1)return state.position+1;
-  const otherOpen=state.order.findIndex((questionIndex,position)=>position!==state.position&&outcome(questionIndex)==='open');
-  return otherOpen>=0?otherOpen:state.order.length;
-}
-function nextLabel(){
-  if(state.position<state.order.length-1)return 'Next';
-  return nextPosition()<state.order.length?'Next unanswered':'See result';
 }
 
 function questionHtml(questionIndex,position){
@@ -313,44 +286,39 @@ function questionHtml(questionIndex,position){
   }).join('');
   const correctLetter=LETTERS[question.a];
   const verdict={ok:'Correct.',bad:`Wrong. The answer is <b>${correctLetter}</b>.`,skip:`The answer is <b>${correctLetter}</b>. Counted as left blank.`}[result];
-  const feedback=answered?`<div class="feedback ${result}"><p class="verdict">${verdict}</p><div class="why">${question.w}</div></div>`:'';
-  const revealButton=answered?'':`<button class="btn quiet" data-reveal="${questionIndex}">Show answer</button>`;
-  const foot=view==='focus'
-    ?`<div class="card-foot"><button class="btn alt" data-step="-1"${position===0?' disabled':''}>← Previous</button><span class="spacer"></span>${revealButton}<button class="btn${answered?'':' alt'}" data-step="1" id="next">${nextLabel()} →</button></div>`
-    :(revealButton?`<div class="card-foot">${revealButton}</div>`:'');
+  const after=answered
+    ?`<div class="feedback ${result}"><p class="verdict">${verdict}</p><div class="why">${question.w}</div></div>`
+    :`<div class="card-foot"><button class="btn quiet" data-reveal="${questionIndex}">Show answer</button></div>`;
   return `<article class="card" id="card-${questionIndex}" tabindex="-1" aria-labelledby="title-${questionIndex}">
 <div class="card-head"><h3 class="qnum" id="title-${questionIndex}">Question ${question.n}</h3><span class="qpos">${position+1} / ${state.order.length}</span></div>
-<div class="qt">${question.q}</div><div class="opts">${options}</div>${feedback}${foot}</article>`;
+<div class="qt">${question.q}</div><div class="opts">${options}</div>${after}</article>`;
 }
 
 function summaryHtml(){
-  const counts=roundTally(), total=state.order.length, complete=!counts.open;
+  const counts=roundTally(), total=state.order.length;
   const missedCount=missedQuestions().length, nextSet=SETS[SETS.indexOf(activeSet)+1];
   let note='';
   if(state.round==='missed')note=`You got ${counts.ok} of the ${total} you had missed right this time.`;
-  else if(complete){
+  else{
     const history=readHistory(activeSet);
     if(history.length){
       const best=Math.max(...history.map(run=>run.c)), previous=history[history.length-2];
       note=`Tries on this set: ${history.length} · best ${best}/${total}${previous?` · last time ${previous.c}/${total}`:''}.`;
     }
   }
-  const heading=!complete?'Result so far':state.round==='missed'?'Retry done':'Set complete';
   return `<article class="card summary" id="summary" tabindex="-1" aria-labelledby="summary-title">
-<h3 class="qnum" id="summary-title">${heading}</h3>
+<h3 class="qnum" id="summary-title">${state.round==='missed'?'Retry done':'Set complete'}</h3>
 <div class="figures">
   <div><div class="big">${counts.ok}<small> / ${total}</small></div><span class="muted">${Math.round(counts.ok/total*100)}% correct</span></div>
   <div class="figure"><b class="stat-ok">${counts.ok}</b><span>correct</span></div>
   <div class="figure"><b class="stat-bad">${counts.bad}</b><span>wrong</span></div>
   <div class="figure"><b class="stat-skip">${counts.skip}</b><span>answer shown</span></div>
-  ${counts.open?`<div class="figure"><b>${counts.open}</b><span>not answered</span></div>`:''}
   <div class="figure"><b>${formatScore(negativeScore(counts))}</b><span>score, −${NEGATIVE_MARK} per wrong</span></div>
 </div>
 <div class="meter" aria-hidden="true">${meterHtml(counts,total)}</div>
 ${note?`<p class="muted">${note}</p>`:''}
 <div class="actions">
   ${missedCount?`<button class="btn" data-action="retry">Retry ${missedCount} missed</button>`:''}
-  ${!complete&&view==='focus'?`<button class="btn${missedCount?' alt':''}" data-action="first-open">Answer the rest</button>`:''}
   <button class="btn alt" data-action="restart">Start the set again</button>
   ${nextSet?`<button class="btn alt" data-set="${nextSet.id}" data-scroll>Set ${setNumber(nextSet)} →</button>`:''}
 </div></article>`;
@@ -359,10 +327,7 @@ ${note?`<p class="muted">${note}</p>`:''}
 const listEndHtml=()=>{const open=roundTally().open;return open?`<p class="list-end muted">${open} still to answer. Your result appears here when they are done.</p>`:summaryHtml();};
 
 function drawStage(){
-  const stage=byId('stage');
-  stage.className=view;
-  if(view==='focus')stage.innerHTML=state.position>=state.order.length?summaryHtml():questionHtml(state.order[state.position],state.position);
-  else stage.innerHTML=state.order.map(questionHtml).join('')+`<div id="list-end">${listEndHtml()}</div>`;
+  byId('stage').innerHTML=state.order.map(questionHtml).join('')+`<div id="list-end">${listEndHtml()}</div>`;
 }
 function drawChrome(){drawSets();drawBar();drawNavigator();drawTools();}
 function drawAll(){drawChrome();drawStage();}
@@ -380,24 +345,14 @@ function answer(questionIndex,choice){
   const result=outcome(questionIndex), correctLetter=LETTERS[activeSet.qs[questionIndex].a];
   announce(result==='ok'?'Correct.':result==='bad'?`Wrong. The answer is ${correctLetter}.`:`The answer is ${correctLetter}.`);
   drawChrome();
-  if(view==='focus'){
-    drawStage();
-    const next=byId('next');
-    next.focus({preventScroll:true});
-    next.scrollIntoView({block:'nearest',behavior:scrollBehavior()});
-  }else{
-    byId('card-'+questionIndex).outerHTML=questionHtml(questionIndex,state.order.indexOf(questionIndex));
-    byId('list-end').innerHTML=listEndHtml();
-    byId('card-'+questionIndex).focus({preventScroll:true});
-  }
+  byId('card-'+questionIndex).outerHTML=questionHtml(questionIndex,state.order.indexOf(questionIndex));
+  byId('list-end').innerHTML=listEndHtml();
+  byId('card-'+questionIndex).focus({preventScroll:true});
 }
 
-function go(position){
-  state.position=Math.min(Math.max(position,0),state.order.length);
-  saveState();
-  drawBar();drawNavigator();drawStage();
-  byId('stage').firstElementChild.focus({preventScroll:true});
-  scrollToStageTop();
+function jumpTo(element){
+  element.scrollIntoView({block:'start',behavior:scrollBehavior()});
+  element.focus({preventScroll:true});
 }
 
 function loadSet(id){
@@ -405,15 +360,6 @@ function loadSet(id){
   storage.write('cur',activeSet.id);
   state=readState(activeSet);
   drawAll();
-}
-
-function setView(nextView){
-  if(view===nextView)return;
-  view=nextView;
-  storage.write('view',view);
-  drawAll();
-  if(view==='list'&&state.position<state.order.length)byId('card-'+state.order[state.position]).scrollIntoView({block:'start'});
-  else scrollToStageTop();
 }
 
 function restart(button){
@@ -430,7 +376,7 @@ function restart(button){
   button.classList.remove('armed');
   if(button.dataset.label)button.textContent=button.dataset.label;
   const total=activeSet.qs.length;
-  state={answers:Array(total).fill(UNANSWERED),order:[],round:'all',shuffled:state.shuffled,position:0};
+  state={answers:Array(total).fill(UNANSWERED),order:[],round:'all',shuffled:state.shuffled};
   state.order=freshOrder(naturalOrder(total));
   saveState();drawAll();scrollToStageTop();
 }
@@ -439,20 +385,18 @@ function retryMissed(){
   const missed=missedQuestions();
   if(!missed.length)return;
   missed.forEach(questionIndex=>{state.answers[questionIndex]=UNANSWERED;});
-  Object.assign(state,{round:'missed',order:freshOrder(missed),position:0});
+  Object.assign(state,{round:'missed',order:freshOrder(missed)});
   saveState();drawAll();scrollToStageTop();
 }
 
 function backToWholeSet(){
   Object.assign(state,{round:'all',order:freshOrder(naturalOrder(activeSet.qs.length))});
-  state.position=firstOpenPosition();
   saveState();drawAll();scrollToStageTop();
 }
 
 function toggleShuffle(){
   state.shuffled=!state.shuffled;
   state.order=freshOrder(state.order.slice().sort((first,second)=>first-second));
-  state.position=firstOpenPosition();
   saveState();drawAll();
 }
 
@@ -462,31 +406,13 @@ document.addEventListener('click',event=>{
   const data=button.dataset;
   if(button.classList.contains('opt'))answer(+data.question,+data.option);
   else if(data.reveal!==undefined)answer(+data.reveal,REVEALED);
-  else if(data.step)go(+data.step>0?nextPosition():state.position-1);
-  else if(data.position!==undefined){
-    if(view==='focus')go(+data.position);
-    else{const card=byId('card-'+state.order[+data.position]);card.scrollIntoView({block:'start',behavior:scrollBehavior()});card.focus({preventScroll:true});}
-  }
+  else if(data.jump!==undefined)jumpTo(byId('card-'+data.jump));
   else if(data.set){loadSet(data.set);if(data.scroll!==undefined)scrollToStageTop();}
-  else if(data.view)setView(data.view);
   else if(data.action==='shuffle')toggleShuffle();
   else if(data.action==='retry')retryMissed();
   else if(data.action==='restart')restart(button);
   else if(data.action==='whole')backToWholeSet();
-  else if(data.action==='first-open')go(firstOpenPosition());
-});
-
-document.addEventListener('keydown',event=>{
-  if(view!=='focus'||event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input,textarea,select,[contenteditable]'))return;
-  const key=event.key.toLowerCase(), onQuestion=state.position<state.order.length;
-  const questionIndex=state.order[state.position];
-  if(onQuestion&&outcome(questionIndex)==='open'){
-    const optionIndex=Math.max(LETTERS.indexOf(key),'12345'.indexOf(key));
-    if(key.length===1&&optionIndex>=0&&optionIndex<activeSet.qs[questionIndex].o.length){event.preventDefault();answer(questionIndex,optionIndex);return;}
-    if(key==='s'){event.preventDefault();answer(questionIndex,REVEALED);return;}
-  }
-  if((key==='arrowright'||key==='n')&&onQuestion){event.preventDefault();go(nextPosition());}
-  else if((key==='arrowleft'||key==='p')&&state.position>0){event.preventDefault();go(state.position-1);}
+  else if(data.action==='result')jumpTo(byId('summary'));
 });
 
 new ResizeObserver(()=>document.documentElement.style.setProperty('--bar-height',byId('bar').offsetHeight+'px')).observe(byId('bar'));
