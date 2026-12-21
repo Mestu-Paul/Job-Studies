@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object-Oriented Programming MCQ practice</title>
+<meta name="claude:search" content="An interactive multiple-choice practice page. Pick a question set, choose an answer for each question, submit, and see the total score, negative-marking score and, for every question, the correct answer and explanation. Scores and unfinished answers are remembered in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--grey:light-dark(#757575,#8a8a8a);--soft:light-dark(#f2f2f2,#1b1b1b);--line:light-dark(#d9d9d9,#333);--red:#e4002b;--ok:light-dark(#0b7a3b,#3fbf6f);--okbg:light-dark(#e6f4ec,#10301d);--badbg:light-dark(#fde6ea,#3a0f17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 4px}
+p{margin:0 0 10px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:14px}
+.set{font:inherit;text-align:left;padding:10px 12px;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0;display:grid;gap:2px}
+.set b{font-size:17px}
+.set span{font-size:13px;color:var(--grey);line-height:1.3}
+.set[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.set[aria-pressed=true] span{color:var(--bg);opacity:.8}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:6px solid var(--ink);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.prog{font-weight:700;font-variant-numeric:tabular-nums}
+.prog small{font-weight:400;color:var(--grey)}
+button.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;border-radius:0}
+button.alt{background:var(--bg);color:var(--ink)}
+button.btn:disabled{opacity:.4;cursor:default}
+.nav{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 0}
+.nav a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.nav a.done{background:var(--soft);border-color:var(--ink)}
+.nav a.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.nav a.bad{background:var(--red);border-color:var(--red);color:#fff}
+.nav a.blank{border:2px dashed var(--grey)}
+.q{border-top:2px solid var(--ink);padding:18px 0 22px}
+.q.hide{display:none}
+.qh{display:flex;gap:12px;align-items:baseline}
+.qn{font-stretch:112%;font-weight:800;font-size:22px;min-width:2.2em}
+.qt p{margin:0 0 8px}
+.qt pre{background:var(--soft);padding:10px 12px;overflow-x:auto;font-size:14px;margin:6px 0 10px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+th{background:var(--soft)}
+.opts{display:grid;gap:6px;margin-top:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--ink)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .l{flex:none;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;line-height:1}
+.opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.opt:has(input:checked) .l{background:var(--ink);color:var(--bg)}
+.opt:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.done .opt{cursor:default}
+.done .opt:hover{border-color:var(--line)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--badbg)}
+.opt.wrong .l{background:var(--red);border-color:var(--red);color:#fff}
+.tag{font-size:13px;font-weight:700;margin-left:auto;white-space:nowrap;padding-left:8px}
+.right .tag{color:var(--ok)}.wrong .tag{color:var(--red)}
+.why{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ink);background:var(--soft);font-size:15px}
+.verdict{font-weight:800;margin-right:6px}
+.v-ok{color:var(--ok)}.v-bad{color:var(--red)}.v-blank{color:var(--grey)}
+.res{display:none;border:2px solid var(--ink);padding:18px;margin-top:18px}
+.res.show{display:block}
+.score{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:end;margin:6px 0 12px}
+.big{font-stretch:112%;font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1;font-variant-numeric:tabular-nums}
+.stat b{display:block;font-size:26px;font-stretch:112%;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--grey)}
+.split{display:flex;height:14px;margin:6px 0 14px;background:var(--soft)}
+.split i{display:block;height:100%}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.filters button{font:inherit;font-weight:700;min-height:40px;padding:6px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hist{font-size:14px;color:var(--grey);margin-top:10px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:18px 0 40px;border-top:2px solid var(--ink)}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<h1>Object-Oriented Programming MCQ practice</h1>
+<p>Choose a set, answer the questions, then press <b>Submit</b> to see your score and the correct answer with its explanation for every question. Your answers are kept if you close the page, until you submit or start again.</p>
+<div class="sets" id="sets"></div>
+</div>
+</section>
+
+<div class="bar">
+<div class="wrap">
+  <div class="prog" id="prog"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn alt" id="restart">Start again</button>
+    <button class="btn" id="submit">Submit</button>
+  </div>
+</div>
+</div>
+
+<section class="band" style="padding-top:18px">
+<div class="wrap">
+  <h2 id="stitle"></h2>
+  <div class="res" id="res" aria-live="polite"></div>
+  <nav class="nav" id="nav" aria-label="Jump to question"></nav>
+  <div id="qs"></div>
+  <div class="foot"><button class="btn alt" id="restart2">Start again</button><button class="btn" id="submit2">Submit</button></div>
+</div>
+</section>
+
+<script id="data" type="application/json">[{"id": "mcq-01", "title": "basics, constructors, pillars, access, inheritance", "qs": [{"n": 1, "q": "<p>A class is best described as:<\/p>", "o": ["An object stored on the heap", "A blueprint that defines the data and behaviour of its objects", "A block of memory reserved for one variable", "A function that returns an object"], "a": 1, "w": "Class = blueprint/template; an object is an instance of it"}, {"n": 2, "q": "<p>Which language is generally considered the <b>first<\/b> object-oriented language?<\/p>", "o": ["Smalltalk", "C++", "Simula 67", "Java"], "a": 2, "w": "Simula 67 (Dahl and Nygaard). Smalltalk coined the term and is \"pure\" OOP, but came later"}, {"n": 3, "q": "<p>Which statement is TRUE?<\/p>", "o": ["An object is an instance of a class and occupies memory for its fields", "A class occupies memory for each field value even when no object exists", "One class can be used to create only one object", "In Java, an object can exist without any class"], "a": 0, "w": "Objects occupy memory; one class can create any number of objects"}, {"n": 4, "q": "<p>In a dynamically typed language such as Python, the type of a variable is determined:<\/p>", "o": ["At compile time", "At link time", "At run time", "By the operating system loader"], "a": 2, "w": "Dynamic typing = type checked at run time (Python, JavaScript)"}, {"n": 5, "q": "<p>How many <code>Account<\/code> objects exist after this code runs?<\/p><pre><code>Account a = new Account();\nAccount b = a;\nAccount c = new Account();\nAccount d;<\/code><\/pre>", "o": ["4", "3", "2", "1"], "a": 2, "w": "<code>new<\/code> runs twice. <code>b<\/code> refers to the same object as <code>a<\/code>; <code>d<\/code> refers to nothing"}, {"n": 6, "q": "<p>Java is not considered a <b>pure<\/b> object-oriented language mainly because:<\/p>", "o": ["It has no classes", "It does not support inheritance", "It is compiled to bytecode", "It has primitive types such as <code>int<\/code> and <code>double<\/code>"], "a": 3, "w": "Primitives (and static members) are not objects; Smalltalk/Ruby are pure"}, {"n": 7, "q": "<p>Which of the following is <b>NOT<\/b> a way to create an object in Java?<\/p>", "o": ["The <code>new<\/code> keyword", "Calling <code>clone()<\/code> on an existing object", "Deserialization", "The <code>instanceof<\/code> operator"], "a": 3, "w": "<code>instanceof<\/code> only tests a type. new, reflection, clone, deserialization, factory methods create objects"}, {"n": 8, "q": "<p>Which statement about a Java constructor is <b>FALSE<\/b>?<\/p>", "o": ["It has the same name as the class", "It can be overloaded", "Its return type is <code>void<\/code>", "It runs automatically when an object is created"], "a": 2, "w": "A constructor has no return type at all; <code>void Loan()<\/code> would be an ordinary method"}, {"n": 9, "q": "<p>What happens when this code is compiled?<\/p><pre><code>class Loan {\n    int amount;\n    Loan(int amount) { this.amount = amount; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Loan l = new Loan();\n    }\n}<\/code><\/pre>", "o": ["It compiles; <code>l.amount<\/code> is 0", "Compile error: no constructor <code>Loan()<\/code> exists", "It compiles but throws an exception at run time", "It compiles; <code>l.amount<\/code> holds a garbage value"], "a": 1, "w": "Writing any constructor stops the compiler from adding the default one"}, {"n": 10, "q": "<p>What is the output?<\/p><pre><code>class A {\n    A() { System.out.print(\"1\"); }\n    { System.out.print(\"2\"); }\n    static { System.out.print(\"3\"); }\n}\nclass B extends A {\n    B() { System.out.print(\"4\"); }\n    static { System.out.print(\"5\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new B();\n        new B();\n    }\n}<\/code><\/pre>", "o": ["35214214", "3521435214", "21435214", "53214214"], "a": 0, "w": "Static blocks once on load, parent first (3, 5). Each object: A's instance block (2), A's constructor (1), B's constructor (4) → 35 + 214 + 214"}, {"n": 11, "q": "<p>Which is TRUE about <code>this(...)<\/code> and <code>super(...)<\/code> inside a Java constructor?<\/p>", "o": ["Both can be used in any order", "Whichever is used must be the first statement, so a constructor cannot call both", "<code>super(...)<\/code> must be the last statement", "<code>this(...)<\/code> calls the parent class constructor"], "a": 1, "w": "Both must be first, so only one is allowed; <code>this()<\/code> calls the same class, <code>super()<\/code> the parent"}, {"n": 12, "q": "<p>Which statement about a C++ destructor is TRUE?<\/p>", "o": ["It can take parameters", "It can be overloaded", "A class has exactly one destructor, and it takes no arguments", "Its return type is <code>int<\/code>"], "a": 2, "w": "No parameters and no return type, so it cannot be overloaded"}, {"n": 13, "q": "<p>What is the output?<\/p><pre><code>class Base {\npublic:\n    Base()  { cout &lt;&lt; \"B\"; }\n    ~Base() { cout &lt;&lt; \"b\"; }\n};\nclass Derived : public Base {\npublic:\n    Derived()  { cout &lt;&lt; \"D\"; }\n    ~Derived() { cout &lt;&lt; \"d\"; }\n};\nint main() {\n    Derived obj;\n    return 0;\n}<\/code><\/pre>", "o": ["DBdb", "BDbd", "DBbd", "BDdb"], "a": 3, "w": "Construction base → derived (B D); destruction reverse (d b)"}, {"n": 14, "q": "<p>A C++ class has a member <code>const int limit;<\/code>. Where must <code>limit<\/code> be given its value?<\/p>", "o": ["In the constructor's member initializer list", "Inside the constructor body", "In the destructor", "In any member function"], "a": 0, "w": "<code>const<\/code> and reference members can only be initialized in the initializer list"}, {"n": 15, "q": "<p>Which statement about Java's <code>finalize()<\/code> is TRUE?<\/p>", "o": ["It is Java's destructor and is guaranteed to run when an object goes out of scope", "It is deprecated (since Java 9); resources should be closed with <code>close()<\/code> / try-with-resources", "It must be called by the programmer after using every object", "It runs immediately when a reference is set to <code>null<\/code>"], "a": 1, "w": "No guarantee when or if finalize runs; deprecated since Java 9"}, {"n": 16, "q": "<p>Which of the following is <b>NOT<\/b> one of the four pillars of OOP?<\/p>", "o": ["Abstraction", "Polymorphism", "Encapsulation", "Interpretation"], "a": 3, "w": "The pillars are encapsulation, abstraction, inheritance, polymorphism"}, {"n": 17, "q": "<p>A <code>Loan<\/code> class keeps <code>interestRate<\/code> private and lets outside code change it only through <code>setInterestRate()<\/code>, which rejects negative values. This is an example of:<\/p>", "o": ["Encapsulation (data hiding)", "Inheritance", "Run-time polymorphism", "Multiple inheritance"], "a": 0, "w": "Private data + controlled public methods = encapsulation / data hiding"}, {"n": 18, "q": "<p>Abstraction mainly means:<\/p>", "o": ["Showing how an operation is implemented step by step", "Showing what an object does while hiding how it does it", "Reusing the code of a parent class", "One method name with many parameter lists"], "a": 1, "w": "Abstraction: what, not how"}, {"n": 19, "q": "<p>Which pairing is correct?<\/p>", "o": ["Abstraction: implementation level; encapsulation: design level", "Abstraction: design level; encapsulation: implementation level", "Both are achieved only by inheritance", "Both are decided only at run time"], "a": 1, "w": "Abstraction is a design-level idea; encapsulation implements the hiding"}, {"n": 20, "q": "<p>Code <b>reusability<\/b> is most closely associated with which OOP concept?<\/p>", "o": ["Encapsulation", "Abstraction", "Inheritance", "Message passing"], "a": 2, "w": "Inheritance reuses the parent's code"}, {"n": 21, "q": "<p>A method that changes the value of a private field is called a(n):<\/p>", "o": ["Accessor", "Mutator", "Constructor", "Destructor"], "a": 1, "w": "Mutator = setter; accessor = getter"}, {"n": 22, "q": "<p>Before Java 8, which construct provided <b>100%<\/b> abstraction?<\/p>", "o": ["Interface", "Abstract class", "Final class", "Static nested class"], "a": 0, "w": "Interfaces had only abstract methods before Java 8 default/static methods"}, {"n": 23, "q": "<p>Which access modifier makes a superclass member <b>not<\/b> directly accessible in its subclass?<\/p>", "o": ["public", "protected", "default", "private"], "a": 3, "w": "Private members are not accessible in subclasses"}, {"n": 24, "q": "<p>In Java, a member declared with <b>no<\/b> access modifier is accessible from:<\/p>", "o": ["Every class in every package", "Its own class only", "Classes in the same package only", "Subclasses in any package only"], "a": 2, "w": "Default = package-private"}, {"n": 25, "q": "<p>Which Java modifier allows access from the same package <b>and<\/b> from subclasses in other packages, but not from unrelated classes in other packages?<\/p>", "o": ["protected", "default", "private", "public"], "a": 0, "w": "protected = package + subclasses anywhere"}, {"n": 26, "q": "<p>In C++, the default access of members declared in a <code>struct<\/code> and in a <code>class<\/code> is, respectively:<\/p>", "o": ["private, public", "public, private", "private, private", "public, public"], "a": 1, "w": "struct → public, class → private (members and inheritance)"}, {"n": 27, "q": "<p>In C++, <code>class D : private B { ... };<\/code>. A <b>public<\/b> member of <code>B<\/code> becomes, inside <code>D<\/code>:<\/p>", "o": ["public", "protected", "private", "inaccessible"], "a": 2, "w": "Private inheritance turns public and protected base members into private"}, {"n": 28, "q": "<p>Which top-level Java class declaration is <b>invalid<\/b>?<\/p>", "o": ["<code>public class Bank { }<\/code>", "<code>class Bank { }<\/code>", "<code>private class Bank { }<\/code>", "<code>final class Bank { }<\/code>"], "a": 2, "w": "A top-level class can only be public or default (final is allowed)"}, {"n": 29, "q": "<p>Which type of inheritance is <b>NOT<\/b> supported by Java classes?<\/p>", "o": ["Multiple", "Single", "Multilevel", "Hierarchical"], "a": 0, "w": "Java has no multiple inheritance of classes"}, {"n": 30, "q": "<p>How can a Java class get behaviour from more than one type?<\/p>", "o": ["<code>class C extends A, B<\/code>", "By implementing several interfaces", "By virtual inheritance", "By declaring a friend class"], "a": 1, "w": "<code>class C implements I1, I2<\/code>; <code>extends A, B<\/code> is a compile error"}, {"n": 31, "q": "<p>In C++, the diamond problem (two copies of a common base class) is solved by:<\/p>", "o": ["Pure virtual functions", "Friend classes", "Private inheritance", "Virtual inheritance"], "a": 3, "w": "<code>class B : virtual public A<\/code> gives one shared A"}, {"n": 32, "q": "<p>Which of the following is <b>NOT<\/b> inherited by a Java subclass?<\/p>", "o": ["Public methods", "Protected fields", "Constructors", "Public static methods"], "a": 2, "w": "Constructors are never inherited; each class's constructor calls <code>super()<\/code>"}, {"n": 33, "q": "<p>A <code>House<\/code> contains <code>Room<\/code> objects, and a room cannot exist without its house. This relationship is:<\/p>", "o": ["Composition", "Aggregation", "Association", "Dependency"], "a": 0, "w": "Part dies with the whole = composition"}, {"n": 34, "q": "<p>In a UML class diagram, a <b>hollow<\/b> diamond at the \"whole\" end of a line means:<\/p>", "o": ["Composition", "Inheritance", "Realization", "Aggregation"], "a": 3, "w": "Hollow diamond = aggregation; filled = composition"}, {"n": 35, "q": "<p>What is the output of <code>new Student();<\/code>?<\/p><pre><code>class Account {\n    Account() { System.out.print(\"Account \"); }\n}\nclass Savings extends Account {\n    Savings() { System.out.print(\"Savings \"); }\n}\nclass Student extends Savings {\n    Student() { System.out.print(\"Student \"); }\n}<\/code><\/pre>", "o": ["Student Savings Account", "Account Savings Student", "Student", "Compile error: no <code>super()<\/code> call"], "a": 1, "w": "Each constructor implicitly calls <code>super()<\/code> first, so the top parent prints first"}]}]</script>
+<script>
+{
+const SETS=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const KEY='quiz:'+document.title;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+':'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}};
+let cur=store.get('cur',SETS[0].id);
+if(!SETS.some(s=>s.id===cur))cur=SETS[0].id;
+let S, ans, done=false, filter='all';
+const L='abcde';
+
+function hist(id){return store.get('hist:'+id,[]);}
+function drawSets(){
+  $('sets').innerHTML=SETS.map(s=>{
+    const h=hist(s.id), best=h.length?Math.max(...h.map(x=>x.c)):null, last=h[h.length-1];
+    const num=s.id.replace(/\D/g,'');
+    return `<button class="set" data-id="${s.id}" aria-pressed="${s.id===cur}"><b>Set ${num}</b><span>${s.title}</span><span>${s.qs.length} questions</span><span>${h.length?`best ${best}/${s.qs.length} · last ${last.c}/${s.qs.length}`:'not tried yet'}</span></button>`;
+  }).join('');
+}
+function load(id){
+  cur=id; store.set('cur',id);
+  S=SETS.find(s=>s.id===id);
+  const saved=store.get('ans:'+id,null);
+  ans=saved&&saved.length===S.qs.length?saved:Array(S.qs.length).fill(-1);
+  done=false; filter='all';
+  $('stitle').textContent=`Set ${id.replace(/\D/g,'')}: ${S.title}`;
+  $('res').className='res';$('res').innerHTML='';
+  $('qs').innerHTML=S.qs.map((q,i)=>`<div class="q" id="q${i+1}">
+    <div class="qh"><span class="qn">${q.n}.</span><div class="qt">${q.q}</div></div>
+    <div class="opts" role="radiogroup" aria-label="Question ${q.n}">${q.o.map((o,j)=>`<label class="opt" id="o${i}-${j}"><input type="radio" name="q${i}" value="${j}" ${ans[i]===j?'checked':''}><span class="l">${L[j]}</span><span>${o}</span><span class="tag"></span></label>`).join('')}</div>
+    <div class="whybox"></div></div>`).join('');
+  drawSets();update();
+}
+function update(){
+  const n=ans.filter(a=>a>=0).length;
+  $('prog').innerHTML=done?`Submitted <small>· ${n} of ${S.qs.length} answered</small>`:`${n} of ${S.qs.length} answered <small>· ${S.qs.length-n} left</small>`;
+  $('nav').innerHTML=S.qs.map((q,i)=>{let c=ans[i]>=0?'done':'';if(done)c=ans[i]<0?'blank':ans[i]===q.a?'ok':'bad';return `<a href="#q${i+1}" class="${c}">${q.n}</a>`;}).join('');
+  ['submit','submit2'].forEach(b=>$(b).disabled=done);
+}
+$('qs').addEventListener('change',e=>{
+  if(done||e.target.type!=='radio')return;
+  const i=+e.target.name.slice(1);ans[i]=+e.target.value;store.set('ans:'+cur,ans);update();
+});
+function submit(){
+  if(done)return;
+  const blank=ans.filter(a=>a<0).length;
+  done=true;
+  let c=0,w=0;
+  S.qs.forEach((q,i)=>{
+    const box=$('q'+(i+1));box.classList.add('done');
+    box.querySelectorAll('input').forEach(x=>x.disabled=true);
+    const r=$(`o${i}-${q.a}`);r.classList.add('right');r.querySelector('.tag').textContent='correct answer';
+    let v;
+    if(ans[i]<0)v='<span class="verdict v-blank">Not answered.</span>';
+    else if(ans[i]===q.a){c++;v='<span class="verdict v-ok">Correct.</span>';r.querySelector('.tag').textContent='your answer, correct';}
+    else{w++;const x=$(`o${i}-${ans[i]}`);x.classList.add('wrong');x.querySelector('.tag').textContent='your answer';v=`<span class="verdict v-bad">Wrong.</span> The answer is <b>${L[q.a]}</b>.`;}
+    box.dataset.r=ans[i]<0?'blank':ans[i]===q.a?'ok':'bad';
+    box.querySelector('.whybox').innerHTML=`<div class="why">${v} ${q.w}</div>`;
+  });
+  const n=S.qs.length, b=n-c-w, neg=c-0.25*w;
+  const h=hist(cur);h.push({c,w,b,t:Date.now()});store.set('hist:'+cur,h.slice(-20));
+  store.set('ans:'+cur,null);
+  const prev=h.length>1?h[h.length-2]:null;
+  $('res').innerHTML=`<h2>Your result</h2>
+   <div class="score"><div><div class="big">${c} / ${n}</div><span class="note">${Math.round(c/n*100)}% correct</span></div>
+   <div class="stat"><b class="v-ok">${c}</b><span>correct</span></div>
+   <div class="stat"><b class="v-bad">${w}</b><span>wrong</span></div>
+   <div class="stat"><b>${b}</b><span>not answered</span></div>
+   <div class="stat"><b>${neg.toFixed(2)}</b><span>with −0.25 per wrong answer</span></div></div>
+   <div class="split" aria-hidden="true"><i style="width:${c/n*100}%;background:var(--ok)"></i><i style="width:${w/n*100}%;background:var(--red)"></i></div>
+   <div class="filters" id="filters">${[['all','All '+n],['bad','Wrong '+w],['blank','Not answered '+b],['ok','Correct '+c]].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k==='all'}">${t}</button>`).join('')}</div>
+   <p class="hist">${prev?`Last time on this set: ${prev.c}/${n}. Tries so far: ${h.length}.`:'First try on this set.'}${blank?` You left ${blank} blank.`:''}</p>`;
+  $('res').className='res show';
+  drawSets();update();
+  $('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+function applyFilter(){document.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',filter!=='all'&&q.dataset.r!==filter));document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));}
+$('res').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;applyFilter();});
+function restart(){store.set('ans:'+cur,null);load(cur);scrollTo({top:$('stitle').offsetTop-90});}
+['submit','submit2'].forEach(b=>$(b).addEventListener('click',submit));
+['restart','restart2'].forEach(b=>$(b).addEventListener('click',restart));
+$('sets').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)load(b.dataset.id);});
+load(cur);
+}
+</script>
+</body>
+</html>
