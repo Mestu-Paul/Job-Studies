@@ -80,6 +80,128 @@ A subclass can give its own version of an inherited method (same name, same para
 
 Strength order: dependency < association < aggregation < composition < inheritance.
 
+#### Code for each relationship (Java)
+
+These examples use the classes from the table. In code, the relationships differ mainly in where the other object comes from and how long the class keeps it.
+
+**1. Generalization (is-a).** The child class `extends` the parent, so it inherits the parent's fields and methods.
+
+```java
+class Account {
+    protected double balance;
+    void deposit(double amount) { balance += amount; }
+}
+
+class SavingsAccount extends Account {      // SavingsAccount IS AN Account
+    void addInterest() { balance += balance * 0.05; }
+}
+
+SavingsAccount s = new SavingsAccount();
+s.deposit(1000);       // inherited from Account
+s.addInterest();       // its own method
+Account a = s;         // allowed: every SavingsAccount is an Account
+```
+
+**2. Realization (implements an interface).** The interface only lists method names. The class must write the body of every method in it.
+
+```java
+interface Payment {
+    void pay(double amount);             // no body
+}
+
+class CardPayment implements Payment {   // CardPayment "realizes" Payment
+    public void pay(double amount) {
+        System.out.println("Paid " + amount + " by card");
+    }
+}
+
+Payment p = new CardPayment();
+p.pay(500);
+```
+
+**3. Association (knows about / uses).** Both classes are created separately. One keeps a reference to the other, but neither owns the other, and either can exist without the other.
+
+```java
+class Bank {
+    String name;
+    Bank(String name) { this.name = name; }
+}
+
+class Customer {
+    String name;
+    Bank bank;                            // Customer knows its Bank
+    Customer(String name, Bank bank) { this.name = name; this.bank = bank; }
+}
+
+Bank sonali = new Bank("Sonali");
+Customer c1 = new Customer("Rahim", sonali);
+Customer c2 = new Customer("Karim", sonali);   // many customers, one bank
+```
+
+**4. Aggregation (weak has-a).** The whole holds a list of parts, but the parts are **created outside** and passed in. If the whole is deleted, the parts still exist.
+
+```java
+class Teacher {
+    String name;
+    Teacher(String name) { this.name = name; }
+}
+
+class Department {
+    List<Teacher> teachers = new ArrayList<>();
+    void addTeacher(Teacher t) { teachers.add(t); }    // part comes from outside
+}
+
+Teacher t = new Teacher("Dr. Hasan");      // exists on its own
+Department cse = new Department();
+cse.addTeacher(t);
+cse = null;                                 // department gone...
+System.out.println(t.name);                 // ...teacher still exists: "Dr. Hasan"
+```
+
+**5. Composition (strong has-a).** The whole **creates its parts itself**, usually in its constructor, and never gives them out. Nobody else holds a reference to them, so when the whole is garbage-collected, its parts go with it.
+
+```java
+class Room {
+    String name;
+    Room(String name) { this.name = name; }
+}
+
+class House {
+    private final List<Room> rooms = new ArrayList<>();
+    House() {
+        rooms.add(new Room("Bedroom"));     // parts created inside the whole
+        rooms.add(new Room("Kitchen"));
+    }
+}
+
+House h = new House();   // rooms are born with the house
+h = null;                // house gone, its rooms can't be reached: they die with it
+```
+
+**6. Dependency (uses briefly).** The class uses the other one only inside a method, as a parameter or a local variable. It does **not** store it in a field, so the link ends when the method returns.
+
+```java
+class Printer {
+    void print(String text) { System.out.println(text); }
+}
+
+class ReportPrinter {
+    void printReport(Printer printer) {     // used only as a parameter
+        printer.print("Monthly report");
+    }                                        // no field keeps the Printer
+}
+
+new ReportPrinter().printReport(new Printer());
+```
+
+How to tell them apart in code:
+- `extends` means generalization; `implements` means realization.
+- A **field** that refers to another object means association, aggregation or composition.
+  - Object **passed in** from outside, and the class doesn't own it: association.
+  - Object passed in, and the class holds it as a part (whole–part): aggregation.
+  - Object **created inside** the class (usually `new` in the constructor) and kept private: composition.
+- No field, only a parameter or a local variable: dependency.
+
 **Composition over inheritance:** prefer building a class from other objects (has-a) instead of extending one (is-a) when the relationship is not truly is-a. Composition is more flexible (parts can be swapped at run time) and avoids fragile deep hierarchies. Inheritance creates **tight coupling** between parent and child.
 
 ## Revision sheet
