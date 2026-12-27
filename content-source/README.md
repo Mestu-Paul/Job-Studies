@@ -1,6 +1,6 @@
 # content-source
 
-Original notes and practice questions, organised by topic. The subject list and syllabus headings of it.jobqns.com were used only to decide **which topics to cover**. No questions, answers or explanations are copied from the site, and none should be added here (this repo is public).
+Original notes and practice questions, organised by topic. Pages of it.jobqns.com were read only to decide **which concepts to cover**. No questions, answers or explanations are copied from the site, and none should be added here (this repo is public).
 
 ## How each topic folder is laid out
 
@@ -15,7 +15,7 @@ Original notes and practice questions, organised by topic. The subject list and 
 | Subject | Already in repo | Status here |
 |---|---|---|
 | Data centre, storage, virtualization | `BB-AD-ICT-2026/09-Cloud-DataCenter` (revision notes) | **Done:** [01-Data-Centre-Virtualization](01-Data-Centre-Virtualization/) |
-| Web technology | `BB-AD-ICT-2026/11-Web-Technology` (revision notes) | To write |
+| Web technology | `BB-AD-ICT-2026/11-Web-Technology` (revision notes) | **Done:** [02-Web-Technology](02-Web-Technology/) |
 | Computer networks | `BB-AD-ICT-2026/01-Computer-Networks` (revision notes) | To write |
 | Database systems and SQL | `BB-AD-ICT-2026/06-DBMS-SQL` (revision notes) | To write |
 | Data structures and algorithms | `BB-AD-ICT-2026/03-Data-Structures-Algorithms` (revision notes) | To write |
