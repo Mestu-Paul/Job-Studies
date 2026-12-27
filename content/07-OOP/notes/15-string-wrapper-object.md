@@ -32,7 +32,32 @@ Why immutable:
 
 ### String pool and `==` vs `equals()`
 
-The **String constant pool** (in the heap) keeps **one copy of each string literal**.
+#### What the String pool is
+
+A program often uses the same text many times: `"OK"`, `"Dhaka"`, `"error"`. If every use made its own String object, memory would fill with identical copies. So the JVM keeps a special area called the **String pool** (also called the **String constant pool** or **intern pool**). It is a table of String objects where **each distinct text is stored only once**.
+
+How strings get into the pool:
+- Every **string literal** (text written in double quotes in your code) is put into the pool when its class is loaded. If the same text is already in the pool, nothing new is created.
+- When your code uses a literal, Java first looks in the pool. If the text is there, you get a reference to that existing object.
+
+So `String a = "Dhaka";` and `String b = "Dhaka";` both point to the **same object** in the pool. This sharing is safe only because Strings are immutable: nobody can change `"Dhaka"` through `a` and surprise `b`.
+
+Where it lives: since **Java 7** the pool is inside the normal **heap**, so pooled strings can be garbage-collected when nothing uses them. Before Java 7 it was in a separate fixed-size area called **PermGen**.
+
+`new String("Dhaka")` skips the pool for the result: it **always creates a new object** in the ordinary heap, even though an identical `"Dhaka"` already sits in the pool.
+
+#### What `intern()` does
+
+`s.intern()` means "give me the pool's copy of this text". Step by step:
+1. Java looks in the pool for a string with the **same characters** as `s` (it compares with `equals()`).
+2. If one is found, `intern()` returns a reference to **that pooled object**. `s` itself is not changed.
+3. If none is found, `s` is **added** to the pool, and that reference is returned.
+
+So whatever you start with, the result of `intern()` is always the one shared pooled object for that text. Two strings with the same content give the same object after interning: `x.intern() == y.intern()` is true whenever `x.equals(y)` is true.
+
+It is useful when a program creates many equal strings at run time (for example, reading the same city names from a big file): interning them keeps one copy of each instead of thousands.
+
+#### Example
 
 ```java
 String a = "Dhaka";
@@ -50,7 +75,7 @@ Output: `true`, `false`, `true`, `true`.
 - `a` and `b` are the same pooled object, so `==` is true.
 - `new String(...)` always creates a **new object on the heap**, so `a == c` is false.
 - **`==` compares references** (same object?). **`equals()` compares contents** (same characters?). Always compare strings with `equals()`.
-- `intern()` returns the pooled copy.
+- `c.intern()` finds `"Dhaka"` already in the pool and returns that pooled object, which is the same one `a` points to, so `a == c.intern()` is true. `c` itself still points to its separate heap object.
 - `new String("Dhaka")` creates **up to 2 objects**: the literal in the pool (if not there already) and the new heap object.
 - Concatenating **compile-time constants** (`"Dha" + "ka"`) is done by the compiler, so the result is pooled. Concatenating at **run time** with a variable creates a new object.
 - `equalsIgnoreCase()` ignores case; `compareTo()` gives the dictionary order (0 if equal).
