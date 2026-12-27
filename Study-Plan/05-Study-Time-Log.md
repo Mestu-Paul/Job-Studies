@@ -9,13 +9,14 @@ Estimated automatically by `tools/study_time.py` from the times of the messages 
 | before plan | 06 Dec – 12 Dec 2026 | 1h 46m | 29h |
 | 1 | 13 Dec – 19 Dec 2026 | 7h 43m | 29h |
 | 2 | 20 Dec – 26 Dec 2026 | 4h 02m | 29h |
-| 3 | 27 Dec – 02 Jan 2027 | 0h 30m | 29h |
+| 3 | 27 Dec – 02 Jan 2027 | 0h 45m | 29h |
 
 ## By day
 
 | Date | Day | Sessions | Estimated time |
 |---|---|---|---|
-| 27 Dec 2026 | Sun | 09:22–09:37, 23:00–23:15 | 0h 30m |
+| 28 Dec 2026 | Mon | 00:35–00:50 | 0h 15m |
+| 27 Dec 2026 | Sun | 09:22–09:37, 23:00–23:16 | 0h 30m |
 | 24 Dec 2026 | Thu | 01:18–01:33, 23:41–00:02 | 0h 36m |
 | 23 Dec 2026 | Wed | 00:17–00:32, 22:46–23:01 | 0h 30m |
 | 22 Dec 2026 | Tue | 00:47–01:34, 09:44–09:59 | 1h 02m |
@@ -29,4 +30,4 @@ Estimated automatically by `tools/study_time.py` from the times of the messages 
 | 13 Dec 2026 | Sun | 10:09–10:24 | 0h 15m |
 | 12 Dec 2026 | Sat | 22:11–23:57 | 1h 46m |
 
-**Total:** 14h 03m
+**Total:** 14h 18m
