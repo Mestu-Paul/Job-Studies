@@ -488,7 +488,7 @@ Learn a 3-line definition and one banking use for each:
 | Statistics | 15 min | Mean, median, mode; range, variance, SD and CV; quartiles; basic probability; correlation and regression basics; frequency tables and grouped data. |
 | General math | 20 min | Percentage, profit and loss, simple and compound interest, ratio, average, time and work (pipes and cisterns), speed and distance, ages, simple algebra, series, **basic integration and differentiation** (the 2025 paper had a definite integral), and simple probability. Do 5 problems a day. |
 
-Focus-writing technique, word choice and topic facts are in [the focus-writing kit](../BB-AD-ICT-2026/17-Written-English/focus-writing-kit.md).
+Focus-writing technique, word choice and topic facts are in [the focus-writing kit](../content/22-English/focus-writing-kit.md).
 
 ## 7. How to write a 10-mark ICT answer
 

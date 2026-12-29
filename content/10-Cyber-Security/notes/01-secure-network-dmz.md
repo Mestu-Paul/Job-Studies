@@ -1,6 +1,6 @@
-# Secure Bank Network with a DMZ
+# Secure Network with a DMZ (bank example)
 
-This note explains how a bank arranges its network so that customers can reach its website from the Internet, while hackers still cannot reach the database of customer accounts. Bangladesh Bank asked exactly this in the AD (ICT) 2025 written paper: draw a secure network for Bangladesh Bank with web, mail and DNS servers, a DMZ and firewalls.
+This note explains how an organisation, here a bank, arranges its network so that customers can reach its website from the Internet, while hackers still cannot reach the database of customer accounts. The same design applies to any organisation with public servers. It is a common written question in bank and other govt IT exams; for example, Bangladesh Bank AD (ICT) 2025 asked for a secure network with web, mail and DNS servers, a DMZ and firewalls.
 
 Read sections 1 to 5 to understand the idea. Section 6 is the exam answer you write in the hall.
 
@@ -180,5 +180,5 @@ A cheaper design uses **one firewall with three network ports**, called a **thre
 6. Trace a customer's balance check from the browser to the database and back.
 
 ## Related
-- [Security notes](notes.md): firewall types, IDS/IPS, VPN.
+- [Security revision notes](../../../BB-AD-ICT-2026/02-Computer-Security/notes.md): firewall types, IDS/IPS, VPN.
 - Plan: `Study-Plan/06-BB-Written-Plan.md` section 2a (past-paper pattern).

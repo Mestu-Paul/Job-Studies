@@ -1,4 +1,4 @@
-# Focus Writing Kit — Bangladesh Bank AD (ICT) Written
+# Focus Writing Kit — Bank and Govt IT Written Exams
 
 Focus writing is worth 10 marks. You get a topic and write a short, well-organised composition on it, roughly 250–350 words. Examiners look for four things:
 - clear structure;
@@ -148,7 +148,7 @@ Each topic gives:
 
 Mix and match points between topics.
 
-> **Facts:** Years and system names below are well established. Figures that change every month, such as MFS accounts and internet users, are marked "check latest". Before the exam, take the current number from Bangladesh Bank, BTRC or the newspapers listed in `../16-General-Knowledge/current-affairs/README.md`. If you cannot check, use a safe phrase like "more than 200 million MFS accounts".
+> **Facts:** Years and system names below are well established. Figures that change every month, such as MFS accounts and internet users, are marked "check latest". Before the exam, take the current number from Bangladesh Bank, BTRC or the newspapers listed in `../../BB-AD-ICT-2026/16-General-Knowledge/current-affairs/README.md`. If you cannot check, use a safe phrase like "more than 200 million MFS accounts".
 
 ### 4.1 Digital banking / Towards a cashless Bangladesh
 - **Def:** Delivering banking services through digital channels (internet banking, apps, cards, QR, MFS) instead of branches and cash.
