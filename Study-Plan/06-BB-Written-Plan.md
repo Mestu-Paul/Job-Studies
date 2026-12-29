@@ -47,6 +47,62 @@ The coaching PDFs are in `drive-pdfs/` in this repo. They are kept on this compu
 | DC | `Top Most Important 70 Question From Data Communication (4).pdf` |
 | PRAC | `25_Practical_Solved.pdf` (HTML, JavaScript, PHP and SQL programs) |
 
+## 2a. What Bangladesh Bank actually asked in past written papers
+
+I checked three past Bangladesh Bank written papers on it.jobqns.com on 29 Dec 2026. The list below summarises their question **types** in my own words; it does not copy the questions.
+
+**AD (ICT) 2025** (exam 7 Feb 2025): eight ICT written questions, every one applied, none "define X".
+1. Build a **min-heap** from a given array, showing each swap.
+2. Write a **program** in any language that prints the elements two arrays have in common and counts them.
+3. Draw the **truth table** for a given Boolean expression.
+4. **Banker's algorithm** with 4 resource types and 5 processes: find the Need matrix and the safe sequence.
+5. A person sends an email. Name the **application-layer and transport-layer protocols** (SMTP, TCP) and draw the flow.
+6. Decompose a **bank schema** (branch and account columns) and give the **primary and foreign keys** of each table, with the normal form.
+7. A Bangladesh Bank link between two cities: calculate **propagation delay, transmission delay, router delay and RTT**.
+8. Draw a **secure network architecture** for Bangladesh Bank, with clients, web, mail and DNS servers, a **DMZ** and **firewalls**.
+
+The non-technical part had a definite integral, word-problem maths, translation and short notes.
+
+**Assistant Programmer 2023:**
+- Hashing with **linear probing** (mod 13).
+- **MITM attack on Diffie-Hellman**.
+- The CIA triad.
+- An **LCM program**.
+- Identifying **overloaded, overridden and hidden methods** in Java code.
+- A **complete binary tree** given as an adjacency list, converted to an array.
+- Finding keys in a table.
+- **Which OSI layer handles end-to-end encryption**.
+- A class diagram for a network.
+- Focus writing: *the growing use of technology in the financial services industry*.
+- Translation in both directions.
+
+**Assistant Programmer 2019:**
+- A C program to find the maximum of 20 prices.
+- A probability problem on 10 random bits.
+- How to protect a computer from malware.
+- The duties of a DBA.
+- Converting decimal to octal.
+- **The two OSI layers that do flow control**.
+- **Firewall: how it works, plus a LAN diagram showing where it sits**.
+- SOAP.
+- A **Java overdraft-account class** that extends a bank account.
+
+**What this means for you:**
+- **Bangladesh Bank asks short, applied questions in a bank setting.** Expect "Bangladesh Bank wants to...", then a calculation, a diagram or a small program. Practise *doing* things (trace, calculate, draw, code) more than writing long theory.
+- **Repeated areas.** Make sure you can do each of these by hand:
+  - building a heap;
+  - hashing with collisions;
+  - Banker's algorithm;
+  - placing protocols in OSI/TCP-IP layers;
+  - a network diagram with a firewall and DMZ;
+  - database keys and normalization;
+  - a simple array or number program;
+  - a Java bank-account class using inheritance and overriding;
+  - Diffie-Hellman and the CIA triad;
+  - network delay maths.
+- **Fintech, payment systems and CBDC** did not appear in these papers, but the 2026 notice names them explicitly for the first time. Expect 1–2 questions there, probably scenario-based, for example "compare RTGS and BEFTN for a payment" or "should Bangladesh Bank issue a CBDC?".
+- The paper had only about 8 ICT questions. That suggests 150 marks across roughly 8–10 questions, each with several parts.
+
 ## 3. Priority order
 
 Bangladesh Bank is a bank, so bank-flavoured ICT gets the most weight. These topics also feed the focus-writing paragraph.
@@ -54,8 +110,8 @@ Bangladesh Bank is a bank, so bank-flavoured ICT gets the most weight. These top
 | Tier | Topics | Why |
 |---|---|---|
 | **A: must do** | Fintech, payment systems, CBDC, big data, data security; cybersecurity and cryptography; networking; DBMS and SQL; OOP (Java); C programs; data structures and algorithms | Named in the notice, bank-related, or certain to have a program or query to write |
-| **B: do the core** | OS (mainly the maths); cloud, virtualization, data centre; client-server, web and secure programming; software engineering | Named in the notice; a few standard questions each |
-| **C: quick marks only** | Digital logic (conversions, K-map, flip-flops); data communication (formulas only); emerging technologies (short definitions) | Answers are fast if you know the method; low theory load |
+| **B: do the core** | OS (mainly the maths, **Banker's algorithm first**); cloud, virtualization, data centre; client-server, web and secure programming; software engineering; **network performance maths** (delays, RTT, throughput) | Named in the notice; Bangladesh Bank has asked Banker's algorithm and delay maths before |
+| **C: quick marks only** | Digital logic (conversions, truth tables, K-map, flip-flops); the rest of data communication (formulas only); emerging technologies (short definitions) | Answers are fast if you know the method; low theory load |
 
 ## 4. Day-by-day plan
 
@@ -182,6 +238,12 @@ Do these questions and nothing else on the first pass. For each one, be able to 
 - IPv4 classes and private ranges; **subnetting and CIDR maths** (see `subnetting-explained.md`); IPv4 vs IPv6.
 - How DNS resolves a name; DHCP's DORA steps; ARP; NAT.
 - Hub vs switch vs router; VLAN; routing protocols (RIP, OSPF, BGP) in one line each.
+- **Past-paper items:**
+  - which protocol works at which layer for email (SMTP, POP3, IMAP over TCP) and for the web;
+  - which layers do flow control (data link and transport);
+  - which layer does end-to-end encryption;
+  - **delay maths**: propagation = distance / speed, transmission = bits / bandwidth, plus router delay, then RTT;
+  - **draw a bank network with a DMZ**: Internet, perimeter firewall, DMZ (web, mail, DNS), internal firewall, then the app and DB servers.
 
 ### 5.4 Data communication (DC) — Tier C: formulas and short definitions only
 - Q1–Q3 and Q6: multiplexing (FDM, TDM, WDM). Q7: FDM bandwidth with guard bands.
@@ -424,7 +486,7 @@ Learn a 3-line definition and one banking use for each:
 | Focus writing | 20 min | Mon/Wed/Fri: write a full piece in 15 min, then check it against the kit. Other days: learn 10 phrases and outline one topic. |
 | Translation | 10 min | Translate one short Bangla news paragraph (a banking or economy story) into English. |
 | Statistics | 15 min | Mean, median, mode; range, variance, SD and CV; quartiles; basic probability; correlation and regression basics; frequency tables and grouped data. |
-| General math | 20 min | Percentage, profit and loss, simple and compound interest, ratio, average, time and work, speed and distance, simple algebra, series. Do 5 problems a day. |
+| General math | 20 min | Percentage, profit and loss, simple and compound interest, ratio, average, time and work (pipes and cisterns), speed and distance, ages, simple algebra, series, **basic integration and differentiation** (the 2025 paper had a definite integral), and simple probability. Do 5 problems a day. |
 
 Focus-writing technique, word choice and topic facts are in [the focus-writing kit](../BB-AD-ICT-2026/17-Written-English/focus-writing-kit.md).
 
