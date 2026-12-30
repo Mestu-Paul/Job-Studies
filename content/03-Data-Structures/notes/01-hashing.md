@@ -113,11 +113,85 @@ Final table:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Key | — | — | 41 | — | — | 18 | 44 | 59 | 32 | 22 | 31 | 73 | — |
 
-- Load factor α = 8 / 13 = **0.615**.
-- Key 31 needed **6 probes** (slots 5 to 10).
-- **Unsuccessful search** for 70: 70 mod 13 = 5 → check 5, 6, 7, 8, 9, 10, 11 → slot 12 is **empty**, so the search stops there: 70 is not in the table. A search stops at the first empty slot.
+Now four things that exams ask about this table. Each one is explained step by step below.
 
-**Primary clustering.** Look at slots 5–11: one long run of full slots. Any key that hashes anywhere into this run must walk to its end, and then the run grows by one. Long runs grow faster and faster. This is the main weakness of linear probing.
+#### (a) Load factor: how full is the table?
+
+**Load factor α = number of keys stored ÷ number of slots.**
+
+Here 8 keys sit in 13 slots: α = 8 / 13 = **0.615**. In plain words, the table is about **62% full**; 5 slots are still empty (0, 1, 3, 4, 12).
+
+Why it matters: the fuller the table, the more likely a new key lands on a full slot and has to keep walking. At 62% full this table already has long walks (see 31 below). Section 5 says what to do when α gets too high.
+
+#### (b) Probes: how many slots did a key have to look at?
+
+A **probe** is **one look at one slot**. If the slot you look at is empty, you stop (insert there). If it is full, that look was a **collision**, and you move to the next slot and probe again.
+
+- A key that finds its home slot empty needs **1 probe** (for example 18 → slot 5, empty, done).
+- A key that hits full slots needs more.
+
+**Key 31, step by step.** When 31 arrives, these keys are already in the table: 41 (slot 2), 18 (5), 22 (9), 44 (6), 59 (7), 32 (8). Its home slot is 31 mod 13 = 5.
+
+| Probe no. | Slot looked at | What is there | Result |
+|---|---|---|---|
+| 1 | 5 | 18 | full → collision, move on |
+| 2 | 6 | 44 | full → collision, move on |
+| 3 | 7 | 59 | full → collision, move on |
+| 4 | 8 | 32 | full → collision, move on |
+| 5 | 9 | 22 | full → collision, move on |
+| 6 | 10 | empty | **insert 31 here** |
+
+So 31 needed **6 probes**, and 5 of them were collisions. Compare 18 or 41, which needed only 1 probe each.
+
+#### (c) Searching: why a search stops at the first empty slot
+
+Searching follows **exactly the same path** as inserting: start at the home slot and step forward one slot at a time.
+
+**Successful search for 73.** Home slot = 73 mod 13 = 8.
+
+| Probe | Slot | What is there | Result |
+|---|---|---|---|
+| 1 | 8 | 32 | not 73, go on |
+| 2 | 9 | 22 | not 73, go on |
+| 3 | 10 | 31 | not 73, go on |
+| 4 | 11 | 73 | **found** (4 probes) |
+
+**Unsuccessful search for 70** (70 was never inserted). Home slot = 70 mod 13 = 5.
+
+| Probe | Slot | What is there | Result |
+|---|---|---|---|
+| 1 | 5 | 18 | not 70, go on |
+| 2 | 6 | 44 | not 70, go on |
+| 3 | 7 | 59 | not 70, go on |
+| 4 | 8 | 32 | not 70, go on |
+| 5 | 9 | 22 | not 70, go on |
+| 6 | 10 | 31 | not 70, go on |
+| 7 | 11 | 73 | not 70, go on |
+| 8 | 12 | empty | **stop: 70 is not in the table** (8 probes) |
+
+**Why is it safe to stop at the empty slot?** Think about how 70 would have been inserted if it were in the table: it would have started at slot 5, walked forward, and been placed in the **first empty slot** it met. Slot 12 is empty, so 70 would have been placed at slot 12 or earlier. We have checked every slot from 5 to 11 and 70 is not there, and slot 12 is empty, so 70 cannot be anywhere in the table. Looking further would be wasted work.
+
+Notice the cost: an unsuccessful search (8 probes) is usually **slower** than a successful one, because it must walk to the end of the run of full slots.
+
+#### (d) Primary clustering: why the full slots keep bunching together
+
+A **cluster** is a run of full slots next to each other. In the final table:
+
+```
+slot:  0   1   2   3   4   5   6   7   8   9   10  11  12
+       .   .  [41] .   .  [18][44][59][32][22][31][73]  .
+                          |<------- one cluster ------>|
+```
+
+Slots 5 to 11 form one cluster of 7 full slots in a row.
+
+**Why it is a problem.** Suppose the next key is **57**. Its home slot is 57 mod 13 = 5. With linear probing it must probe 5, 6, 7, 8, 9, 10, 11 (all full) and finally slot 12: **8 probes**. It is placed in slot 12, so the cluster becomes slots 5 to 12, one slot longer.
+
+Now compare a key whose home slot is outside the cluster, such as **42** (42 mod 13 = 3): slot 3 is empty, so **1 probe**.
+
+**Why big clusters grow faster.** A key lands in the cluster if its home slot is **any** of the cluster's slots. A cluster of 7 slots catches 7 of the 13 possible home slots, and every key it catches is placed at the cluster's end, making it longer still. A single full slot catches only 1 home slot. So the longer a cluster is, the more keys it attracts and the faster it grows: big clusters get bigger. This is called **primary clustering**, and it is the main weakness of linear probing.
+
+**How the other methods help.** With **quadratic probing**, 57 would jump instead of walking: slot 5 (full), 5 + 1 = 6 (full), 5 + 4 = 9 (full), 5 + 9 = 14 mod 13 = **1** (empty). It lands in slot 1, **outside** the cluster, after 4 probes, and the cluster does not grow. Double hashing (section 4.3) spreads keys out even more.
 
 ### 4.2 Quadratic probing
 
