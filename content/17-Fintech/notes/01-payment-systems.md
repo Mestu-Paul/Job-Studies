@@ -2,7 +2,7 @@
 
 This note covers fintech basics and the payment systems that banks in Bangladesh use every day: cheque clearing, BEFTN, NPSB, RTGS, Binimoy, Bangla QR, MFS, cards and SWIFT. Bank IT written exams ask these as "explain" or "compare" questions, often set in a bank scenario ("a customer wants to send Tk 50 lakh today; which system?").
 
-Read sections 1 to 9 to understand. Section 10 holds the exam answer templates. Blockchain, CBDC and big data are in the next note.
+Read sections 1 to 9 to understand. Section 10 holds the exam answer templates. Open banking, AI, blockchain and CBDC are in [note 02](02-open-banking-ai-blockchain-cbdc.md); big data and data security are in [note 03](03-big-data-data-security.md).
 
 > Figures such as limits, session times and launch dates come from public sources and can change. Lines marked **(check latest)** are worth a quick look at the Bangladesh Bank website before the exam.
 
@@ -188,6 +188,7 @@ Bank apps, MFS wallets and PSPs were separate islands. Sending money from a bKas
 - Goal: **interoperability**, meaning any account or wallet can pay any other.
 - Connects **banks, MFS providers and PSPs**.
 - Supports a cashless economy and financial inclusion.
+- **Next step:** Bangladesh Bank plans an **Inclusive Instant Payment System (IIPS)** to join banks, MFS and other institutions on one real-time platform. It is based on the open-source Mojaloop software, with a target of **July 2027**. **(check latest)**
 
 ### 7.2 Bangla QR
 

@@ -146,7 +146,11 @@ Do these questions and nothing else on the first pass. For each one, be able to 
 
 ### 5.1 Fintech, payment systems, CBDC, big data, data security (FIN) — Tier A
 
-Note: [Fintech and payment systems](../content/17-Fintech/notes/01-payment-systems.md) covers the fintech basics and payments items below.
+Notes, one per part of the list below:
+
+- [01 Fintech and payment systems](../content/17-Fintech/notes/01-payment-systems.md): fintech basics (Q1, Q2, Q16) and payments.
+- [02 Open banking, AI, blockchain and CBDC](../content/17-Fintech/notes/02-open-banking-ai-blockchain-cbdc.md): Q13, Q15, blockchain and CBDC.
+- [03 Big data and data security](../content/17-Fintech/notes/03-big-data-data-security.md): big data and data security.
 
 - **Fintech basics:**
   - Q1: what fintech is, its components and its uses in banking.
