@@ -145,6 +145,9 @@ If you fall behind, drop the C-tier topics first and keep the mocks.
 Do these questions and nothing else on the first pass. For each one, be able to write a definition, a diagram or table, and one example.
 
 ### 5.1 Fintech, payment systems, CBDC, big data, data security (FIN) — Tier A
+
+Note: [Fintech and payment systems](../content/17-Fintech/notes/01-payment-systems.md) covers the fintech basics and payments items below.
+
 - **Fintech basics:**
   - Q1: what fintech is, its components and its uses in banking.
   - Q2: digital banking vs traditional banking vs fintech.

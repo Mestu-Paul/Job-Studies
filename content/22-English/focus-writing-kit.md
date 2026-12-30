@@ -158,7 +158,7 @@ Mix and match points between topics.
     - BEFTN (electronic fund transfer, 2011)
     - NPSB (card and online interbank switch, 2012)
     - RTGS (real-time large-value payments, 2015)
-  - Bangla QR (2023) is a single interoperable QR standard.
+  - Bangla QR is a single interoperable QR standard (piloted 2023, mandatory at merchant points from July 2026).
   - Binimoy (2022) links banks and MFS for interoperable transfers.
   - Bangladesh Bank issued a digital bank guideline in 2023.
 - **+:**
