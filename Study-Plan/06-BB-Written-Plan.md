@@ -117,26 +117,28 @@ Bangladesh Bank is a bank, so bank-flavoured ICT gets the most weight. These top
 
 Hours follow your usual schedule: 3 hours Sunday to Thursday, 7 hours Friday and Saturday. Every day also has the **daily English and math block** in section 6. On 3-hour days, that block takes about 45 min.
 
-| Date | Day | Hours | ICT work | Also |
-|---|---|---|---|---|
-| 29 Dec | Tue | ~1 | Read this plan and the focus-writing kit | Write one practice paragraph |
-| 30 Dec | Wed | 3 | **Fintech and payment systems** (FIN list, first half) | Daily block |
-| 31 Dec | Thu | 3 | **CBDC, blockchain, big data, data security** (FIN list, second half) | Daily block |
-| 1 Jan | Fri | 7 | **Cybersecurity and cryptography** (SEC list) | Full focus-writing piece 1 (timed) |
-| 2 Jan | Sat | 7 | **Networking** (repo notes) and **data communication formulas** (DC list) | Focus-writing piece 2, statistics revision |
-| 3 Jan | Sun | 3 | **DBMS theory**: keys, normalization, ACID, transactions, indexing | Daily block |
-| 4 Jan | Mon | 3 | **DBMS SQL**: queries, joins, GROUP BY, trigger, procedure | Daily block |
-| 5 Jan | Tue | 3 | **OOP Java**: pillars, abstract class vs interface, exceptions, threads, bank programs | Daily block |
-| 6 Jan | Wed | 3 | **C programs** (30 listed) and structured programming | Daily block |
-| 7 Jan | Thu | 3 | **Data structures**: lists, stack and queue, trees, heap, hashing | Daily block |
-| 8 Jan | Fri | 7 | **Algorithms** (sorting, graphs, greedy, DP, complexity) and **digital logic** (C tier) | Focus-writing piece 3 |
-| 9 Jan | Sat | 7 | **OS** maths and core theory; then **Mock 1** (3 h, timed) | Mark the mock honestly |
-| 10 Jan | Sun | 3 | **Cloud, virtualization, data centre** (CLOUD list) | Daily block |
-| 11 Jan | Mon | 3 | **Client-server, web, secure programming** (WEB list); skim PRAC | Daily block |
-| 12 Jan | Tue | 3 | **Software engineering** and **emerging technologies** | Daily block |
-| 13 Jan | Wed | 3 | **Mock 2** (full, timed) and fixing weak spots | — |
-| 14 Jan | Thu | 3 | Revision only: must-know lists, formula sheet, focus-writing phrases. Sleep early. | — |
-| 15 Jan | Fri | — | **Exam** | — |
+**Alternating plan (changed on 30 Dec).** A day on a topic you already know is followed by a day on a less-known topic, so confidence stays up and no stretch gets boring. On 7-hour days you do one of each. Known: data structures, C, OOP, DBMS, OS, algorithms. Less known: security, networking, fintech, cloud, web, software engineering, digital logic.
+
+| Date | Day | Hours | Known topic (confidence) | Less-known topic | Also |
+|---|---|---|---|---|---|
+| 29 Dec | Tue | ~1 | — | Read this plan and the focus-writing kit | Practice paragraph |
+| 30 Dec | Wed | 3 | — | **Fintech and payment systems** (done) | Daily block |
+| 31 Dec | Thu | 3 | **Data structures**: heap, hashing (linear probing), tree to array, stack/queue, BST | — | Daily block |
+| 1 Jan | Fri | 7 | **C programs** (30 listed): arrays, LCM/GCD, max, common elements, strings | **Cybersecurity and cryptography** (SEC list) | Focus-writing piece (timed) |
+| 2 Jan | Sat | 7 | **OOP Java**: overloading/overriding/hiding, abstract vs interface, exceptions, bank account class | **Networking** and **delay/RTT maths** (DC formulas) | Focus-writing piece, statistics revision |
+| 3 Jan | Sun | 3 | **DBMS theory**: keys, normalization, schema decomposition, ACID, indexing | — | Daily block |
+| 4 Jan | Mon | 3 | — | **Fintech rest**: blockchain, CBDC, big data (skim list), open banking | Daily block |
+| 5 Jan | Tue | 3 | **DBMS SQL**: queries, joins, GROUP BY, trigger, procedure | — | Daily block |
+| 6 Jan | Wed | 3 | — | **Cloud, virtualization, data centre** (CLOUD list) | Daily block |
+| 7 Jan | Thu | 3 | **OS**: Banker's algorithm, scheduling, paging maths, deadlock | — | Daily block |
+| 8 Jan | Fri | 7 | **Algorithms**: sorting, graphs, greedy, DP, complexity | **Client-server, web, secure programming** (WEB list); skim PRAC | Focus-writing piece |
+| 9 Jan | Sat | 7 | Quick review of all known topics | **Mock 1** (3 h, timed) | Mark the mock honestly |
+| 10 Jan | Sun | 3 | — | **Software engineering** and **emerging technologies** | Daily block |
+| 11 Jan | Mon | 3 | Fix Mock 1 weak spots | — | Daily block |
+| 12 Jan | Tue | 3 | — | **Digital logic** (truth table, K-map, conversions) and remaining data comm formulas | Daily block |
+| 13 Jan | Wed | 3 | **Mock 2** (full, timed) and fixing weak spots | | — |
+| 14 Jan | Thu | 3 | Revision only: must-know lists, formula sheet, focus-writing phrases. Sleep early. | | — |
+| 15 Jan | Fri | — | **Exam** | | — |
 
 If you fall behind, drop the C-tier topics first and keep the mocks.
 
@@ -492,7 +494,7 @@ Learn a 3-line definition and one banking use for each:
 |---|---|---|
 | Focus writing | 20 min | Mon/Wed/Fri: write a full piece in 15 min, then check it against the kit. Other days: learn 10 phrases and outline one topic. |
 | Translation | 10 min | Translate one short Bangla news paragraph (a banking or economy story) into English. |
-| Statistics | 15 min | Mean, median, mode; range, variance, SD and CV; quartiles; basic probability; correlation and regression basics; frequency tables and grouped data. |
+| Statistics | 15 min | Class 7–10 textbook level first: frequency table from raw data, mean (short-cut method), median, mode, histogram, pie chart, frequency polygon, ogive. Then range, variance, SD and CV; quartiles; basic probability; correlation and regression basics. Notes: [statistics](../content/21-Statistics/notes/01-statistics-written.md), section 10 for the school level. |
 | General math | 20 min | Percentage, profit and loss, simple and compound interest, ratio, average, time and work (pipes and cisterns), speed and distance, ages, simple algebra, series, **basic integration and differentiation** (the 2025 paper had a definite integral), and simple probability. Do 5 problems a day. |
 
 Focus-writing technique, word choice and topic facts are in [the focus-writing kit](../content/22-English/focus-writing-kit.md).

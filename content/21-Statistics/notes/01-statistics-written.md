@@ -447,6 +447,108 @@ Bank example: H₀ = "the transaction is genuine". Blocking a genuine customer i
 
 ---
 
+## 10. School statistics (Class 7–10 textbook style)
+
+The statistics part of a bank written paper is often at the level of the Class 7–10 (SSC) mathematics books: build a frequency table from raw data, find the mean, median and mode, and draw a histogram, pie chart, frequency polygon or ogive. These problems follow the textbook conventions below, which differ slightly from university books.
+
+### 10.1 From raw data to a frequency table
+
+**Raw data:** marks of 20 students:
+45, 52, 38, 61, 47, 52, 70, 55, 49, 52, 63, 41, 58, 52, 66, 44, 57, 50, 39, 68
+
+**Step 1: Range.** In the textbook, **Range = (highest − lowest) + 1** = (70 − 38) + 1 = **33**. (University books often drop the +1; follow the textbook in an SSC-style question and write the formula you use.)
+
+**Step 2: Number of classes** = Range / class interval. With a class interval of 10: 33 / 10 = 3.3, so take **4 classes** (always round **up**).
+
+**Step 3: Tally and count.** Put a tally mark (I) for each value; every fifth mark is drawn across the four before it, written here as IIII/ (a bundle of five).
+
+| Class | Tally | Frequency |
+|---|---|---|
+| 35–44 | IIII | 4 |
+| 45–54 | IIII/ III | 8 |
+| 55–64 | IIII/ | 5 |
+| 65–74 | III | 3 |
+| **Total** | | **20** |
+
+**Ungrouped answers from the same raw data:**
+- Mean = 1059 / 20 = **52.95**
+- Median: arrange in order; n = 20 is even, so the median = average of the 10th and 11th values = (52 + 52) / 2 = **52**
+- Mode = **52** (it appears 4 times)
+
+### 10.2 Classes with gaps: use class boundaries
+
+Classes such as 31–40, 41–50 have a gap of 1 between them (40 and 41). For the median, mode and graphs, convert them to **class boundaries** by subtracting 0.5 from each lower limit and adding 0.5 to each upper limit: 31–40 becomes 30.5–40.5. Mid-values stay the same: (31 + 40) / 2 = 35.5.
+
+**SSC-style example:** marks of 50 students.
+
+| Class | Boundaries | f | Mid x | fx | cf |
+|---|---|---|---|---|---|
+| 31–40 | 30.5–40.5 | 6 | 35.5 | 213.0 | 6 |
+| 41–50 | 40.5–50.5 | 10 | 45.5 | 455.0 | 16 |
+| 51–60 | 50.5–60.5 | 15 | 55.5 | 832.5 | 31 |
+| 61–70 | 60.5–70.5 | 11 | 65.5 | 720.5 | 42 |
+| 71–80 | 70.5–80.5 | 8 | 75.5 | 604.0 | 50 |
+| | | **50** | | **2825** | |
+
+**Mean (direct method):** 2825 / 50 = **56.5**
+
+**Mean (short-cut method)**, the method the textbook asks for by name: take the assumed mean a = 55.5, h = 10, uᵢ = (xᵢ − a) / h = −2, −1, 0, 1, 2.
+Σfu = −12 − 10 + 0 + 11 + 16 = 5.
+Mean = a + (Σfu / n) × h = 55.5 + (5/50) × 10 = **56.5**. The same answer.
+
+**Median:** n/2 = 25 → the median class is 51–60 (cf reaches 31 there). Use its **lower boundary** L = 50.5, F_c = 16 (cf before), f_m = 15, h = 10.
+Median = L + (n/2 − F_c) × h / f_m = 50.5 + (25 − 16) × 10 / 15 = **56.5**
+
+**Mode:** the modal class is 51–60 (highest f = 15). f₁ = 15 − 10 = 5 (difference from the class before), f₂ = 15 − 11 = 4 (difference from the class after).
+Mode = L + f₁ / (f₁ + f₂) × h = 50.5 + 5 / 9 × 10 = **56.06**
+
+(The textbook writes the mode formula with f₁ and f₂ as these **differences**; it is the same formula as in section 3.3.)
+
+**The common mistake:** using 51 instead of 50.5 as L. That shifts the median and mode by 0.5 and loses marks.
+
+### 10.3 Graphs
+
+| Graph | How to draw | Used for |
+|---|---|---|
+| **Bar graph** | Separate bars of equal width with gaps; height = frequency | Categories (branch names, years) |
+| **Histogram** | Class boundaries on the x-axis, frequency on the y-axis; bars **touch** | Continuous grouped data |
+| **Frequency polygon** | Join the tops of the histogram bars at their **mid-points**; extend to the mid-points of an empty class at each end so it meets the x-axis | Comparing two distributions |
+| **Ogive** (cumulative frequency curve) | Plot cumulative frequency against the **upper boundary** of each class and join with a smooth curve, starting from the lower boundary of the first class at 0 | Finding the median (at n/2) and quartiles from the graph |
+| **Pie chart** | A circle split into sectors; **angle = (f / total) × 360°** | Parts of a whole |
+
+**Pie chart example:** a family's monthly spending of Tk 30,000: rent 9,000, food 12,000, education 4,500, others 4,500.
+
+| Item | Tk | Angle |
+|---|---|---|
+| Rent | 9,000 | 9,000/30,000 × 360 = **108°** |
+| Food | 12,000 | **144°** |
+| Education | 4,500 | **54°** |
+| Others | 4,500 | **54°** |
+| Total | 30,000 | **360°** (check) |
+
+In the exam, draw the angles with a protractor, label each sector, and give the chart a title.
+
+**Median from an ogive:** draw the ogive, find n/2 on the cumulative frequency axis, go across to the curve and down to the x-axis. The reading is the median. Q1 and Q3 are read the same way at n/4 and 3n/4.
+
+### 10.4 Quick practice (Class 8–10 level)
+
+1. The ages of 10 employees are 25, 31, 28, 25, 40, 35, 25, 30, 33, 28. Find the range (textbook method), mean, median and mode.
+2. Make a frequency table with class interval 5 for: 12, 18, 25, 14, 21, 16, 29, 23, 19, 15, 27, 22, 13, 24, 20.
+3. Classes 21–30, 31–40, 41–50, 51–60 have frequencies 5, 12, 8, 5. Find the mean by the short-cut method, and the median and mode.
+4. In a class of 40 students, 10 like football, 16 cricket, 8 badminton and 6 chess. Find the angle of each sector of a pie chart.
+
+<details>
+<summary>Answers</summary>
+
+1. Ordered: 25, 25, 25, 28, 28, 30, 31, 33, 35, 40. Range = (40 − 25) + 1 = 16. Mean = 300 / 10 = 30. Median = (28 + 30) / 2 = 29. Mode = 25.
+2. Range = (29 − 12) + 1 = 18 → 18 / 5 = 3.6 → 4 classes: 12–16: 12, 14, 16, 15, 13 → 5; 17–21: 18, 21, 19, 20 → 4; 22–26: 25, 23, 22, 24 → 4; 27–31: 29, 27 → 2. Total 15.
+3. n = 30, mid-values 25.5, 35.5, 45.5, 55.5. a = 35.5, u = −1, 0, 1, 2 → Σfu = −5 + 0 + 8 + 10 = 13 → mean = 35.5 + (13/30) × 10 = **39.83**. Median: n/2 = 15, cf 5, 17 → class 31–40, L = 30.5 → 30.5 + (15 − 5) × 10 / 12 = **38.83**. Mode: modal class 31–40, f₁ = 12 − 5 = 7, f₂ = 12 − 8 = 4 → 30.5 + 7/11 × 10 = **36.86**.
+4. Football 10/40 × 360 = 90°, cricket 144°, badminton 72°, chess 54°.
+
+</details>
+
+---
+
 ## Formula sheet
 
 | Measure | Formula |
