@@ -172,39 +172,170 @@ This is a **different, but also valid**, min-heap. Both methods are correct; if 
 
 ### What happens
 
-To sort in **ascending** order, use a **max-heap**:
-1. **Build** a max-heap from the array (bottom-up).
-2. **Swap** the root (the largest) with the **last** element of the heap. The largest is now in its final place at the end.
-3. Reduce the heap size by one (the end part is the sorted part) and **sift down** the new root.
-4. Repeat steps 2–3 until the heap has one element.
+Heap sort has two phases. To sort in **ascending** order, use a **max-heap**.
+
+- **Phase 1:** build a max-heap from the array (bottom-up, section 4.1). This is done **once**.
+- **Phase 2:** take out the largest number again and again. This is done **n − 1 times**.
 
 (For descending order, use a min-heap.)
 
-### Worked example: sort [4, 10, 3, 5, 1, 8]
+### Phase 1: build the max-heap for [20, 50, 10, 40, 30, 60]
 
-**Phase 1: build a max-heap.** n = 6, last non-leaf = index 2.
+n = 6, so the last non-leaf is index ⌊6/2⌋ − 1 = **2**. Go from index 2 back to index 0.
 
-| Step | Action | Array |
+```
+Start                  i = 2: 10 ↔ 60         i = 0: 20 ↔ 60
+
+       20                     20                     60
+     /    \                 /    \                 /    \
+   50      10             50      60             50      20
+  /  \    /              /  \    /              /  \    /
+40   30  60            40   30  10            40   30  10
+```
+
+- **i = 2 (10):** its child 60 is larger → swap.
+- **i = 1 (50):** its children 40 and 30 are smaller → no swap.
+- **i = 0 (20):** its children are 50 and 60. The larger is 60 → swap. Now 20 has one child, 10, which is smaller → stop.
+
+Max-heap: **[60, 50, 20, 40, 30, 10]**
+
+### Phase 2: the idea
+
+This array is a heap, but it is **not sorted**. A max-heap promises only one thing: **the largest number is at the root.** Phase 2 uses that one promise again and again.
+
+Think of a pile of boxes where the heaviest is always on top. Take the top box and put it at the far end of the shelf. Rearrange the pile so that the next heaviest comes to the top. Take it, and put it just before the first one. When the pile is finished, the shelf is in order.
+
+Every round has the same three moves:
+
+| Move | What you do | Why |
 |---|---|---|
-| start | | [4, 10, 3, 5, 1, 8] |
-| i = 2 (3) | children 8 → swap 3 and 8 | [4, 10, 8, 5, 1, 3] |
-| i = 1 (10) | children 5, 1 → 10 is larger, no swap | [4, 10, 8, 5, 1, 3] |
-| i = 0 (4) | children 10, 8 → swap with 10 | [10, 4, 8, 5, 1, 3] |
-| | 4 now at index 1, children 5, 1 → swap with 5 | [10, 5, 8, 4, 1, 3] |
+| **1. Swap** | Exchange the root with the **last** node of the heap | The largest goes to the end, where it belongs |
+| **2. Cut** | Remove that last node from the heap (size − 1) | It is finished and must not move again |
+| **3. Sift down** | Move the new root down until the heap is correct | A small number is now on top, so the rule is broken there |
 
-Max-heap: **[10, 5, 8, 4, 1, 3]**
+In the trees below, **[60]** in brackets means "finished, no longer part of the heap". In the arrays, everything **after the bar |** is finished.
 
-**Phase 2: repeatedly move the max to the end.** The part after "|" is sorted.
+### Phase 2: every round with trees
 
-| Step | Swap root with last | Sift down | Array |
+#### Round 1: 60 goes to its place
+
+```
+Heap                   Swap 60 ↔ 10, cut
+
+       60                     10
+     /    \                 /    \
+   50      20             50      20
+  /  \    /              /  \
+40   30  10            40   30 [60]
+```
+
+60 and 10 change places, and 60 is cut off. Array: [10, 50, 20, 40, 30 | **60**]
+
+Now 10 is on top, which is wrong. Sift it down:
+
+```
+Sift: 10 ↔ 50          Sift: 10 ↔ 40
+
+       50                     50
+     /    \                 /    \
+   10      20             40      20
+  /  \                   /  \
+40   30                10   30
+```
+
+- 10 has children 50 and 20. The **larger** is 50 → swap.
+- 10 now has children 40 and 30. The larger is 40 → swap.
+- 10 has no children → stop.
+
+Heap again: [50, 40, 20, 10, 30 | **60**]. The next largest, 50, has come to the root by itself.
+
+#### Round 2: 50 goes to its place
+
+```
+Heap                   Swap 50 ↔ 30, cut      Sift: 30 ↔ 40
+
+       50                     30                     40
+     /    \                 /    \                 /    \
+   40      20             40      20             30      20
+  /  \                   /                      /
+10   30                10  [50]               10
+```
+
+- Swap 50 and 30, then cut 50.
+- 30 has children 40 and 20. The larger is 40 → swap.
+- 30 now has only one child, 10, which is smaller → stop. (50 is not its child any more, because it was cut.)
+
+Array: [40, 30, 20, 10 | **50, 60**]
+
+#### Round 3: 40 goes to its place
+
+```
+Heap                   Swap 40 ↔ 10, cut      Sift: 10 ↔ 30
+
+       40                     10                     30
+     /    \                 /    \                 /    \
+   30      20             30      20             10      20
+  /
+10                     [40]
+```
+
+- Swap 40 and 10, then cut 40.
+- 10 has children 30 and 20. The larger is 30 → swap. No children left → stop.
+
+Array: [30, 10, 20 | **40, 50, 60**]
+
+#### Round 4: 30 goes to its place
+
+```
+Heap                   Swap 30 ↔ 20, cut
+
+       30                     20
+     /    \                 /
+   10      20             10     [30]
+```
+
+- Swap 30 and 20, then cut 30.
+- 20 has one child, 10, which is smaller → **no sift needed**.
+
+Array: [20, 10 | **30, 40, 50, 60**]
+
+#### Round 5: 20 goes to its place
+
+```
+Heap                   Swap 20 ↔ 10, cut
+
+       20                     10
+     /
+   10                    [20]
+```
+
+- Swap 20 and 10, then cut 20. Only 10 is left, and it is already in its place.
+
+**Sorted: [10, 20, 30, 40, 50, 60]**
+
+### Phase 2 in one table
+
+Write this table in the exam, and draw the tree for the first one or two rounds.
+
+| Round | Swap root and last | Sift down | Array (heap \| finished) |
 |---|---|---|---|
-| 1 | 10 ↔ 3 | 3 → swap with 8 | [8, 5, 3, 4, 1 \| 10] |
-| 2 | 8 ↔ 1 | 1 → swap with 5, then with 4 | [5, 4, 3, 1 \| 8, 10] |
-| 3 | 5 ↔ 1 | 1 → swap with 4 | [4, 1, 3 \| 5, 8, 10] |
-| 4 | 4 ↔ 3 | 3 > 1, no swap | [3, 1 \| 4, 5, 8, 10] |
-| 5 | 3 ↔ 1 | heap of one | [1 \| 3, 4, 5, 8, 10] |
+| start | | | [60, 50, 20, 40, 30, 10] |
+| 1 | 60 ↔ 10 | 10 ↔ 50, then 10 ↔ 40 | [50, 40, 20, 10, 30 \| 60] |
+| 2 | 50 ↔ 30 | 30 ↔ 40 | [40, 30, 20, 10 \| 50, 60] |
+| 3 | 40 ↔ 10 | 10 ↔ 30 | [30, 10, 20 \| 40, 50, 60] |
+| 4 | 30 ↔ 20 | none | [20, 10 \| 30, 40, 50, 60] |
+| 5 | 20 ↔ 10 | none | [10 \| 20, 30, 40, 50, 60] |
 
-**Sorted: [1, 3, 4, 5, 8, 10]**
+The heap side gets shorter by one each round, and the finished side grows by one.
+
+### Questions that usually cause confusion
+
+- **Why swap with the last node and not another one?** Two reasons. The end of the array is where the largest number belongs, and the last node is the only one you can cut without breaking the shape of a complete tree.
+- **Why sift only the root?** Only the root changed. The left and right subtrees are still correct heaps, so there is nothing to repair inside them.
+- **Why choose the larger child?** In round 1, if 10 were swapped with 20, then 20 would stand above 50. That breaks the max-heap rule.
+- **When do I stop sifting?** When the number is larger than its children, or when it has no children left **inside the heap**.
+- **Why n − 1 rounds and not n?** When one number is left, it must be the smallest, and it is already at the front.
+- **Why O(n log n)?** There are n − 1 rounds, and each sift goes down at most the height of the tree, which is log n.
 
 ### Key points
 
