@@ -259,6 +259,31 @@ To tell **full** from **empty**, the common textbook method keeps one slot unuse
 
 (Another common method keeps a `count` variable; then full is count == n.)
 
+**Circular queue in C** (compiled and run; it reproduces the worked example below):
+
+```c
+#define N 5
+int q[N];
+int front = 0, rear = 0;          /* empty when front == rear */
+
+int isEmpty(void) { return front == rear; }
+int isFull(void)  { return (rear + 1) % N == front; }
+
+void enqueue(int x) {
+    if (isFull()) { printf("Queue full, %d refused\n", x); return; }
+    rear = (rear + 1) % N;        /* move rear forward, wrapping round */
+    q[rear] = x;
+}
+
+int dequeue(void) {
+    if (isEmpty()) { printf("Queue empty\n"); return -1; }
+    front = (front + 1) % N;      /* move front forward, wrapping round */
+    return q[front];
+}
+```
+
+With N = 5 the queue holds at most **4** items, because one slot is kept empty to tell full from empty. A linked-list queue (front and rear pointers) has no such limit: see [linked list](09-linked-list.md), section 9.
+
 **Worked example** (n = 5, front = rear = 0, one slot kept empty, front points to the slot **before** the first item):
 
 | Operation | front | rear | Array (0–4) | Note |
