@@ -328,6 +328,9 @@ Write each one once by hand: 1, 2, 7, 11, 13, 14, 15, 17, 18, 34, 36, 38, 41, 42
 That covers factorial, GCD/LCM, palindrome, Fibonacci, Armstrong, primes, swap, base conversion, arrays, searches, sorts, matrix multiplication, string functions without the library, structs, files, recursion and malloc.
 
 ### 5.8 Data structures and algorithms (DS) — Tier A
+
+Quick reminder of every algorithm below, one idea each: [algorithm recall sheet](../content/03-Data-Structures/notes/06-algorithm-recall.md).
+
 - **Data structures:**
   - Q1–Q3: linear vs non-linear structures; array vs linked list; the types of linked list.
   - Q7–Q8 and Q10: stack and queue algorithms, and stack vs queue.
