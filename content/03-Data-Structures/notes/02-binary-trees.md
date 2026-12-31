@@ -28,6 +28,134 @@ Written exams ask trees as **procedures you show step by step**: store a complet
 | Skewed | Every node has only one child (it looks like a linked list) |
 | Balanced | Left and right subtree heights differ by at most 1 at every node (AVL) |
 
+### 1.1 Each kind with an example tree
+
+The rules overlap, so one tree can be several kinds at once. Test each example against every rule.
+
+**Example 1: perfect**
+
+```
+            1
+          /   \
+         2     3
+        / \   / \
+       4   5 6   7
+```
+
+- Every internal node (1, 2, 3) has exactly 2 children.
+- Every leaf (4, 5, 6, 7) is on the same level.
+- So it is **perfect**. A perfect tree is automatically full, complete and balanced too.
+- A perfect tree of height h has exactly 2ʰ⁺¹ − 1 nodes: here h = 2, so 7 nodes. It is a perfect "triangle"; no node can be added without starting a new level.
+
+**Example 2: complete, but not perfect**
+
+```
+            1
+          /   \
+         2     3
+        / \   /
+       4   5 6
+```
+
+- Levels 0 and 1 are full. The last level has 4, 5, 6 filled **from the left with no gap**; only the rightmost place (right child of 3) is empty.
+- So it is **complete**.
+- Not perfect: the last level is not full (3 of 4 places).
+- Not full: node 3 has only one child.
+
+**Example 3: not complete (a gap on the last level)**
+
+```
+            1
+          /   \
+         2     3
+        / \     \
+       4   5     7
+```
+
+- On the last level, the left child of 3 is missing, but its right child 7 exists. Reading left to right, there is a **gap before 7**.
+- So it is **not complete**. (Complete allows empty places only at the **right end** of the last level.)
+- Not full either: node 3 has one child.
+
+**Example 4: full, but not complete**
+
+```
+            1
+          /   \
+         2     3
+              / \
+             6   7
+```
+
+- Every node has 0 children (2, 6, 7) or 2 children (1, 3). So it is **full**.
+- Not complete: on the last level, the places under 2 are empty while 6 and 7 exist to their right. The gap is on the left.
+- Not perfect: leaves are on different levels (2 on level 1; 6 and 7 on level 2).
+
+**Example 5: complete, but not full**
+
+```
+          1
+        /   \
+       2     3
+      /
+     4
+```
+
+- Last level: 4 is at the leftmost place, nothing after it: **complete**.
+- Node 2 has exactly one child: **not full**.
+
+**Example 6: skewed (degenerate)**
+
+```
+   Right-skewed        Left-skewed
+   1                         1
+    \                       /
+     2                     2
+      \                   /
+       3                 3
+```
+
+- Every node has only one child. It behaves like a linked list: height = n − 1, so searching takes O(n).
+- Not full, not complete, not balanced (for 3 or more nodes).
+
+**Example 7: balanced, but not complete**
+
+```
+            1
+          /   \
+         2     3
+          \   /
+           5 6
+```
+
+- At every node, the left and right subtree heights differ by at most 1, so it is **balanced**.
+- Not complete: 2 has no left child, but 5 (its right child) exists. That is a gap.
+
+### 1.2 Summary of the examples
+
+| Example | Full | Perfect | Complete | Balanced |
+|---|---|---|---|---|
+| 1 | Yes | **Yes** | Yes | Yes |
+| 2 | No | No | **Yes** | Yes |
+| 3 | No | No | No | Yes |
+| 4 | **Yes** | No | No | Yes |
+| 5 | No | No | **Yes** | Yes |
+| 6 (skewed, 3 nodes) | No | No | No | No |
+| 7 | No | No | No | **Yes** |
+
+### 1.3 Perfect vs complete: the exact difference
+
+| Point | Perfect | Complete |
+|---|---|---|
+| Upper levels | All full | All full |
+| Last level | **Completely full** | Filled **from the left**; may be partly empty on the right |
+| Leaves | All on the same level | On the last level or the one above it |
+| Number of nodes, height h | Exactly 2ʰ⁺¹ − 1 (1, 3, 7, 15...) | Any number from 2ʰ to 2ʰ⁺¹ − 1 |
+| Relation | Every perfect tree is complete | A complete tree is perfect only when its last level is full |
+
+**One-line answer for the exam:** "A perfect binary tree has every level completely full; a complete binary tree has every level full except possibly the last, which is filled from left to right. So every perfect tree is complete, but not every complete tree is perfect."
+
+**Quick test for complete:** write the nodes in level order into an array (section 2). If there is **no empty slot between** filled slots, the tree is complete. Example 2 → [1, 2, 3, 4, 5, 6]: no gap, complete. Example 3 → [1, 2, 3, 4, 5, —, 7]: a gap before 7, not complete.
+
 **Formulas:**
 - Maximum nodes on level L (root = level 0): 2ᴸ.
 - Maximum nodes in a tree of height h: 2ʰ⁺¹ − 1.
