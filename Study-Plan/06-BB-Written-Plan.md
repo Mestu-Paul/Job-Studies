@@ -337,8 +337,8 @@ That covers factorial, GCD/LCM, palindrome, Fibonacci, Armstrong, primes, swap, 
 - **Sorting:**
   - Q16, Q20 and Q21: bubble, insertion and selection traces.
   - Q23: merge sort.
-  - Q26: quick sort.
-  - Q100: merge sort vs quick sort.
+  - Q26: quick sort. Note: [quick sort](../content/03-Data-Structures/notes/05-quick-sort.md).
+  - Q100: merge sort vs quick sort (section 7 of the same note).
   - the second Q26: building a heap.
 - **Searching and trees:**
   - Q32: binary search.

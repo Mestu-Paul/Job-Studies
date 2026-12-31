@@ -213,7 +213,7 @@ Max-heap: **[10, 5, 8, 4, 1, 3]**
 | Time (best, average, worst) | O(n log n) in every case |
 | Extra space | O(1): sorts inside the array (in-place) |
 | Stable? | **No**: equal keys can change order |
-| Compared with quick sort | Quick sort is usually faster in practice, but its worst case is O(n²); heap sort is never worse than O(n log n) |
+| Compared with [quick sort](05-quick-sort.md) | Quick sort is usually faster in practice, but its worst case is O(n²); heap sort is never worse than O(n log n) |
 | Compared with merge sort | Merge sort is stable but needs O(n) extra space |
 
 ---
