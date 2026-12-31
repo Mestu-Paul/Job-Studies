@@ -352,7 +352,7 @@ Quick reminder of every algorithm below, one idea each: [algorithm recall sheet]
   - Q35: BFS and DFS.
   - Q41: MST (Kruskal and Prim).
   - Q42: Dijkstra.
-  - Q43: why Bellman-Ford.
+  - Q43: why Bellman-Ford. Note: [Bellman-Ford](../content/03-Data-Structures/notes/08-bellman-ford.md), section 6.
 - **Greedy and DP:**
   - Q49: job sequencing.
   - Q51: Huffman coding. Note: [Huffman coding](../content/03-Data-Structures/notes/07-huffman-coding.md).

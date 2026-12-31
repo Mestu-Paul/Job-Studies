@@ -134,7 +134,7 @@ C ----8---- D
 - From A: A = 0, C = 1, B = 3 (through C, not 4), D = 8 (through B).
 - Trap: **no negative edges**.
 
-**25. Bellman-Ford ★★★ 📁** Relax **all** edges, V − 1 times. O(VE). Slower, but works with negative edges.
+**25. Bellman-Ford ★★★ 📁** Relax **all** edges, V − 1 times. O(VE). Slower, but works with negative edges. → [short note](08-bellman-ford.md)
 - Why Dijkstra fails: A→B 4, A→C 5, C→B −3. Dijkstra fixes B = 4 too early. The true answer is 5 − 3 = **2**.
 - If one more round still improves something, there is a **negative cycle**. Your snippet finds that cycle.
 
