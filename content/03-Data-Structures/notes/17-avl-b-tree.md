@@ -242,6 +242,8 @@ Final balance factors: BF(30) = 0, BF(20) = 0, BF(40) = −1. All within −1..+
 
 ## 5. B-tree
 
+To watch every insertion, split and range search step by step, open the animation: [B-tree and B+ tree, step by step](../interactive/b-tree-bplus-tree.html) (open the file in a browser).
+
 ### What happens
 
 Databases keep their indexes on disk (or SSD). Reading one disk block is slow compared with a comparison in memory, so the goal is **fewer block reads**, which means a **short and wide** tree. A B-tree stores **many keys in each node**, and one node fits one disk block. With hundreds of keys per node, a tree of height 3 or 4 can index billions of records.

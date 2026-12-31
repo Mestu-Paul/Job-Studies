@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B-tree and B+ tree, step by step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--grey:light-dark(#6b6b6b,#9a9a9a);--soft:light-dark(#f1f1f1,#1c1c1c);--line:light-dark(#d9d9d9,#333);--red:#e4002b;--blue:light-dark(#1f5fbf,#6fa3ff);--bluesoft:light-dark(#e3ecfa,#16253d);--redsoft:light-dark(#fde3e8,#3a1018)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px);border-top:6px solid var(--ink)}
+.band:first-child{border-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:17px;margin:0 0 8px}
+p{max-width:72ch;margin:0 0 12px}
+ul{max-width:72ch;margin:0 0 12px;padding-left:20px}
+.lead{font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.stage{border:2px solid var(--ink);padding:10px;overflow-x:auto;min-height:220px;background:var(--bg)}
+.stage svg{display:block;height:auto;max-width:100%;margin:0 auto}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+label{font-size:14px;color:var(--grey);display:grid;gap:4px}
+select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+input.keys{min-width:min(100%,340px)}
+input.num{width:90px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+button.primary{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.status{font-size:17px;font-weight:600;min-height:4.8em;margin:10px 0 0}
+.counter{font-size:14px;color:var(--grey);margin:6px 0 0}
+.error{color:var(--red);font-weight:600;min-height:1.6em;margin:0}
+.note{font-size:14px;color:var(--grey)}
+.fact{font-size:16px;border-left:4px solid var(--red);padding-left:12px;margin:18px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--grey);margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:18px;border:2px solid var(--grey)}
+.sw.path{border:3px solid var(--blue)}
+.sw.ins{background:var(--bluesoft);border-color:var(--blue)}
+.sw.over{background:var(--redsoft);border-color:var(--red)}
+.sw.newk{background:var(--blue);border-color:var(--blue)}
+.sw.upk{background:var(--red);border-color:var(--red)}
+.sw.found{background:var(--ink);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--grey);font-weight:600}
+
+/* tree drawing */
+.edge{stroke:var(--grey);stroke-width:2;fill:none}
+.link{stroke:var(--blue);stroke-width:2.5;fill:none}
+.link.on{stroke:var(--red);stroke-width:4}
+.box{fill:var(--bg);stroke:var(--grey);stroke-width:2}
+.node.path .box{stroke:var(--blue);stroke-width:4}
+.node.ins .box{fill:var(--bluesoft);stroke:var(--blue);stroke-width:3}
+.node.over .box{fill:var(--redsoft);stroke:var(--red);stroke-width:4}
+.node.split .box{stroke:var(--red);stroke-width:3;stroke-dasharray:7 5}
+.node.up .box{stroke:var(--red);stroke-width:4}
+.node.scan .box{fill:var(--bluesoft);stroke:var(--blue);stroke-width:4}
+.node.dim{opacity:.45}
+.cellsep{stroke:var(--grey);stroke-width:1.5}
+.k{font-size:19px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink);font-variant-numeric:tabular-nums}
+.kbg{fill:transparent}
+.kbg.new{fill:var(--blue)}
+.kbg.up{fill:var(--red)}
+.kbg.found{fill:var(--ink)}
+.k.new,.k.up{fill:#fff}
+.k.found{fill:var(--bg)}
+.leaflabel{font-size:13px;fill:var(--blue);font-weight:600}
+.empty{font-size:18px;fill:var(--grey);text-anchor:middle}
+@media (prefers-reduced-motion:no-preference){.node{transition:opacity .25s}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<h1>B-tree and B+ tree, step by step</h1>
+<p class="lead">Both trees keep <b>many keys in one node</b>, so they stay short and wide. Databases use them for indexes, because each node is one disk block and fewer levels means fewer slow disk reads. Watch the same keys go into both trees, then compare a range search.</p>
+<p>Use the shared settings below. The default keys and order match the worked example in <a href="../notes/17-avl-b-tree.md">the AVL and B-tree note</a>, section 5.</p>
+<div class="controls">
+<label>Order m (max children per node)
+<select id="order">
+<option value="3" selected>3 (max 2 keys per node)</option>
+<option value="4">4 (max 3 keys per node)</option>
+<option value="5">5 (max 4 keys per node)</option>
+</select></label>
+<label>Keys to insert, in order
+<input id="keys" class="keys" value="10, 20, 30, 40, 50, 60, 70" inputmode="numeric" autocomplete="off"></label>
+<button id="build" class="primary">Build both trees</button>
+<button id="sample">Longer example</button>
+</div>
+<p class="error" id="err" role="alert"></p>
+<div class="legend" aria-hidden="true">
+<span><i class="sw path"></i>search path</span>
+<span><i class="sw ins"></i>key placed here</span>
+<span><i class="sw over"></i>overflow: too many keys</span>
+<span><i class="sw newk"></i>new key</span>
+<span><i class="sw upk"></i>key sent up to parent</span>
+<span><i class="sw found"></i>key in range</span>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>1. B-tree insertion</h2>
+<div class="grid">
+<div>
+<div class="stage" id="bStage"></div>
+<div class="controls">
+<button data-act="first" data-p="b">⏮ Start</button>
+<button data-act="prev" data-p="b">◀ Back</button>
+<button data-act="play" data-p="b" class="primary" aria-pressed="false">▶ Play</button>
+<button data-act="next" data-p="b">Next ▶</button>
+<button data-act="last" data-p="b">End ⏭</button>
+</div>
+<p class="status" id="bStatus" aria-live="polite"></p>
+<p class="counter" id="bCount"></p>
+</div>
+<div>
+<h3>Rules of a B-tree of order m</h3>
+<ul>
+<li>A node holds at most <b>m − 1 keys</b> and has at most <b>m children</b>.</li>
+<li>Keys inside a node are sorted. A node with k keys has k + 1 children, and the keys separate their ranges.</li>
+<li>Every node except the root has at least ⌈m/2⌉ children.</li>
+<li><b>All leaves are on the same level.</b></li>
+</ul>
+<h3>What to watch</h3>
+<ul>
+<li>A new key always goes into a <b>leaf</b>.</li>
+<li>When a node gets one key too many, it <b>splits</b>: the <b>middle key moves up</b> (red) and <b>leaves</b> the node.</li>
+<li>The tree grows taller only when the <b>root</b> splits, so it grows at the top and every leaf stays at the same depth.</li>
+<li>Each key appears <b>exactly once</b> in the whole tree.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>2. B+ tree insertion (same keys)</h2>
+<div class="grid">
+<div>
+<div class="stage" id="pStage"></div>
+<div class="controls">
+<button data-act="first" data-p="p">⏮ Start</button>
+<button data-act="prev" data-p="p">◀ Back</button>
+<button data-act="play" data-p="p" class="primary" aria-pressed="false">▶ Play</button>
+<button data-act="next" data-p="p">Next ▶</button>
+<button data-act="last" data-p="p">End ⏭</button>
+</div>
+<p class="status" id="pStatus" aria-live="polite"></p>
+<p class="counter" id="pCount"></p>
+</div>
+<div>
+<h3>Two changes from the B-tree</h3>
+<ul>
+<li><b>Every key lives in a leaf.</b> Internal nodes hold only <b>copies</b> of keys, used as signposts.</li>
+<li><b>Leaves are linked</b> left to right (blue arrows), like a sorted linked list.</li>
+</ul>
+<h3>What to watch</h3>
+<ul>
+<li>When a <b>leaf</b> splits, the first key of the right half is <b>copied</b> up. It <b>stays in the leaf</b> as well. Compare with the B-tree, where it moved out.</li>
+<li>When an <b>internal</b> node splits, its middle key <b>moves</b> up, exactly as in a B-tree.</li>
+<li>So some keys appear twice: once as a signpost, once in a leaf.</li>
+<li>Every search goes all the way down to a leaf, so every search takes the same number of steps.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>3. Range search: why databases choose the B+ tree</h2>
+<p>A bank asks: "list every account number from <i>low</i> to <i>high</i>". Run the same query on both trees and count the moves between nodes.</p>
+<div class="controls">
+<label>Low <input id="lo" class="num" value="25" inputmode="numeric"></label>
+<label>High <input id="hi" class="num" value="55" inputmode="numeric"></label>
+<button id="runRange" class="primary">Run range search</button>
+</div>
+<p class="error" id="rErr" role="alert"></p>
+<div class="two">
+<div>
+<h3>B-tree</h3>
+<div class="stage" id="rbStage"></div>
+<div class="controls">
+<button data-act="first" data-p="rb">⏮</button>
+<button data-act="prev" data-p="rb">◀ Back</button>
+<button data-act="play" data-p="rb" class="primary" aria-pressed="false">▶ Play</button>
+<button data-act="next" data-p="rb">Next ▶</button>
+</div>
+<p class="status" id="rbStatus" aria-live="polite"></p>
+<p class="counter" id="rbCount"></p>
+</div>
+<div>
+<h3>B+ tree</h3>
+<div class="stage" id="rpStage"></div>
+<div class="controls">
+<button data-act="first" data-p="rp">⏮</button>
+<button data-act="prev" data-p="rp">◀ Back</button>
+<button data-act="play" data-p="rp" class="primary" aria-pressed="false">▶ Play</button>
+<button data-act="next" data-p="rp">Next ▶</button>
+</div>
+<p class="status" id="rpStatus" aria-live="polite"></p>
+<p class="counter" id="rpCount"></p>
+</div>
+</div>
+<p class="fact">In the B-tree, the keys of a range are spread over leaves <b>and</b> internal nodes, so the search keeps going down and back up. In the B+ tree, it goes down once to the first leaf, then simply follows the leaf links to the right. On disk, every move is a block read, so the B+ tree wins on range queries and sorted listings.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>4. B tree vs B+ tree</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Point</th><th>B tree</th><th>B+ tree</th></tr></thead>
+<tbody>
+<tr><td>Where the data (record pointers) is</td><td>In every node</td><td>Only in leaves</td></tr>
+<tr><td>Internal nodes hold</td><td>Keys and data</td><td>Only keys, as signposts</td></tr>
+<tr><td>Each key appears</td><td>Once</td><td>In a leaf, and some also as a copy in an internal node</td></tr>
+<tr><td>Leaf split sends up</td><td>The middle key (it <b>moves</b>)</td><td>A copy of the right half's first key (it <b>stays</b> in the leaf)</td></tr>
+<tr><td>Leaves linked</td><td>No</td><td>Yes, in sorted order</td></tr>
+<tr><td>Single-key search</td><td>Can stop early at an internal node</td><td>Always ends at a leaf (same cost every time)</td></tr>
+<tr><td>Range query, sorted scan</td><td>Slow: down and up the tree</td><td>Fast: one descent, then walk the leaf links</td></tr>
+<tr><td>Keys per internal node</td><td>Fewer (data takes space)</td><td>More, so the tree is shorter</td></tr>
+<tr><td>Used in</td><td>Some file systems</td><td>Database indexes (MySQL InnoDB, PostgreSQL, Oracle), most file systems</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Split convention used here: the key at position ⌊k/2⌋ (0-based) of the overflowing node goes up. With an even number of keys, books differ on left or right middle; both are accepted if you say which one you use.</p>
+</div>
+</section>
+
+<script>
+"use strict";
+/* ---------- tree model ---------- */
+let uid = 0;
+const mk = (keys = [], children = [], leaf = true) => ({ id: ++uid, keys, children, leaf });
+const clone = n => n ? { id: n.id, keys: n.keys.slice(), children: n.children.map(clone), leaf: n.leaf } : null;
+const show = a => "[" + a.join(" ") + "]";
+
+function record(steps, root, msg, hl = {}, kh = {}, extra = {}) {
+  steps.push(Object.assign({ tree: clone(root), msg, hl, kh }, extra));
+}
+
+/* B-tree (plus = false) or B+ tree (plus = true) insertion, recording every step */
+function buildTree(keys, m, plus) {
+  uid = 0;
+  const steps = [], maxK = m - 1;
+  let root = null;
+  const kind = plus ? "B+ tree" : "B-tree";
+  record(steps, root, `Empty ${kind} of order ${m}: each node holds at most ${maxK} key${maxK > 1 ? "s" : ""} and has at most ${m} children. Press Next or Play.`);
+  for (const k of keys) {
+    if (!root) {
+      root = mk([k]);
+      record(steps, root, `Insert ${k}: the tree is empty, so ${k} becomes the first leaf, which is also the root.`, { [root.id]: "ins" }, { [root.id + ":" + k]: "new" });
+      continue;
+    }
+    /* walk down to the leaf */
+    const path = [];
+    let n = root, dup = false;
+    const hops = [];
+    for (;;) {
+      path.push(n);
+      if (!plus && n.keys.includes(k)) { dup = true; break; }
+      if (n.leaf) { if (n.keys.includes(k)) dup = true; break; }
+      let i = 0;
+      if (plus) { while (i < n.keys.length && k >= n.keys[i]) i++; }
+      else { while (i < n.keys.length && k > n.keys[i]) i++; }
+      hops.push(`${show(n.keys)} → child ${i + 1}`);
+      n = n.children[i];
+    }
+    const hp = {}; path.forEach(p => hp[p.id] = "path");
+    if (dup) { record(steps, root, `${k} is already in the tree, so it is skipped.`, hp); continue; }
+    if (hops.length) record(steps, root, `Insert ${k}: start at the root and compare to choose a child: ${hops.join(", ")}. This reaches the leaf ${show(n.keys)}.`, hp);
+    let i = 0; while (i < n.keys.length && k > n.keys[i]) i++;
+    n.keys.splice(i, 0, k);
+    if (n.keys.length <= maxK) {
+      record(steps, root, `${k} goes into the leaf in sorted order: ${show(n.keys)}. That is ${n.keys.length} of at most ${maxK} keys, so it fits. Done.`, { [n.id]: "ins" }, { [n.id + ":" + k]: "new" });
+      continue;
+    }
+    record(steps, root, `${k} goes into the leaf: ${show(n.keys)} now has ${n.keys.length} keys, one more than the maximum ${maxK}. Overflow, so the node must split.`, { [n.id]: "over" }, { [n.id + ":" + k]: "new" });
+    /* split upwards */
+    let cur = n, pi = path.length - 1;
+    while (cur.keys.length > maxK) {
+      const before = cur.keys.slice();
+      const mid = Math.floor(cur.keys.length / 2);
+      let up, right, msg;
+      if (plus && cur.leaf) {
+        right = mk(cur.keys.slice(mid), [], true);
+        cur.keys = cur.keys.slice(0, mid);
+        up = right.keys[0];
+        msg = `Leaf split: ${show(before)} → ${show(cur.keys)} and ${show(right.keys)}. A COPY of ${up}, the first key of the right leaf, goes up as a signpost; ${up} also STAYS in the leaf. The two leaves stay linked.`;
+      } else {
+        up = cur.keys[mid];
+        right = mk(cur.keys.slice(mid + 1), cur.leaf ? [] : cur.children.slice(mid + 1), cur.leaf);
+        cur.keys = cur.keys.slice(0, mid);
+        if (!cur.leaf) cur.children = cur.children.slice(0, mid + 1);
+        msg = `${cur.leaf ? "Leaf" : "Internal node"} split: ${show(before)} → ${show(cur.keys)}, ${up} moves UP, ${show(right.keys)}. ${up} leaves this level completely.`;
+      }
+      let parent = pi > 0 ? path[pi - 1] : null;
+      if (!parent) {
+        root = mk([up], [cur, right], false);
+        parent = root;
+        msg += ` There is no parent, so ${up} becomes a NEW ROOT and the tree grows one level taller.`;
+      } else {
+        const ci = parent.children.indexOf(cur);
+        parent.keys.splice(ci, 0, up);
+        parent.children.splice(ci + 1, 0, right);
+        msg += parent.keys.length > maxK
+          ? ` The parent becomes ${show(parent.keys)}: too many keys again, so it splits next.`
+          : ` The parent becomes ${show(parent.keys)}, which fits.`;
+      }
+      record(steps, root, msg, { [cur.id]: "split", [right.id]: "split", [parent.id]: parent.keys.length > maxK ? "over" : "up" }, { [parent.id + ":" + up]: "up" });
+      cur = parent; pi--;
+    }
+  }
+  const h = height(root);
+  record(steps, root, `Finished: ${keys.length} keys, height ${h} (${h + 1} level${h ? "s" : ""}). Every leaf is on the same level.${plus ? " Every key is in a leaf, and the leaves are linked left to right." : " Every key appears exactly once."}`);
+  return steps;
+}
+function height(n) { let h = 0; while (n && !n.leaf) { n = n.children[0]; h++; } return h; }
+function leavesOf(n, out = []) { if (!n) return out; if (n.leaf) out.push(n); else n.children.forEach(c => leavesOf(c, out)); return out; }
+
+/* range search on a finished tree */
+function rangeB(root, lo, hi) {
+  const steps = [], found = [];
+  let moves = 0;
+  const fk = n => { const o = {}; found.forEach(([id, k]) => o[id + ":" + k] = "found"); return o; };
+  const snap = (n, msg) => record(steps, root, msg, { [n.id]: "path" }, fk(), { moves, found: found.map(f => f[1]) });
+  function visit(n, from) {
+    moves++;
+    snap(n, from ? `Go down to ${show(n.keys)}.` : `Start at the root ${show(n.keys)}.`);
+    for (let i = 0; i < n.keys.length; i++) {
+      const key = n.keys[i];
+      if (!n.leaf && lo < key) {
+        visit(n.children[i], n);
+        moves++;
+        snap(n, `Back UP to ${show(n.keys)} to continue.`);
+      }
+      if (key > hi) { snap(n, `${key} > ${hi}: nothing further right can be in range. Stop here.`); return true; }
+      if (key >= lo) { found.push([n.id, key]); snap(n, `${key} is in the range: output it.`); }
+    }
+    if (!n.leaf && n.keys[n.keys.length - 1] < hi) {
+      if (visit(n.children[n.keys.length], n)) return true;
+      moves++;
+      snap(n, `Back UP to ${show(n.keys)}.`);
+    }
+    return false;
+  }
+  if (root) visit(root, null);
+  const last = steps[steps.length - 1];
+  if (last) last.msg += ` Result: ${found.map(f => f[1]).join(", ") || "none"}. Moves between nodes: ${moves}.`;
+  return steps;
+}
+function rangeP(root, lo, hi) {
+  const steps = [], found = [];
+  let moves = 0;
+  const fk = () => { const o = {}; found.forEach(([id, k]) => o[id + ":" + k] = "found"); return o; };
+  if (!root) return steps;
+  let n = root;
+  moves++;
+  record(steps, root, `Start at the root ${show(n.keys)} and go down towards ${lo}.`, { [n.id]: "path" }, {}, { moves });
+  while (!n.leaf) {
+    let i = 0; while (i < n.keys.length && lo >= n.keys[i]) i++;
+    n = n.children[i];
+    moves++;
+    record(steps, root, `Go down to ${show(n.keys)}.`, { [n.id]: n.leaf ? "scan" : "path" }, fk(), { moves });
+  }
+  const leaves = leavesOf(root);
+  let li = leaves.indexOf(n);
+  for (;;) {
+    const leaf = leaves[li];
+    let stop = false;
+    const got = [];
+    for (const key of leaf.keys) {
+      if (key > hi) { stop = true; break; }
+      if (key >= lo) { found.push([leaf.id, key]); got.push(key); }
+    }
+    record(steps, root, `Scan the leaf ${show(leaf.keys)}: ${got.length ? "output " + got.join(", ") : "nothing in range here"}.${stop ? ` Found a key > ${hi}, so stop.` : ""}`, { [leaf.id]: "scan" }, fk(), { moves, link: null });
+    if (stop || li === leaves.length - 1) break;
+    li++; moves++;
+    record(steps, root, `Follow the leaf link → to the next leaf ${show(leaves[li].keys)}. No need to go back up the tree.`, { [leaves[li].id]: "scan" }, fk(), { moves, link: li - 1 });
+  }
+  steps[steps.length - 1].msg += ` Result: ${found.map(f => f[1]).join(", ") || "none"}. Moves between nodes: ${moves}.`;
+  return steps;
+}
+
+/* ---------- drawing ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const CW = 46, CH = 42, LEVEL = 96, GAP = 26, PGAP = 40, PAD = 16;
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
+
+function draw(stage, step, plus) {
+  stage.textContent = "";
+  const t = step.tree;
+  if (!t) {
+    const s = el("svg", { viewBox: "0 0 400 120", width: 400, role: "img", "aria-label": "empty tree" }, stage);
+    el("text", { x: 200, y: 64, class: "empty" }, s).textContent = "(empty tree)";
+    return;
+  }
+  const gap = plus ? PGAP : GAP;
+  const nodeW = n => n.keys.length * CW;
+  const subW = n => { if (n.leaf) return (n._w = nodeW(n)); const s = n.children.reduce((a, c) => a + subW(c), 0) + gap * (n.children.length - 1); return (n._w = Math.max(nodeW(n), s)); };
+  subW(t);
+  let maxD = 0;
+  const place = (n, x0, d) => {
+    n._cx = x0 + n._w / 2; n._y = PAD + d * LEVEL; maxD = Math.max(maxD, d);
+    if (!n.leaf) {
+      const tot = n.children.reduce((a, c) => a + c._w, 0) + gap * (n.children.length - 1);
+      let x = x0 + (n._w - tot) / 2;
+      n.children.forEach(c => { place(c, x, d + 1); x += c._w + gap; });
+    }
+  };
+  place(t, PAD, 0);
+  const W = t._w + PAD * 2, H = PAD * 2 + maxD * LEVEL + CH + (plus ? 22 : 0);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, role: "img", "aria-label": step.msg }, stage);
+  el("defs", {}, svg).innerHTML = `<marker id="ah${plus ? "p" : "b"}${stage.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>`;
+  const gEdges = el("g", {}, svg), gNodes = el("g", {}, svg);
+  const hl = step.hl || {}, kh = step.kh || {};
+  const anyHl = Object.keys(hl).length > 0;
+  const drawNode = n => {
+    const w = nodeW(n), x = n._cx - w / 2, y = n._y;
+    if (!n.leaf) n.children.forEach((c, i) => el("path", { class: "edge", d: `M${x + i * CW} ${y + CH} L${c._cx} ${c._y}` }, gEdges));
+    const g = el("g", { class: "node " + (hl[n.id] || (anyHl && step.dim ? "dim" : "")) }, gNodes);
+    el("rect", { class: "box", x, y, width: w, height: CH }, g);
+    n.keys.forEach((k, i) => {
+      const c = kh[n.id + ":" + k] || "";
+      el("rect", { class: "kbg " + c, x: x + i * CW + 3, y: y + 3, width: CW - 6, height: CH - 6 }, g);
+      if (i) el("line", { class: "cellsep", x1: x + i * CW, y1: y, x2: x + i * CW, y2: y + CH }, g);
+      el("text", { class: "k " + c, x: x + i * CW + CW / 2, y: y + CH / 2 }, g).textContent = k;
+    });
+    if (!n.leaf) n.children.forEach(drawNode);
+  };
+  drawNode(t);
+  if (plus) {
+    const lv = leavesOf(t);
+    lv.forEach((a, i) => {
+      if (i === lv.length - 1) return;
+      const b = lv[i + 1];
+      const x1 = a._cx + nodeW(a) / 2, x2 = b._cx - nodeW(b) / 2, y = a._y + CH / 2;
+      const p = el("path", { class: "link" + (step.link === i ? " on" : ""), d: `M${x1 + 2} ${y} L${x2 - 3} ${y}`, "marker-end": `url(#ahp${stage.id})` }, svg);
+      p.style.color = step.link === i ? "var(--red)" : "var(--blue)";
+    });
+    const last = lv[lv.length - 1];
+    el("text", { class: "leaflabel", x: PAD, y: last._y + CH + 18 }, svg).textContent = "leaves linked in sorted order →";
+  }
+}
+
+/* ---------- players ---------- */
+const players = {};
+function makePlayer(name, stageId, statusId, countId, plus) {
+  const p = { steps: [], i: 0, timer: null, plus,
+    stage: document.getElementById(stageId), status: document.getElementById(statusId), count: document.getElementById(countId) };
+  p.render = () => {
+    const s = p.steps[p.i];
+    if (!s) { p.stage.textContent = ""; p.status.textContent = ""; p.count.textContent = ""; return; }
+    draw(p.stage, s, p.plus);
+    p.status.textContent = s.msg;
+    p.count.textContent = `Step ${p.i + 1} of ${p.steps.length}` + (s.moves !== undefined ? ` · moves between nodes so far: ${s.moves}` : "");
+    document.querySelectorAll(`[data-p="${name}"]`).forEach(b => {
+      const a = b.dataset.act;
+      if (a === "first" || a === "prev") b.disabled = p.i === 0;
+      if (a === "next" || a === "last") b.disabled = p.i >= p.steps.length - 1;
+    });
+  };
+  p.stop = () => {
+    clearInterval(p.timer); p.timer = null;
+    const b = document.querySelector(`[data-p="${name}"][data-act="play"]`);
+    if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "▶ Play"; }
+  };
+  p.load = steps => { p.stop(); p.steps = steps; p.i = 0; p.render(); };
+  players[name] = p;
+  return p;
+}
+makePlayer("b", "bStage", "bStatus", "bCount", false);
+makePlayer("p", "pStage", "pStatus", "pCount", true);
+makePlayer("rb", "rbStage", "rbStatus", "rbCount", false);
+makePlayer("rp", "rpStage", "rpStatus", "rpCount", true);
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const p = players[b.dataset.p], a = b.dataset.act;
+  if (a === "first") { p.stop(); p.i = 0; }
+  if (a === "prev") { p.stop(); p.i = Math.max(0, p.i - 1); }
+  if (a === "next") { p.stop(); p.i = Math.min(p.steps.length - 1, p.i + 1); }
+  if (a === "last") { p.stop(); p.i = p.steps.length - 1; }
+  if (a === "play") {
+    if (p.timer) { p.stop(); return; }
+    if (p.i >= p.steps.length - 1) p.i = 0;
+    b.setAttribute("aria-pressed", "true"); b.textContent = "❚❚ Pause";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    p.timer = setInterval(() => { if (p.i >= p.steps.length - 1) { p.stop(); return; } p.i++; p.render(); }, reduce ? 2600 : 2000);
+  }
+  p.render();
+});
+
+/* ---------- inputs ---------- */
+let finalB = null, finalP = null;
+function parseKeys() {
+  const raw = document.getElementById("keys").value.split(/[\s,]+/).filter(Boolean);
+  const nums = raw.map(Number);
+  if (!raw.length) return "Enter at least one key.";
+  if (nums.some(n => !Number.isInteger(n) || n < 0 || n > 999)) return "Use whole numbers from 0 to 999, separated by commas.";
+  if (nums.length > 25) return "Use at most 25 keys so the tree fits on screen.";
+  return nums;
+}
+function buildAll() {
+  const err = document.getElementById("err");
+  const keys = parseKeys();
+  if (typeof keys === "string") { err.textContent = keys; return; }
+  err.textContent = "";
+  const m = +document.getElementById("order").value;
+  const sb = buildTree(keys, m, false), sp = buildTree(keys, m, true);
+  finalB = sb[sb.length - 1].tree; finalP = sp[sp.length - 1].tree;
+  players.b.load(sb); players.p.load(sp);
+  runRange();
+}
+function runRange() {
+  const lo = +document.getElementById("lo").value, hi = +document.getElementById("hi").value, err = document.getElementById("rErr");
+  if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo > hi) { err.textContent = "Low must be a number not larger than High."; return; }
+  err.textContent = "";
+  players.rb.load(rangeB(finalB, lo, hi));
+  players.rp.load(rangeP(finalP, lo, hi));
+}
+document.getElementById("build").addEventListener("click", buildAll);
+document.getElementById("runRange").addEventListener("click", runRange);
+document.getElementById("sample").addEventListener("click", () => {
+  document.getElementById("keys").value = "50, 20, 80, 10, 30, 60, 90, 25, 35, 70, 85, 95, 5, 15, 40";
+  document.getElementById("order").value = "4";
+  document.getElementById("lo").value = "28"; document.getElementById("hi").value = "72";
+  buildAll();
+});
+buildAll();
+</script>
+</body>
+</html>
