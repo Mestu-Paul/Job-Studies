@@ -36,6 +36,8 @@ These are short reminders, not lessons. You have solved problems with most of th
 - [5, 1, 4, 2, 8] → [1, 5, 4, 2, 8] → [1, 4, 5, 2, 8] → [1, 2, 4, 5, 8].
 - Best choice for small or almost sorted data: O(n) in the best case.
 
+**Mixing up 3, 4 and 5?** Watch the [animated comparison](../interactive/bubble-selection-insertion.html) (open it in a browser). Bubble puts the **largest** at the end, selection puts the **smallest** at the front, insertion takes simply the **next** one. In the example above, selection and insertion look the same after pass 1 only because 1 is both the smallest and the next item.
+
 **6. Merge sort ★★★** Split at the middle until single elements, then **merge** two sorted halves with two pointers.
 - [5, 1, 4, 2] → [5, 1] [4, 2] → [1, 5] [2, 4] → [1, 2, 4, 5].
 - Always O(n log n). Stable. Needs O(n) extra space.
