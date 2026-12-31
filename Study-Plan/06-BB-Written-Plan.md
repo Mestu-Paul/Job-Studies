@@ -355,7 +355,7 @@ Quick reminder of every algorithm below, one idea each: [algorithm recall sheet]
   - Q43: why Bellman-Ford.
 - **Greedy and DP:**
   - Q49: job sequencing.
-  - Q51: Huffman coding.
+  - Q51: Huffman coding. Note: [Huffman coding](../content/03-Data-Structures/notes/07-huffman-coding.md).
   - Q63–Q64: 0/1 vs fractional knapsack.
 - **Hashing:**
   - Q54–Q55: chaining and linear probing.

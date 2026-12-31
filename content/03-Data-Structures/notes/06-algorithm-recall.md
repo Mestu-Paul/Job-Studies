@@ -101,7 +101,7 @@ All four examples end with 20 at the top. Search, insert and delete are O(log n)
 **18. B-tree and B+ tree ★★** Wide, short trees for disks, so few disk reads. In a node of order m: at most m children and m − 1 keys. When a node is full, it **splits** and the middle key moves up.
 - **B+ tree:** all data is in the leaves, and the leaves are **linked**, so range queries are fast. This is why database indexes use it.
 
-**19. Huffman coding ★★★** Frequent letters get short codes. Repeatedly join the **two smallest** frequencies.
+**19. Huffman coding ★★★** Frequent letters get short codes. Repeatedly join the **two smallest** frequencies. → [full note](07-huffman-coding.md)
 - A 6, B 3, C 2, D 1 → join D + C = 3, join with B = 6, join with A = 12.
 - Code lengths: A 1, B 2, C 3, D 3 → 6 + 6 + 6 + 3 = **21 bits**. Fixed 2-bit codes need 24.
 - No code is the beginning of another code (**prefix code**), so decoding is never unclear.
