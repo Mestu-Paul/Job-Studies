@@ -364,6 +364,159 @@ Inorder: **D B E A F C G**
 
 Check: postorder of this tree = D E B F G C A.
 
+### The counting trick (use it in every rebuild)
+
+Once inorder tells you the left subtree has **k** keys, the **next k keys** of preorder (right after the root) belong to the left subtree, and the rest to the right subtree. For postorder, the **first k keys** belong to the left subtree, then the right subtree's keys, then the root at the end. Counting is faster and safer than hunting for each key.
+
+At each step, write a line: **keys of this subtree → root → left part | right part**.
+
+---
+
+### Inorder + preorder, example 2 (medium)
+
+Preorder: **A B D G C E F**
+Inorder: **D G B A E C F**
+
+| Step | Keys (inorder) | Root (first in preorder of these keys) | Left part \| right part (from inorder) |
+|---|---|---|---|
+| 1 | D G B A E C F | **A** | D G B \| E C F |
+| 2 | D G B (preorder: B D G) | **B** | D G \| *(empty)* |
+| 3 | D G (preorder: D G) | **D** | *(empty)* \| G |
+| 4 | E C F (preorder: C E F) | **C** | E \| F |
+
+Step 2 says B has **no right child**. Step 3 says D has **no left child**, and G is D's **right** child: one key alone on the right side of the root in inorder means a right child.
+
+```
+            A
+          /   \
+         B     C
+        /     / \
+       D     E   F
+        \
+         G
+```
+
+Check: postorder = G D B E F C A.
+
+### Inorder + preorder, example 3 (complicated)
+
+Preorder: **1 2 4 5 7 10 8 3 6 9 11**
+Inorder: **4 2 10 7 5 8 1 3 9 11 6**
+
+**Step 1: the whole tree.** Root = **1**. In inorder, left of 1 = {4 2 10 7 5 8} (**6 keys**), right of 1 = {3 9 11 6} (**4 keys**).
+Counting trick: the next 6 keys of preorder, **2 4 5 7 10 8**, are the left subtree; the last 4, **3 6 9 11**, are the right subtree.
+
+**Left subtree of 1** (preorder 2 4 5 7 10 8, inorder 4 2 10 7 5 8):
+
+| Step | Keys (inorder) | Preorder of these keys | Root | Left \| right |
+|---|---|---|---|---|
+| 2 | 4 2 10 7 5 8 | 2 4 5 7 10 8 | **2** | 4 \| 10 7 5 8 |
+| 3 | 10 7 5 8 | 5 7 10 8 | **5** | 10 7 \| 8 |
+| 4 | 10 7 | 7 10 | **7** | 10 \| *(empty)* |
+
+So 4 is a leaf on the left of 2; 5 is the right child of 2; 7 and 8 are the children of 5; 10 is the left child of 7.
+
+**Right subtree of 1** (preorder 3 6 9 11, inorder 3 9 11 6):
+
+| Step | Keys (inorder) | Preorder of these keys | Root | Left \| right |
+|---|---|---|---|---|
+| 5 | 3 9 11 6 | 3 6 9 11 | **3** | *(empty)* \| 9 11 6 |
+| 6 | 9 11 6 | 6 9 11 | **6** | 9 11 \| *(empty)* |
+| 7 | 9 11 | 9 11 | **9** | *(empty)* \| 11 |
+
+3 is first in its inorder, so 3 has **no left child**. 6 is last in its inorder, so 6 has **no right child**. 11 is the right child of 9.
+
+```
+                 1
+              /     \
+             2       3
+            / \       \
+           4   5       6
+              / \     /
+             7   8   9
+            /         \
+          10           11
+```
+
+Check: postorder = 4 10 7 8 5 2 11 9 6 3 1.
+
+---
+
+### Inorder + postorder, example 1 (medium)
+
+Postorder: **U S Q T R P**
+Inorder: **Q U S P R T**
+
+With postorder, the root of each subtree is its **last** key.
+
+| Step | Keys (inorder) | Postorder of these keys | Root (last) | Left \| right |
+|---|---|---|---|---|
+| 1 | Q U S P R T | U S Q T R P | **P** | Q U S \| R T |
+| 2 | Q U S | U S Q | **Q** | *(empty)* \| U S |
+| 3 | U S | U S | **S** | U \| *(empty)* |
+| 4 | R T | T R | **R** | *(empty)* \| T |
+
+Counting trick at step 1: the left part has 3 keys, so the first 3 keys of postorder, **U S Q**, are the left subtree, and the next 2, **T R**, are the right subtree.
+
+```
+           P
+         /   \
+        Q     R
+         \     \
+          S     T
+         /
+        U
+```
+
+Check: preorder = P Q S U R T.
+
+### Inorder + postorder, example 2 (complicated)
+
+Postorder: **B A D E C L N P M K H**
+Inorder: **A B C D E H K L M N P**
+
+**Step 1: the whole tree.** Root = last of postorder = **H**. In inorder, left of H = {A B C D E} (**5 keys**), right of H = {K L M N P} (**5 keys**).
+Counting trick: the first 5 keys of postorder, **B A D E C**, are the left subtree; the next 5, **L N P M K**, are the right subtree.
+
+**Left subtree of H** (postorder B A D E C, inorder A B C D E):
+
+| Step | Keys (inorder) | Postorder of these keys | Root (last) | Left \| right |
+|---|---|---|---|---|
+| 2 | A B C D E | B A D E C | **C** | A B \| D E |
+| 3 | A B | B A | **A** | *(empty)* \| B |
+| 4 | D E | D E | **E** | D \| *(empty)* |
+
+A is first in its inorder, so B is A's **right** child. E is last in its inorder, so D is E's **left** child.
+
+**Right subtree of H** (postorder L N P M K, inorder K L M N P):
+
+| Step | Keys (inorder) | Postorder of these keys | Root (last) | Left \| right |
+|---|---|---|---|---|
+| 5 | K L M N P | L N P M K | **K** | *(empty)* \| L M N P |
+| 6 | L M N P | L N P M | **M** | L \| N P |
+| 7 | N P | N P | **P** | N \| *(empty)* |
+
+```
+                H
+             /     \
+            C       K
+           / \       \
+          A   E       M
+           \  /      / \
+           B D      L   P
+                       /
+                      N
+```
+
+Check: preorder = H C A B E D K M L P N. (The inorder is alphabetical because this tree is also a BST; that is a coincidence of the example, and the method does not depend on it.)
+
+### Common mistakes in rebuilds
+
+- Taking the root from the wrong end: preorder → **first**, postorder → **last**.
+- Splitting preorder or postorder by eye instead of **counting** the keys of the left part.
+- Drawing a lone child on the wrong side. Look at inorder: a key **before** the root is a left child; a key **after** it is a right child.
+- Not checking: always write the third traversal of your tree and compare.
+
 ---
 
 ## 6. How to write tree answers in the exam
