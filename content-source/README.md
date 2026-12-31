@@ -22,7 +22,7 @@ Original notes and practice questions, organised by topic. Pages of it.jobqns.co
 | Computer security | `BB-AD-ICT-2026/02-Computer-Security` (revision notes) | To write |
 | Digital logic, architecture, microprocessor | `BB-AD-ICT-2026/05-Digital-Logic-Architecture` (revision notes) | To write |
 | C programming and program writing | `BB-AD-ICT-2026/07-Programming-OOP` (revision notes) | To write |
-| Software engineering | `BB-AD-ICT-2026/10-Software-Engineering` (revision notes) | To write |
+| Software engineering | `content/13-Software-Engineering` (revision notes) | To write |
 | Cloud computing | `BB-AD-ICT-2026/09-Cloud-DataCenter` (revision notes) | To write |
 | Data communication | `BB-AD-ICT-2026/12-Data-Communication` (revision notes) | To write |
 | Theory of computation, compiler, discrete maths | `BB-AD-ICT-2026/14-Discrete-TOC-Compiler-Numerical` (revision notes) | To write |

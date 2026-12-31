@@ -285,7 +285,7 @@ SRTF:  | P4 0-1 | P2 1-3 | P1 3-4 | P2 4-6 | P3 6-8 | P5 8-11 | P4 11-16 |
 | 60 | Hamming code ★★ | Parity bits at positions 1, 2, 4, 8. Need 2ʳ ≥ m + r + 1, so 4 data bits need 3 | Networking day |
 | 61 | Distance vector and link state ★★★ | Distance vector (RIP) uses Bellman-Ford. Link state (OSPF) uses Dijkstra | Networking day |
 | 62 | Leaky and token bucket ★ | Leaky: constant output rate. Token: allows short bursts if tokens are saved | Networking day |
-| 63 | COCOMO 📁 ★★★ | Effort = a × (KLOC)ᵇ person-months. Three modes: organic, semi-detached, embedded | [SE notes](../../../BB-AD-ICT-2026/10-Software-Engineering/notes.md) |
+| 63 | COCOMO 📁 ★★★ | Effort = a × (KLOC)ᵇ person-months. Three modes: organic, semi-detached, embedded | [SE notes](../../13-Software-Engineering/notes/01-software-engineering.md) |
 
 ---
 

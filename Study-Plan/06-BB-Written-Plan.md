@@ -460,7 +460,7 @@ Quick reminder of every algorithm below, one idea each: [algorithm recall sheet]
   - Q40: cookie flags.
 - **Practical (PRAC):** an HTML form, JavaScript form validation, and a PHP insert into MySQL.
 
-### 5.13 Software engineering — Tier B (no written set in the folder; use repo `BB-AD-ICT-2026/10-Software-Engineering/notes.md`)
+### 5.13 Software engineering — Tier B (no written set in the folder; use [the SE notes](../content/13-Software-Engineering/notes/01-software-engineering.md))
 - **SDLC models:**
   - SDLC phases.
   - Waterfall vs incremental vs spiral vs V-model vs agile (Scrum).

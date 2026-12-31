@@ -46,7 +46,7 @@ Subnetting (in almost every 2026 paper) · RAID · virtualization · cloud · fi
 | 7 | `07-Programming-OOP` (OOP now in `../content/07-OOP`, 5 sets) | ~7% | 3 |
 | 8 | `08-AI-ML-BigData` | ~4% | 2 |
 | 9 | `13-Electronics-Electrical` | ~3% | 2 |
-| 10 | `10-Software-Engineering` | ~3% | 2 |
+| 10 | moved to `content/13-Software-Engineering` | ~3% | 2 |
 | 11 | `09-Cloud-DataCenter` | ~3% | 2 |
 | 12 | `12-Data-Communication` | ~2% | 2 |
 | 13 | `11-Web-Technology` | ~2% | 1 |

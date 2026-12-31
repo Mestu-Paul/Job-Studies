@@ -230,7 +230,7 @@
 - [ ] Flynn's taxonomy, multicore, GPU
 - [ ] 8085 ও 8086: architecture, register, segment, pin, basic assembly
 
-## 13. Software Engineering 📁 `10-Software-Engineering`
+## 13. Software Engineering 📁 `content/13-Software-Engineering`
 
 - [ ] ⭐ SDLC phases
 - [ ] ⭐ Model: waterfall, V, incremental, prototype, spiral, RAD
