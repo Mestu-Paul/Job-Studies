@@ -149,6 +149,41 @@ These principles limit the damage one account or one person can do.
 - **Maker-checker (four-eyes principle):** a banking form of separation of duties. One officer **makes** (enters) a transaction; a second officer **checks** and authorises it before it takes effect. Used for large transfers, changes to customer details and SWIFT messages.
 - **Job rotation and mandatory leave:** staff move between desks and must take leave, so hidden fraud that needs daily attention is exposed.
 
+#### Job rotation and mandatory leave, in more detail
+
+**The problem they solve.** Many insider frauds cannot run on their own. The fraudster has to **touch them every day** to keep them hidden:
+
+- moving money out of a dormant account a little at a time and fixing the statement so nobody notices;
+- "rolling" a fake loan: paying the old fake loan's instalment from a new fake loan, again and again;
+- clearing a suspense or reconciliation entry by hand each morning so it never shows as unmatched;
+- replying personally to a customer who complains, so the complaint never reaches anyone else.
+
+While the same person sits at the same desk every day, they can keep covering. Separation of duties and maker-checker help, but a checker often approves what the maker shows without digging. A long-serving officer can also win the checker's trust, or find the one gap in the process.
+
+**Mandatory leave.** Staff in sensitive roles (cash, treasury, SWIFT, loan disbursement, IT administrators) **must take a continuous block of leave**, typically 1 to 2 weeks at a time, once a year. During the leave:
+
+- someone else does the job, with the same screens and the same queue;
+- the person on leave **must not log in** or be contacted for work, and their access is often disabled for that period;
+- the stand-in or an auditor reviews the accounts and work left behind.
+
+If a fraud needs daily attention, it breaks during those days: an instalment is not paid, a reconciliation does not match, a customer's complaint reaches the stand-in. The hidden problem **surfaces**.
+
+**Job rotation.** Staff are **moved to a different desk or branch** after a fixed period, for example every 2 to 3 years. The new person takes over the old work with fresh eyes. Rotation gives the same detection effect as leave, but permanently. It also has side benefits:
+
+- more than one person knows each job, so the bank does not depend on a single key person (a **single point of failure** in people);
+- it is harder to build long-term collusion with a customer or vendor;
+- staff learn more of the bank's operations.
+
+**Deterrent as well as detection.** A person who knows their desk will be handed to someone else soon has far less reason to start a fraud that cannot survive a handover.
+
+**Real case to remember.** Nick Leeson at Barings Bank (1995) ran both trading and the back office that recorded the trades. He hid huge losses in a secret error account for about three years and rarely took leave. A separation of duties and enforced leave would likely have exposed it early; the losses were large enough to collapse the bank.
+
+**Scenario (exam style).** *A branch officer has managed the same loan desk for seven years and never takes more than two days of leave. An audit finds nothing wrong on paper. What control would you recommend, and why?*
+
+Answer outline: enforce mandatory block leave of at least two weeks with access disabled, have another officer run the desk and reconcile all the loans during that time, and rotate the officer to a different desk on a fixed schedule. Reason: frauds that need daily covering cannot survive someone else doing the work; long tenure without leave is a known red flag. Add that this supports, and does not replace, maker-checker and separation of duties.
+
+**Limits.** These are **detective and deterrent administrative controls**, not technical ones. They cost some efficiency (handover, training) and do not catch fraud that runs without daily input, such as a single large one-off transfer. That is what maker-checker and transaction monitoring are for.
+
 ### Key points
 
 | Principle | One-line meaning | Bank example |
@@ -157,6 +192,7 @@ These principles limit the damage one account or one person can do.
 | Need-to-know | See only what the job needs | Loan officer sees only their applicants |
 | Separation of duties | No one completes a sensitive task alone | Vendor creation and payment approval by different people |
 | Maker-checker | One enters, another approves | SWIFT payment entered by one officer, released by another |
+| Job rotation / mandatory leave | Someone else must do your job sometimes | Loan officer on 2-week block leave, stand-in reconciles the loans |
 
 ---
 
