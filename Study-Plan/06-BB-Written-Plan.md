@@ -414,6 +414,9 @@ Quick reminder of every algorithm below, one idea each: [algorithm recall sheet]
   - Q85 and Q100: RAID levels.
 
 ### 5.11 Cloud, virtualization, data centre (CLOUD and repo `content-source/01-Data-Centre-Virtualization/`) — Tier B
+
+Notes, with ★★★/★★/★ priority, a formula sheet and bank-style practice: [cloud and data centre reading guide](../content/15-Cloud-DataCenter/README.md).
+
 - **Cloud:**
   - Q1: what cloud computing is.
   - Q5–Q6: IaaS vs PaaS vs SaaS.
