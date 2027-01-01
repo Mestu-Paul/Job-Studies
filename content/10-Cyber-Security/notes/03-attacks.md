@@ -178,7 +178,120 @@ DDoS:  [bot][bot][bot][bot]...
            ═══════════════►  [bank server]  (overloaded)
 ```
 
-Common forms: **SYN flood** (half-open TCP connections fill the server's table), **UDP / ICMP flood** (fill the bandwidth), **HTTP flood** (many real-looking page requests), **amplification** (small spoofed requests to DNS servers produce large replies sent to the victim).
+### 4.1 The four common forms, one by one
+
+**Memory hook: what does the attacker fill up?** Every flood fills one thing that the server has only a limited amount of.
+
+| Attack | What gets filled | Think of it as |
+|---|---|---|
+| UDP / ICMP flood | The **pipe**: the Internet link's bandwidth | Too much water for the pipe |
+| SYN flood | The server's **connection table** (memory for half-open connections) | Every chair booked, no one sits |
+| HTTP flood | The **application**: CPU and database work per page | Real-looking work, too much of it |
+| Amplification | The **pipe**, using other people's servers to multiply the traffic | Small question, huge answer, sent to the victim |
+
+So there are three layers: **pipe (network) → connection (TCP) → application (HTTP)**. Amplification is a trick to fill the pipe harder.
+
+#### (a) UDP / ICMP flood: fill the pipe
+
+**Background:** a bank's Internet link has a fixed size, say 1 Gbps. Everything, good or bad, must pass through it.
+
+**What happens:**
+1. Thousands of bots send huge numbers of junk packets: UDP packets to random ports, or ICMP "ping" (echo request) packets.
+2. Together they send, say, 20 Gbps at a 1 Gbps link.
+3. The link is full. Real customers' packets are dropped **before they even reach the server**, like cars stuck in a jam before the gate.
+4. For UDP to a closed port, the server also wastes work replying "port unreachable" to each one.
+
+**Symptom:** the Internet link graph is at 100%; the servers behind it may be almost idle.
+
+**Defence:** the bank's own firewall **cannot help**, because the link is already full before the firewall sees the packets. The traffic must be dropped **upstream**: ask the ISP to filter, or use a **scrubbing / anti-DDoS service** with a much bigger pipe. Block or rate-limit ICMP and unused UDP ports.
+
+**Exam sentence:** "A UDP or ICMP flood sends more junk packets than the Internet link can carry, so legitimate traffic is dropped; it must be filtered upstream by the ISP or a scrubbing service."
+
+#### (b) SYN flood: fill the connection table
+
+**Background, the TCP three-way handshake.** Before any web page loads, TCP opens a connection in three steps:
+
+```
+Client                     Server
+  │ ── SYN ──────────────►   │   "I want to connect"
+  │ ◄───────────── SYN-ACK ─ │   "OK" + server saves a slot in its table
+  │ ── ACK ──────────────►   │   "Confirmed": connection is open
+```
+
+After sending SYN-ACK, the server **keeps a slot** in its connection table and waits (often 30–60 seconds) for the final ACK. This waiting connection is called **half-open**. The table has a limited number of slots.
+
+**What happens:**
+1. The attacker sends thousands of SYN packets per second, usually with **fake (spoofed) source IPs**.
+2. For each, the server sends SYN-ACK to the fake IP and reserves a slot.
+3. The final ACK **never comes**, because the fake IP never asked for anything.
+4. All slots fill with half-open connections. A real customer's SYN finds **no free slot** and is refused.
+
+```
+Server's connection table
+[half-open][half-open][half-open][half-open] ... FULL
+Real customer: SYN → "no room" → site does not load
+```
+
+**Symptom:** `netstat` shows a very large number of connections in the **SYN_RECEIVED** state; bandwidth may be only moderate.
+
+**Defence:**
+- **SYN cookies:** the server stores nothing after SYN. It encodes the connection details inside the SYN-ACK's sequence number; only when a real ACK comes back does it create the connection. Fake SYNs then cost no memory.
+- Shorter timeout for half-open connections, bigger table, firewall or load balancer that completes the handshake first (SYN proxy).
+
+**Exam sentence:** "A SYN flood sends many SYN packets without completing the handshake, filling the server's table of half-open connections; SYN cookies defend against it."
+
+#### (c) HTTP flood: fill the application
+
+**Background:** one page request like "show my statement" or "search" can make the server run code and several database queries. This is far costlier for the server than for the sender.
+
+**What happens:**
+1. Bots complete the TCP handshake properly and send **real-looking HTTP requests**: GET the login page, POST a search, reload the statement page.
+2. Each request is valid, so the firewall lets it through; it looks like a busy customer.
+3. Thousands of bots doing this keep the web and database servers at **100% CPU**.
+4. Real customers' requests wait in the queue and time out.
+
+**Symptom:** CPU and database load very high, bandwidth only somewhat high; web logs show the same few URLs hit again and again, odd user agents, no normal browsing pattern (no images or CSS loaded, no real login completing).
+
+**Why it is hardest to stop:** each request looks legitimate, so you cannot just block a port or protocol.
+
+**Defence:** **WAF** (web application firewall) rules, **rate limiting** per IP or per session, **CAPTCHA** or JavaScript challenge for suspicious clients, **caching / CDN** so repeated pages do not reach the database, bot detection.
+
+**Exam sentence:** "An HTTP flood sends large numbers of valid-looking web requests that exhaust the server's CPU and database; it is stopped with a WAF, rate limiting, challenges and caching."
+
+#### (d) Amplification (reflection) attack: multiply the traffic
+
+**Background, two facts:**
+- **UDP has no handshake**, so a packet's source IP can be faked (spoofed) easily.
+- Some public UDP services give a **big reply to a small question**. A small DNS query (about 60 bytes) asking for "all records" (ANY) can get a reply of about 3,000 bytes: about **50 times bigger**. NTP and memcached can be even worse.
+
+**What happens:**
+1. The attacker sends small DNS queries to thousands of open DNS servers on the Internet.
+2. In each query the **source IP is faked as the bank's IP**.
+3. Each DNS server thinks the bank asked, and sends its **large reply to the bank**.
+4. The bank receives about 50 times more traffic than the attacker sent. Its link fills up.
+
+```
+Attacker ── small query (from: bank's IP, faked) ──► open DNS servers
+                                                        │
+Bank ◄════════ huge replies (50× bigger) ═══════════════┘
+```
+
+**Two features to write:** **reflection** (the traffic comes from innocent third-party servers, not the attacker, so the attacker is hidden) and **amplification** (the traffic is multiplied).
+
+**Defence:** same as a bandwidth flood: upstream filtering and scrubbing, and block unexpected DNS or NTP replies that the bank never asked for. On the Internet side: ISPs should drop packets with spoofed source IPs (ingress filtering, BCP 38), and server owners should not run open resolvers.
+
+**Exam sentence:** "In a DNS amplification attack, the attacker sends small queries with the victim's spoofed IP to open DNS servers, which send much larger replies to the victim and flood its link."
+
+#### 4.2 How to write it in the exam
+
+For a question like "the site is down, what attack and how do you stop it?", write in this order:
+
+1. **Name it:** DDoS, an attack on availability.
+2. **Match the symptom to the type:** link full, so bandwidth flood or amplification; many SYN_RECEIVED connections, so SYN flood; CPU and database at 100% with valid-looking requests, so HTTP flood.
+3. **Explain the mechanism in 2–3 lines** using the sentences above.
+4. **Immediate response:** call the ISP or anti-DDoS provider, turn on scrubbing, rate-limit, block bad sources, keep core banking isolated.
+5. **Long-term:** CDN, WAF, SYN cookies, spare capacity, a DDoS response plan, monitoring.
+6. **Rule out the flash crowd** (for example, salary day) by looking at where the traffic comes from and whether logins are real.
 
 | Point | DoS | DDoS |
 |---|---|---|
