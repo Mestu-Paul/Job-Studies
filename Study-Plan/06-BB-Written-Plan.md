@@ -198,6 +198,9 @@ Notes, one per part of the list below:
   - Q60: VAPT.
 
 ### 5.2 Cybersecurity and cryptography (SEC) — Tier A
+
+Notes, with ★★★/★★/★ priority on every section and a reading order: [cyber security reading guide](../content/10-Cyber-Security/README.md).
+
 - **Basics:**
   - Q1: the CIA triad.
   - Q2: threat vs vulnerability vs risk.
