@@ -37,6 +37,10 @@ The pattern: **applied questions in a bank setting** (design, scenario, "how wou
 
 Total for the ★★★ sections: about 4 hours, which fits the morning of the 7-hour day.
 
+## Written practice
+
+- [written/written-01.md](written/written-01.md): 16 exam-style questions (6 scenarios, 4 numeric) with model answers in collapsible blocks. The Q table shows where each concept was seen before (15 of 16 match past or listed question types).
+
 ## The ten most likely security questions
 
 1. Design or explain a secure bank network (DMZ, firewalls, segmentation). → 01, 06
