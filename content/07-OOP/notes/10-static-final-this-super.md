@@ -151,7 +151,7 @@ class Savings extends Account {
 ## Practice
 
 - [ ] MCQ: [set 3](../mcq-03.md) question 1–9
-- [ ] Written: [written-01](../written-01.md) Q9
+- [ ] Written: [written-01](../written/written-01.md) Q9
 
 ---
 

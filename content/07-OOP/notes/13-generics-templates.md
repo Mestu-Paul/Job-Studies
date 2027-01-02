@@ -161,7 +161,7 @@ C# generics are **reified**: the type is kept at run time, and primitives (value
 ## Practice
 
 - [ ] MCQ: [set 3](../mcq-03.md) question 29–35
-- [ ] Written: [written-01](../written-01.md) Q12
+- [ ] Written: [written-01](../written/written-01.md) Q12
 
 ---
 

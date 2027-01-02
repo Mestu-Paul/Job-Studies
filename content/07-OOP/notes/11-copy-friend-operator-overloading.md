@@ -162,7 +162,7 @@ Python uses special methods: `__add__` for `+`, `__eq__` for `==`, `__str__` for
 ## Practice
 
 - [ ] MCQ: [set 3](../mcq-03.md) question 10–18
-- [ ] Written: [written-01](../written-01.md) Q10
+- [ ] Written: [written-01](../written/written-01.md) Q10
 
 ---
 

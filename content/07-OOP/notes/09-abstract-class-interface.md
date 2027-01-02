@@ -123,7 +123,7 @@ Runnable task = () -> System.out.println("Running");
 ## Practice
 
 - [ ] MCQ: [set 2](../mcq-02.md) question 28–35
-- [ ] Written: [written-01](../written-01.md) Q7
+- [ ] Written: [written-01](../written/written-01.md) Q7
 
 ---
 

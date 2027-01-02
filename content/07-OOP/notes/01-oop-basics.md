@@ -121,7 +121,7 @@ Reusability (inheritance, composition), modularity, easier maintenance, data sec
 ## Practice
 
 - [ ] MCQ: [set 1](../mcq-01.md) question 1–7
-- [ ] Written: [written-01](../written-01.md) Q1
+- [ ] Written: [written-01](../written/written-01.md) Q1
 
 ---
 

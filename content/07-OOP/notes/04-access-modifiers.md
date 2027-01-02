@@ -86,7 +86,7 @@ Python has no enforced access control; it uses naming conventions.
 ## Practice
 
 - [ ] MCQ: [set 1](../mcq-01.md) question 23–28
-- [ ] Written: [written-01](../written-01.md) Q4
+- [ ] Written: [written-01](../written/written-01.md) Q4
 
 ---
 

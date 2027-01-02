@@ -233,7 +233,7 @@ How to tell them apart in code:
 ## Practice
 
 - [ ] MCQ: [set 1](../mcq-01.md) question 29–35
-- [ ] Written: [written-01](../written-01.md) Q5
+- [ ] Written: [written-01](../written/written-01.md) Q5
 
 ---
 

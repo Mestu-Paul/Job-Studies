@@ -145,7 +145,7 @@ Return value: negative = first is smaller, 0 = equal, positive = first is bigger
 ## Practice
 
 - [ ] MCQ: [set 4](../mcq-04.md) question 20–28
-- [ ] Written: [written-01](../written-01.md) Q15
+- [ ] Written: [written-01](../written/written-01.md) Q15
 
 ---
 

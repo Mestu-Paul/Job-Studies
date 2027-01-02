@@ -193,7 +193,7 @@ C++ supports both: pass by value, by pointer, and by **reference** (`void f(Acco
 ## Practice
 
 - [ ] MCQ: [set 4](../mcq-04.md) question 10–19
-- [ ] Written: [written-01](../written-01.md) Q14
+- [ ] Written: [written-01](../written/written-01.md) Q14
 
 ---
 

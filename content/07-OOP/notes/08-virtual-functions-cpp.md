@@ -143,7 +143,7 @@ Output: `Shape::draw`. Pass polymorphic objects by pointer or reference to avoid
 ## Practice
 
 - [ ] MCQ: [set 2](../mcq-02.md) question 20–27
-- [ ] Written: [written-01](../written-01.md) Q8
+- [ ] Written: [written-01](../written/written-01.md) Q8
 
 ---
 

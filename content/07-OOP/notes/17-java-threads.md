@@ -145,7 +145,7 @@ C++11 has `std::thread`, `std::mutex`, `std::lock_guard`, `std::atomic`.
 ## Practice
 
 - [ ] MCQ: [set 4](../mcq-04.md) question 29–35
-- [ ] Written: [written-01](../written-01.md) Q16
+- [ ] Written: [written-01](../written/written-01.md) Q16
 
 ---
 

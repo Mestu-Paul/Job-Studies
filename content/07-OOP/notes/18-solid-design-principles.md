@@ -148,7 +148,7 @@ General Responsibility Assignment Software Patterns (Craig Larman): Information 
 ## Practice
 
 - [ ] MCQ: [set 5](../mcq-05.md) question 1–14
-- [ ] Written: [written-01](../written-01.md) Q17
+- [ ] Written: [written-01](../written/written-01.md) Q17
 
 ---
 

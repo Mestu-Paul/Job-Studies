@@ -68,7 +68,7 @@ Do this after finishing the other notes. If you get stuck on a point, go back to
 ## Practice
 
 - [ ] All 5 MCQ sets in the [interactive quiz](../interactive/mcq-quiz.html), aiming for 30+/35 each
-- [ ] [written-01](../written-01.md): every question at least once, 6 minutes each
+- [ ] [written-01](../written/written-01.md): every question at least once, 6 minutes each
 
 ---
 

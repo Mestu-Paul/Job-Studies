@@ -152,7 +152,7 @@ Output: `Child 0`. `value` is still 0 because the child's field initializers run
 ## Practice
 
 - [ ] MCQ: [set 2](../mcq-02.md) question 9–19
-- [ ] Written: [written-01](../written-01.md) Q6
+- [ ] Written: [written-01](../written/written-01.md) Q6
 
 ---
 

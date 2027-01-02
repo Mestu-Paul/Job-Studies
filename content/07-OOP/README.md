@@ -51,7 +51,7 @@ C basics (data types, operators, pointers, storage classes, output tracing) and 
 - [mcq-03](mcq-03.md): static/final/this/super, copy and operators, exceptions, generics (35 questions)
 - [mcq-04](mcq-04.md): JVM and GC, String and Object, collections, threads (35 questions)
 - [mcq-05](mcq-05.md): SOLID, design principles, design patterns (35 questions)
-- [written-01](written-01.md): 19 written questions with model answers
+- [written-01](written/written-01.md): 19 written questions with model answers
 
 ## What the exam asks
 

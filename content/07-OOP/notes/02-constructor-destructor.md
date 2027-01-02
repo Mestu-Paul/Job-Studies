@@ -148,7 +148,7 @@ Python: `__init__` is the constructor, `__del__` the finalizer.
 ## Practice
 
 - [ ] MCQ: [set 1](../mcq-01.md) question 8–15
-- [ ] Written: [written-01](../written-01.md) Q2
+- [ ] Written: [written-01](../written/written-01.md) Q2
 
 ---
 

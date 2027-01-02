@@ -113,7 +113,7 @@ In C++, every non-`virtual` function call is statically bound.
 ## Practice
 
 - [ ] MCQ: [set 2](../mcq-02.md) question 1–8
-- [ ] Written: [written-01](../written-01.md) Q6
+- [ ] Written: [written-01](../written/written-01.md) Q6
 
 ---
 

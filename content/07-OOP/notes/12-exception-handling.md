@@ -140,7 +140,7 @@ Python: `try` / `except` / `else` (runs if no exception) / `finally`, and `raise
 ## Practice
 
 - [ ] MCQ: [set 3](../mcq-03.md) question 19–28
-- [ ] Written: [written-01](../written-01.md) Q11
+- [ ] Written: [written-01](../written/written-01.md) Q11
 
 ---
 

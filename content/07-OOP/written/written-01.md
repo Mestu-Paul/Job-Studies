@@ -7,7 +7,7 @@
 2. Then open the answer and mark yourself using the **marking points**.
 3. If you score below 7, try again after 3 days.
 
-Code in your answer only needs to be correct and readable; short class and method names are fine on paper. If something is unclear, open that topic's note from the [README](README.md).
+Code in your answer only needs to be correct and readable; short class and method names are fine on paper. If something is unclear, open that topic's note from the [README](../README.md).
 
 | Q | Topic | Score 1 | Score 2 |
 |---|---|---|---|

@@ -126,7 +126,7 @@ After this, **1** object is eligible: the first one (nothing refers to it). The 
 ## Practice
 
 - [ ] MCQ: [set 4](../mcq-04.md) question 1–9
-- [ ] Written: [written-01](../written-01.md) Q13
+- [ ] Written: [written-01](../written/written-01.md) Q13
 
 ---
 

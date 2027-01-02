@@ -188,7 +188,7 @@ Common bad solutions: **God object** (one class does everything), **spaghetti co
 ## Practice
 
 - [ ] MCQ: [set 5](../mcq-05.md) question 15–35
-- [ ] Written: [written-01](../written-01.md) Q18, Q19
+- [ ] Written: [written-01](../written/written-01.md) Q18, Q19
 
 ---
 

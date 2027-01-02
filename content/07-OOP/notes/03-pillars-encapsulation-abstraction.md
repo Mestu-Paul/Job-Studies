@@ -106,7 +106,7 @@ They work together: abstraction decides what to show, encapsulation enforces the
 ## Practice
 
 - [ ] MCQ: [set 1](../mcq-01.md) question 16–22
-- [ ] Written: [written-01](../written-01.md) Q1, Q3
+- [ ] Written: [written-01](../written/written-01.md) Q1, Q3
 
 ---
 
