@@ -245,6 +245,9 @@ Notes, with ★★★/★★/★ priority on every section and a reading order: 
   - Q70: data exfiltration.
 
 ### 5.3 Networking (repo `BB-AD-ICT-2026/01-Computer-Networks/`) — Tier A
+
+Notes in simple language, with ★★★/★★/★ priority, delay maths and bank-style practice: [networking reading guide](../content/08-Computer-Networks/README.md).
+
 - OSI vs TCP/IP models, with the job of each layer and the devices that work at it.
 - TCP vs UDP; the three-way handshake; common port numbers.
 - IPv4 classes and private ranges; **subnetting and CIDR maths** (see `subnetting-explained.md`); IPv4 vs IPv6.
