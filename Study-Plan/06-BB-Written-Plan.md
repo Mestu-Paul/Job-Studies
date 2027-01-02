@@ -506,7 +506,7 @@ Learn a 3-line definition and one banking use for each:
 |---|---|---|
 | Focus writing | 20 min | Mon/Wed/Fri: write a full piece in 15 min, then check it against the kit. Other days: learn 10 phrases and outline one topic. |
 | Translation | 10 min | Translate one short Bangla news paragraph (a banking or economy story) into English. |
-| Statistics | 15 min | Class 7–10 textbook level first: frequency table from raw data, mean (short-cut method), median, mode, histogram, pie chart, frequency polygon, ogive. Then range, variance, SD and CV; quartiles; basic probability; correlation and regression basics. Notes: [statistics](../content/21-Statistics/notes/01-statistics-written.md), section 10 for the school level. |
+| Statistics | 15 min | Class 7–10 textbook level first: frequency table from raw data, mean (short-cut method), median, mode, histogram, pie chart, frequency polygon, ogive. Then range, variance, SD and CV; quartiles; basic probability; correlation and regression basics. Notes: [statistics course](../content/21-Statistics/README.md); start with [chapter 2](../content/21-Statistics/notes/02-organising-and-presenting-data.md) and [chapter 3](../content/21-Statistics/notes/03-central-tendency.md) for the school level. |
 | General math | 20 min | Percentage, profit and loss, simple and compound interest, ratio, average, time and work (pipes and cisterns), speed and distance, ages, simple algebra, series, **basic integration and differentiation** (the 2025 paper had a definite integral), and simple probability. Do 5 problems a day. |
 
 Focus-writing technique, word choice and topic facts are in [the focus-writing kit](../content/22-English/focus-writing-kit.md).

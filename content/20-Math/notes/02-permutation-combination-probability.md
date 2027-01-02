@@ -315,7 +315,7 @@ This is why banks run two servers: the second one lifts availability a lot.
 
 **Example.** A family has two children, and at least one is a boy. P(both boys) = **1/3**, not 1/2. The cases are BB, BG and GB, and only one of them is BB.
 
-Bayes' theorem, for reversing the condition, is in the [statistics note](../../21-Statistics/notes/01-statistics-written.md), section 7.2.
+Bayes' theorem, for reversing the condition, is in the [statistics chapter 6](../../21-Statistics/notes/06-probability-distributions.md), section 4.
 
 ---
 
@@ -341,7 +341,7 @@ Bayes' theorem, for reversing the condition, is in the [statistics note](../../2
 - Exactly 2 flagged: 5C2 × 0.2² × 0.8³ = 10 × 0.04 × 0.512 = **0.2048**.
 - At least one flagged: 1 − 0.8⁵ = **0.6723**.
 
-More on the binomial, Poisson and normal distributions: [statistics](../../21-Statistics/notes/01-statistics-written.md), section 8.
+More on the binomial, Poisson and normal distributions: [statistics chapter 6](../../21-Statistics/notes/06-probability-distributions.md), sections 6–8.
 
 ---
 
